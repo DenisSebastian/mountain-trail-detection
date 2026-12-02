@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "es_plantilla_documental": true,
+  "campana": null,
+  "experimento_id": null,
+  "variante_id": null,
+  "run_id": null,
+  "parent_run_id": null,
+  "estado": "planificado",
+  "pregunta": null,
+  "hipotesis": null,
+  "factor_modificado": {},
+  "controles": {},
+  "insumos": {
+    "zona": {"ruta": null, "archivos_y_sha256": {}},
+    "raster": {"ruta": null, "sha256": null},
+    "manifest": {"ruta": null, "sha256": null},
+    "tiles_inventario_sha256": null,
+    "dominio": {"ruta": null, "sha256": null},
+    "referencia_version": null,
+    "referencia_archivos_y_sha256": {},
+    "particion_version": null,
+    "particion_archivos_y_sha256": {}
+  },
+  "codigo": {"git_commit": null, "archivos_y_sha256": {}, "instantanea": null},
+  "entorno": {
+    "python": null,
+    "paquetes_versiones": {},
+    "hardware": null,
+    "device": null,
+    "dtype": null,
+    "cpu_threads": null,
+    "semillas": {}
+  },
+  "modelo": {"id": "facebook/sam3", "revision": null, "procesador_revision": null},
+  "configuracion": {"inferencia_ruta": null, "evaluacion_ruta": null, "archivos_y_sha256": {}},
+  "evaluacion": {
+    "ambito": "desarrollo",
+    "protocolo_id": null,
+    "reserva_leida": false,
+    "metricas_ruta": null,
+    "comparador_run_id": null,
+    "diferencias_pareadas_ruta": null,
+    "estratos_ruta": null,
+    "casos_revisados_ruta": null
+  },
+  "ejecucion": {
+    "inicio_utc": null,
+    "fin_utc": null,
+    "comandos": [],
+    "logs_rutas": [],
+    "cache_reutilizado": [],
+    "tiempos_s": {"preparacion": null, "inferencia": null, "mosaico": null, "ejes": null, "reconexion": null, "evaluacion": null, "total": null},
+    "area_unica_evaluable_km2": null,
+    "memoria_maxima_mb": null,
+    "disco_bytes": null,
+    "error": null
+  },
+  "productos_archivos_y_sha256": {},
+  "controles_verificados": [],
+  "decision": {"estado": null, "motivo": null, "fecha": null, "responsable": null, "nota_ruta": null}
+}

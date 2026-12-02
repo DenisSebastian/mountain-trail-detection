@@ -1,0 +1,27 @@
+{
+  "tipo": "mapa documental de geometrías reales; sin inferencia ni nuevas métricas",
+  "fuentes": [
+    {
+      "archivo": "book-montain/datos/redes/paths.gpkg",
+      "sha256": "28603280695b48d20ad2dd92b4f3c1d882ea55d1052a350c90681a57d3125ca4",
+      "capa": "aristas"
+    },
+    {
+      "archivo": "book-montain/datos/redes/trails.gpkg",
+      "sha256": "d3fac51a878eb0fbb3734619ccd663344375c33f0ac5d852da906777d2746a7b",
+      "capa": "aristas"
+    }
+  ],
+  "imagen_base": "insumos/pleiades/C16_17_box-test.tif",
+  "rgb_provisional": true,
+  "contraste": "p2–p98 global registrado",
+  "extent_epsg32719": [
+    360641.25,
+    6311495.0,
+    364314.75,
+    6315879.5
+  ],
+  "seleccion": "Extensión completa del dominio de desarrollo; misma vista para ambas redes",
+  "salida": "images/ejemplos/redes-desarrollo.png",
+  "generador": "herramientas/generar_cierre.py"
+}

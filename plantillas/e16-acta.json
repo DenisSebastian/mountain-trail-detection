@@ -1,0 +1,12 @@
+{
+  "reviewer": null,
+  "review_date": null,
+  "annotation_sha256": null,
+  "class_definition": null,
+  "positional_tolerance_rationale": null,
+  "tolerance_m": 10.0,
+  "closed_candidates_sha256": "8c141ea5332b64c33615ed00894f3808eebb8d52c18c0ee16c440d4a340eb945",
+  "independent_annotation_declared": false,
+  "complete_zone_annotation_declared": false,
+  "candidates_frozen_declared": false
+}

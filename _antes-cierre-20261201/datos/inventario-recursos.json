@@ -1,0 +1,659 @@
+{
+  "corte": "2026-12-01",
+  "criterio": "Copias documentales; no se recalculó SAM ni métricas",
+  "recursos": [
+    {
+      "origen": "outputs/sam3_paths_trial/review.png",
+      "copia": "images/experimentos/sam-prueba.png",
+      "sha256": "8d8a7a8273af8762a6c50e504967ee9184f88f783ab5eae17fbde8f2858b6e20"
+    },
+    {
+      "origen": "outputs/gt_gnss/comparacion.png",
+      "copia": "images/materiales/gnss-comparacion.png",
+      "sha256": "eb63aa222547a8d465c51b1bc4956676fefda56a1ff933f77d7e5f06d4508a05"
+    },
+    {
+      "origen": "outputs/gt_gnss/ejes_detalle.png",
+      "copia": "images/materiales/gnss-ejes.png",
+      "sha256": "c4ec6ca8745504a53009c5324416aed233a3e2b89d30a7fcd63c5f2789c0935c"
+    },
+    {
+      "origen": "outputs/sam3_zona_confianza/c020/review.png",
+      "copia": "images/experimentos/zona-c020.png",
+      "sha256": "0c36a05badcf19c94570ee1575c81f62a063d79322593bc8cbb6c1439779ca6c"
+    },
+    {
+      "origen": "outputs/sam3_zona_confianza/c035/review.png",
+      "copia": "images/experimentos/zona-c035.png",
+      "sha256": "3b16dc1180c0bc6d075c7289b354715fd5029fbc842d792d0804b04fbabd6eb8"
+    },
+    {
+      "origen": "outputs/sam3_zona_confianza/c050/review.png",
+      "copia": "images/experimentos/zona-c050.png",
+      "sha256": "3b16dc1180c0bc6d075c7289b354715fd5029fbc842d792d0804b04fbabd6eb8"
+    },
+    {
+      "origen": "diagramas/flujo-datos.svg",
+      "copia": "images/diagramas/flujo-datos.svg",
+      "sha256": "f6291c08e7ff508aa6a818a2bdb47a211b6d621759042909f616d4db4a45fc22"
+    },
+    {
+      "origen": "diagramas/seleccion-piloto.svg",
+      "copia": "images/diagramas/seleccion-piloto.svg",
+      "sha256": "7e8ac6eaa09f882cbb85884c210218685d1030d43051133554890bb0c24edda7"
+    },
+    {
+      "origen": "outputs/evaluacion/101bc12e53fa/cobertura.svg",
+      "copia": "images/resultados/tiles-cobertura.svg",
+      "sha256": "3e6fb38cc3081daa5e85bf83be8acc763a910adb6325ac5af13806c9842f6475",
+      "transformacion": "Reorganización de rótulos y leyendas; mismas curvas originales. Ver datos/revision-graficos.json."
+    },
+    {
+      "origen": "outputs/evaluacion_sam_zona_confianza/0edfe6e3fc36/cobertura.svg",
+      "copia": "images/resultados/confianza-cobertura.svg",
+      "sha256": "41bbdd8692f6f43e1b180ac9646fcab66ad87433bab27a89f674ab7489a2803c",
+      "transformacion": "Reorganización de rótulos y leyendas; mismas curvas originales. Ver datos/revision-graficos.json."
+    },
+    {
+      "origen": "outputs/evaluacion_sam_zona_confianza/0edfe6e3fc36/concordancia.svg",
+      "copia": "images/resultados/confianza-concordancia.svg",
+      "sha256": "eb696efa055f5589cb298185b29c39bbc3cac9d4c4fd80bd1db749ee2d534380",
+      "transformacion": "Reorganización de rótulos y leyendas; mismas curvas originales. Ver datos/revision-graficos.json."
+    },
+    {
+      "origen": "outputs/evaluacion_sam_continuidad/0edfe6e3fc36/cobertura.svg",
+      "copia": "images/resultados/continuidad-cobertura.svg",
+      "sha256": "794a19062808dfed9a69a16e31b9437265d2463b2b7a8d7575ed48fbe9327b38",
+      "transformacion": "Reorganización de rótulos y leyendas; mismas curvas originales. Ver datos/revision-graficos.json."
+    },
+    {
+      "origen": "outputs/evaluacion_gt_lineas_barrido/0edfe6e3fc36/cobertura.svg",
+      "copia": "images/resultados/limpieza-cobertura.svg",
+      "sha256": "d73071379d2b8e4dc633461ed743421ac0ea7db41fc7c0d09055fb6708fceac6",
+      "transformacion": "Reorganización de rótulos y leyendas; mismas curvas originales. Ver datos/revision-graficos.json."
+    },
+    {
+      "origen": "outputs/evaluacion_sam_zona_confianza/0edfe6e3fc36/comparacion.csv",
+      "copia": "datos/confianza.csv",
+      "sha256": "cd3cb882be230bbf0212cd67e599565f9edac857b695a57275a01d65fbcb300d"
+    },
+    {
+      "origen": "outputs/evaluacion_sam_zona_confianza/0edfe6e3fc36/comparacion_pareada.csv",
+      "copia": "datos/confianza-pareada.csv",
+      "sha256": "5e478a56289c1dd6f1c119de10b65af6b6219896dade363a91f00086794c6fde"
+    },
+    {
+      "origen": "outputs/evaluacion/101bc12e53fa/comparacion.csv",
+      "copia": "datos/tiles.csv",
+      "sha256": "324b74d02e0fbf4843c59b6a0bb08b893102e16d1dc0e65781ddb9ec1990ee72"
+    },
+    {
+      "origen": "outputs/evaluacion_gt_lineas_barrido/0edfe6e3fc36/barrido_resumen.csv",
+      "copia": "datos/limpieza.csv",
+      "sha256": "62238e2316db5bf1b6997b868b2b491b92a4d77e9517ceef4eeded2e5a53166b"
+    },
+    {
+      "origen": "outputs/evaluacion_sam_continuidad/0edfe6e3fc36/resumen_continuidad.csv",
+      "copia": "datos/continuidad.csv",
+      "sha256": "7ae77cfe8c2acd8fdf92b46df032236dee2fad334c694fcab0aab460c10440a4"
+    },
+    {
+      "origen": "outputs/post-procesos/continuidad-guiada/diferencias_seleccionada.csv",
+      "copia": "datos/continuidad-diferencias.csv",
+      "sha256": "d6cd179bd85994c75ba7e8ec00cd0b35fc264e5e562bc08627b0f1bdf1fbdeab"
+    },
+    {
+      "origen": "outputs/evaluacion-mascaras/corredores-gt/comparacion_area.csv",
+      "copia": "datos/corredores.csv",
+      "sha256": "70620bccdf7d5d3643ae544a25b086881fa671c732177ef5fa4575ac4b1563e6"
+    },
+    {
+      "origen": "bitacora/proyecto/optimizacion/plantilla_corrida.json",
+      "copia": "datos/plantilla-corrida.json",
+      "sha256": "09ffb9dc7be81fc03f035daca31e2891cf32896419d92d7526636d235a248e26"
+    },
+    {
+      "origen": "outputs/gt_lineas/resumen.json",
+      "copia": "datos/gt-combinado.json",
+      "sha256": "c161744c6f84654e1fc31d26e307fc2d212347a3f43f77a244657afe664fdaa8"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E01/auditoria.json",
+      "copia": "datos/auditoria.json",
+      "sha256": "503220b5f1ed7b5b93db3300ebc9a71f380cab42bc5abd13c491aba18f2d2015"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E02/reproduccion.json",
+      "copia": "datos/reproduccion.json",
+      "sha256": "5061ff2ea16f32e73d7c27548db7f7e9dfe34bdc93c173896941adcf1ca454e6"
+    },
+    {
+      "origen": "bitacora/pipelines/evaluacion/diagramas/01-flujo-lineal.html",
+      "copia": "images/diagramas/01-flujo-lineal.svg",
+      "transformacion": "Extracción del SVG y estilos de texto del HTML; sin cambios de contenido",
+      "sha256": "822efaae1e871bcf8028c1f149dd08abdea5c0573a2f2f818f0e51216968df30"
+    },
+    {
+      "origen": "bitacora/pipelines/evaluacion/diagramas/02-distancias-metricas.html",
+      "copia": "images/diagramas/02-distancias-metricas.svg",
+      "transformacion": "Extracción del SVG y estilos de texto del HTML; sin cambios de contenido",
+      "sha256": "78882a25b2edb2876a914f8dc567e875e197d3dfc5728d18407dd3275611bb93"
+    },
+    {
+      "origen": "bitacora/pipelines/evaluacion/diagramas/03-linea-y-corredor.html",
+      "copia": "images/diagramas/03-linea-y-corredor.svg",
+      "transformacion": "Extracción del SVG y estilos de texto del HTML; sin cambios de contenido",
+      "sha256": "b648efd84043f069ae28ac5c066eef5c98a01b405317008750a5bea31a9c0d85"
+    },
+    {
+      "origen": "bitacora/proyecto/PRY-01 Contexto y objetivos.md",
+      "copia": "fuentes/contexto.md",
+      "sha256": "8b045cf5a98697d2df031bca205a5613adae90e42527932301aceffb6c9234b2"
+    },
+    {
+      "origen": "bitacora/proyecto/PRY-04 Plan de optimización SAM3 en zona_eval.md",
+      "copia": "fuentes/plan.md",
+      "sha256": "5215d75ca3fa69092d1cd1f6697c8fe6634d5fb04099822ce55866ba9accebe7"
+    },
+    {
+      "origen": "bitacora/pipelines/evaluacion/README.md",
+      "copia": "fuentes/evaluacion.md",
+      "sha256": "792841e3615544193d77779356500d4706e9de1f3186777233b8dbf452687169"
+    },
+    {
+      "origen": "python/OPTIMIZACION.md",
+      "copia": "fuentes/implementacion.md",
+      "sha256": "1f91a950d381a3b029c8be18ae46071f5582043a64c0ade5acacf43f5af55e13"
+    },
+    {
+      "origen": "python/README.md",
+      "copia": "fuentes/preparacion.md",
+      "sha256": "250f55daa56a4c772ff6dc425a105eed1c1ffd1db6d19726cba850394c8e445b"
+    },
+    {
+      "origen": "outputs/post-procesos/continuidad-guiada/README.md",
+      "copia": "fuentes/continuidad.md",
+      "sha256": "e153b3df8620b99d87c056f3e1ab49dfd9166d822df5d81d3272068556c91f48"
+    },
+    {
+      "origen": "outputs/evaluacion-mascaras/corredores-gt/README.md",
+      "copia": "fuentes/corredores.md",
+      "sha256": "79f979792596f4690941c686b542965aa2b84af977c7a5635ebe83c0bc022dde"
+    },
+    {
+      "origen": "bitacora/gt/GT-00 Ground truth - estrategia.md",
+      "copia": "fuentes/gt-estrategia.md",
+      "sha256": "ec95b32e96368b3417de29ab7fbcefb5636e4f1ee89614d0fffe0f87816b4ae7"
+    },
+    {
+      "origen": "bitacora/actividades/ACT-2026-11-17 Comparación de tamaño de tiles.md",
+      "copia": "fuentes/actividad-tiles.md",
+      "sha256": "7dd186d4b0884df30ecb4400b7dcd27f63b5af56e3b5c477abc0c72a376c0c83"
+    },
+    {
+      "origen": "README.md",
+      "copia": "fuentes/readme-proyecto.md",
+      "sha256": "ca1d13dbe2dbd8cd589d3f1bd50ead0c7ff5aba0a18e1b78de541ef20dc9d73d"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_validacion_v2/comparacion.csv",
+      "copia": "datos/e03-comparacion.csv",
+      "sha256": "75f788de935474f4a11b768fb15ce39461f4d27ed78cfa1de1919112123b58c9"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_validacion_v2/comparacion.json",
+      "copia": "datos/e03-comparacion.json",
+      "sha256": "eb9c89053ff28736f31cb0075e1c07853275ccf574bae389b7f2a9935c8eab9d"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_validacion_v2/control_base.json",
+      "copia": "datos/e03-control-base.json",
+      "sha256": "2dcb245aa7745474f63ecbfb7cb274f20b391fcee7e9066151b965edb3746c70"
+    },
+    {
+      "origen": "python/DESARROLLO.md",
+      "copia": "fuentes/desarrollo.md",
+      "sha256": "a45aa07a9329de48b7189ace228d4e284e628ca7f51cf05318eadbb362ebc8dc"
+    },
+    {
+      "origen": "python/E04_MASCARAS.md",
+      "copia": "fuentes/e04-mascaras.md",
+      "sha256": "9e67aa44ae020d8e272bb33ad91bd5ee181402c514d1df04cffdc1201ef42fdc"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E04_decision_v1/decision.md",
+      "copia": "fuentes/e04-decision.md",
+      "sha256": "6907aafa352ccd1f5bcfd7f87cb6dcda673e7c5ed807168fed70ad6ee66ae82d"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E04_mascaras_v1/comparacion.csv",
+      "copia": "datos/e04-comparacion.csv",
+      "sha256": "67bec9cae6620f13e27b770df47ad3ff7b8ae89477c2b703c8c0298866a66092"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E04_mascaras_v1/comparacion.json",
+      "copia": "datos/e04-comparacion.json",
+      "sha256": "7c28fa08cf40a6e922e46ae09477e9dbdb3857e88fdacbbbc3dc9c7e2a29d0a2"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E04_mascaras_v1/anidamiento.json",
+      "copia": "datos/e04-anidamiento.json",
+      "sha256": "cdf2b43627771189dd96e6a235235a8f4499a1fdb3fd7bcb7710cbf10157a807"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E04_analisis_v1/comparacion_pareada.json",
+      "copia": "datos/e04-pareada.json",
+      "sha256": "4544de35b9fe46fbe51d3bff9ca700e0f2ced008f944a9afe37563ec40340922"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E04_decision_v1/decision.json",
+      "copia": "datos/e04-decision.json",
+      "sha256": "268716a58ed825a42c0b56f253028877f1eacb692ddb1c75ea8380d5c18b19ad"
+    },
+    {
+      "origen": "Diagrama elaborado desde python/E04_MASCARAS.md y E04_mascaras_v1/anidamiento.json",
+      "copia": "images/diagramas/e04-flujo.html",
+      "tipo": "esquema explicativo; no nueva medición",
+      "sha256": "1141498e36475044927f3b11ddeaa3cc2ebc53b616015255a14d47d35ba6ed3e"
+    },
+    {
+      "origen": "Diagrama elaborado desde python/E04_MASCARAS.md y E04_mascaras_v1/anidamiento.json",
+      "copia": "experimentacion/_diagramas/e04-flujo.qmd",
+      "tipo": "esquema explicativo; no nueva medición",
+      "sha256": "0a2a6971dad250a2ae1ec72f57fe8458e35fc685e29ffc07f3bbd86db630140d"
+    },
+    {
+      "origen": "Diagrama elaborado desde python/E04_MASCARAS.md y E04_mascaras_v1/anidamiento.json",
+      "copia": "images/diagramas/e04-umbrales.html",
+      "tipo": "esquema explicativo; no nueva medición",
+      "sha256": "9f77265ed0eb9de9899d039762ecf0c2270481117914e75c799e0e916ae1a2d3"
+    },
+    {
+      "origen": "Diagrama elaborado desde python/E04_MASCARAS.md y E04_mascaras_v1/anidamiento.json",
+      "copia": "experimentacion/_diagramas/e04-umbrales.qmd",
+      "tipo": "esquema explicativo; no nueva medición",
+      "sha256": "7eb241d3edf8bac6b902821d221e6311b1ac1dd401571a8931d61c5209a2c09d"
+    },
+    {
+      "origen": "python/E05_INTERACCION.md",
+      "copia": "fuentes/e05-interaccion.md",
+      "sha256": "342937852251e74ac0fd5271871587361add855fb3972a2ce57c84170cb151be"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E05_decision_v1/decision.md",
+      "copia": "fuentes/e05-decision.md",
+      "sha256": "d4ee788f78d780b3c98b23e204599a6d7deccc96f0764c1bb29bc0288c8a43a7"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E05_interaccion_v1/comparacion.csv",
+      "copia": "datos/e05-comparacion.csv",
+      "sha256": "afef42e90e88ea00400bbc6e37527cd8226058d6b66188863f473e3432e7d8fa"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E05_interaccion_v1/comparacion.json",
+      "copia": "datos/e05-comparacion.json",
+      "sha256": "8371030af000ca5cbb9da45427b113f6e10732b1784e5e99bbdbe0e4fa6d4286"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E05_interaccion_v1/controles.json",
+      "copia": "datos/e05-controles.json",
+      "sha256": "7ce737eac777372931c3186b857d7b175c1a0543371e466af1aa7f67c25598eb"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E05_analisis_v1/comparacion_pareada.json",
+      "copia": "datos/e05-pareada.json",
+      "sha256": "6636b6a91b38883383ebbc625c397b675b24784a20aa5f986538be0d18d6100d"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E05_analisis_v1/interacciones.json",
+      "copia": "datos/e05-interacciones.json",
+      "sha256": "0796dfbdfced32c59f70c7fac0a49efa5629e2faed328db906137458ddbab109"
+    },
+    {
+      "origen": "bitacora/proyecto/optimizacion/experimentos.csv",
+      "copia": "datos/campana.csv",
+      "sha256": "91a05ad15eda1f9f8c2844549d54059e688ed655d4dbe304ee780913a0d333cc"
+    },
+    {
+      "origen": "Elaborado desde python/E05_INTERACCION.md",
+      "copia": "images/diagramas/e05-matriz.html",
+      "sha256": "265013a58066d1be015c88153e9b18d1c1843670f6ae88acaa3dafde1d0dd638"
+    },
+    {
+      "origen": "Elaborado desde python/E05_INTERACCION.md",
+      "copia": "experimentacion/_diagramas/e05-matriz.qmd",
+      "sha256": "24367c4287180087456ab53953eb17358ed8d1e9984adcc1ded6426dbc9b5d31"
+    },
+    {
+      "origen": "Elaborado desde python/E05_INTERACCION.md",
+      "copia": "images/diagramas/e05-flujo.html",
+      "sha256": "86396f5487b4641c463dbd66ed525bd211b02190e8382aab60577c5aa928e9f2"
+    },
+    {
+      "origen": "Elaborado desde python/E05_INTERACCION.md",
+      "copia": "experimentacion/_diagramas/e05-flujo.qmd",
+      "sha256": "80828b943c48af3cbb6bee20b3574f7d584ad569812b628c423f405d48120dcd"
+    },
+    {
+      "origen": "python/E06_RESOLUCION.md",
+      "copia": "fuentes/e06-resolucion.md",
+      "sha256": "f505718f62a74195308e58f9d4059d2ef58c18d228f3afa5e865a0e5425a3891"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E06_decision_v1/decision.md",
+      "copia": "fuentes/e06-decision.md",
+      "sha256": "c6f38d37470151b76edc1360ba1e495c965b3b4b41493d1f06cc087761b34c9c"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E06_resolucion_v1/comparacion.csv",
+      "copia": "datos/e06-comparacion.csv",
+      "sha256": "43c3258679930325113716949b4c5d6d7c656badab4296e174f6c321e4710843"
+    },
+    {
+      "origen": "outputs/optimizacion/zona_eval_20261126_v1/E06_resolucion_v1/comparacion_pareada.json",
+      "copia": "datos/e06-pareada.json",
+      "sha256": "6a7767a0d3794d14b8e142f8d231398b4c823757161241107a1c0bc8e0e728f0"
+    },
+    {
+      "origen": "bitacora/actividades/ACT-2026-11-16 Filtro GNSS para ground truth.md",
+      "copia": "fuentes/gnss-filtrado.md",
+      "sha256": "63704bf41fd54ba109fd45b8d87a95782eaab46ddf02e49b55384de94020439e"
+    },
+    {
+      "origen": "bitacora/actividades/ACT-2026-11-16 Eje del haz GNSS a LineString.md",
+      "copia": "fuentes/gnss-eje.md",
+      "sha256": "c11fbfc26a2e5458543e7e5fa973336e67caf1bad6da4e450373b70f3afbc1cc"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/e04-umbrales.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "0ae691ebb0965020efc24a32be6a2deb4808da2fcb165eba715d2309307c65e1"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/continuidad-metodo.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "7150140aa8c8ccb6095111a175794adbef298233a6da0794a76aacd428ce8707"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/evaluacion-proceso.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "cc2a83346a0d56f4b791f582ddb24eb6eee3471ea96bf1987939ea6be16d734e"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/e05-matriz.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "fcd0ce84af5afc9530424c14e9722d4a80c90fe68f45c9c02db4afe93c48e426"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/e04-flujo.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "72141bb76bcbb9e79adbd48e722e8d4e315f0f39371b6c374e383f00f6e4dcb7"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/mosaico-solapes.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "fe8c41f88fb1132e0ef96621f49ceac221623e7a4fc409519070c67f06088372"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/inferencia-modelo.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "4cfbabe4cfa4ddf73fee07db28312e31bee586fa9d40e867c558ba735d035277"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/construccion-referencia.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "1a0ae4a450952318e94b5697763e0250e45ee5d048fe5cf47507eb4113f6485c"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/metodo-general.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "35d25a40f1cc43d8ad5cf07a55f673627b6ac62a763a2e791641ed033e8c0144"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/posproceso-ejes.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "6e0848a2bee7d3fe878583938b714e5d77799f74b0a5c06f969b89eb10f31755"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/e05-flujo.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "4fd896654d124bebc1ef2189881f3209115820165a7c9581e36a856cb7dd8d57"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/preparacion-gnss.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "202bb49a84d70c63b3ff4c39fcfa97e45c043c325e993895791145c1041740a1"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/preparacion-imagen.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "84ff6de7421fce51137d25982702b830eb2bfe7e2d6611f2b430fa3e34300599"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/mapa-experimentos.svg",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "209f7dc1d0d5e06e804866d726379af2fe43570839b9924c2d7e70dcc8fcfa4f"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/mosaico-solapes.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "bf076379620fecc77268454eca388150bedf5d756491259010aa8a7f61de250e"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/mapa-experimentos.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "345a76557e6e5fdf667d99b162f6f5522604241ec3c7b939b63c7afe512b9b66"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/preparacion-imagen.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "bd2a5b53f06364056611939c2c8b884045fe1a976ba6d418a239a946e3cbbda4"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/metodo-general.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "bcf6c899c851259725afcbc59c659533b34ffa34e7c73a6caedd9532a4851edb"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/preparacion-gnss.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "41226350d1f60482feaa6ef27f867485ead61f427fefe5236c86af98f6263879"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/posproceso-ejes.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "077c044199a02991d50667177157660382828452e23951ba815e684b768cbc94"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/inferencia-modelo.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "d8a3c5a6c4efd3b48f6379c2572973ec8efa9f754582085b219f7973e89009d4"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/construccion-referencia.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "1e28f568d29ae1eb6c8a0fdba04cc02cadc3e95bd11f5378730db37d4c6a572d"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/continuidad-metodo.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "5ac9698401ada9acb46276d4e0a67657e7fd77be9a4a1a8db2f452905589bcf4"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/diagramas/evaluacion-proceso.html",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "261b617ccf54da5537a80d89c6845c245d583315a9df563941960696b9474671"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/ejemplos/mascaras-pareadas.png",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "0c41537dc7e303655315caa36071872c037e759048f49148e9766896c861d4c4"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/ejemplos/particion-real.png",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "ac15e12252688e5c01e0ecba07a4412afd473ca2df2c43b4804da6a14fee7e8f"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/ejemplos/operaciones-sinteticas.png",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "aef12f460692b46e5ec93b02849e56395bdfafef16576eccb543afb3b05b41a9"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/ejemplos/mascara-y-eje.png",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "5995b8f4cc9392b14b6fed140f63f1f069f067eb07a4e16e4d4e8a64b04aef20"
+    },
+    {
+      "origen": "Elaboración documental desde documentación y productos locales; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "datos/ejemplos-visuales.json",
+      "tipo": "diagrama explicativo o lámina documental; no nueva inferencia",
+      "sha256": "a69526f95c1e3693821f9b2cb9d76cb74439ee1eee95da9da9ae636f7f14725f"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/ejemplos/prompts-pareados.png",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "46aeffa4989bf2c6101d781185ac616b4b90f139c6b9f0ed2e7ee2ee229c173e"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/generar_*.py y datos/ejemplos-visuales.json",
+      "copia": "images/ejemplos/confianza-pareada.png",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "c4be24e73856425ca426cfbabb145c35d2c8bd2229d19d5d4977243dc46546f7"
+    },
+    {
+      "origen": "Elaboración documental desde insumos y derivados locales; fuentes y transformaciones en datos/mapas-materiales.json",
+      "copia": "images/materiales/mapas/densidad-gnss.png",
+      "sha256": "a3a677267894e281cbddea7575583ace0734a9978ac12d00aaff51d82b5ef4ee"
+    },
+    {
+      "origen": "Elaboración documental desde insumos y derivados locales; fuentes y transformaciones en datos/mapas-materiales.json",
+      "copia": "images/materiales/mapas/visor.html",
+      "sha256": "a96e14a29b9e0b44291208bee8ff8e670d235d0829aa8e27ecd1d4eccd019712"
+    },
+    {
+      "origen": "Elaboración documental desde insumos y derivados locales; fuentes y transformaciones en datos/mapas-materiales.json",
+      "copia": "images/materiales/mapas/pleiades.png",
+      "sha256": "8a99738dfcb1cbd4cf1338262107bec52d11af2f7284abc3fd554f577586057f"
+    },
+    {
+      "origen": "Elaboración documental desde insumos y derivados locales; fuentes y transformaciones en datos/mapas-materiales.json",
+      "copia": "images/materiales/mapas/osm.png",
+      "sha256": "9fcc9ec1920c9912359c3043819e3519e7acf4f0c6f094b6d8b42ce30d055f9d"
+    },
+    {
+      "origen": "Elaboración documental desde insumos y derivados locales; fuentes y transformaciones en datos/mapas-materiales.json",
+      "copia": "images/materiales/mapas/gnss.png",
+      "sha256": "4feed818db14811e6617f6c756d9c38440c35abfec00b44b5ee6e334c23b7c6b"
+    },
+    {
+      "origen": "Elaboración documental desde insumos y derivados locales; fuentes y transformaciones en datos/mapas-materiales.json",
+      "copia": "images/materiales/mapas/zona.png",
+      "sha256": "c5f6199472db6c12d4af88d7c3e2b9b64dc0ec639ffc628762d0651d420d3e88"
+    },
+    {
+      "origen": "Elaboración documental desde insumos y derivados locales; fuentes y transformaciones en datos/mapas-materiales.json",
+      "copia": "images/materiales/mapas/base-pleiades.png",
+      "sha256": "d03d3f214a6717ba643b3baac5906842304c737de0c5ec960891bb2a6de40a2e"
+    },
+    {
+      "origen": "Elaboración documental desde insumos y derivados locales; fuentes y transformaciones en datos/mapas-materiales.json",
+      "copia": "datos/mapas-materiales.json",
+      "sha256": "0c830281e4ca6a3f4cd67209a6c317aab262aab569934da94c96a6cf6fecf685"
+    },
+    {
+      "origen": "Elaboración documental desde insumos y derivados locales; fuentes y transformaciones en datos/mapas-materiales.json",
+      "copia": "fuentes/mapas_materiales.py.txt",
+      "sha256": "b945ddff70ecf06bd692cec742c50c70a853594f5a4574ccf4411ec9e92aa201"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "images/diagramas/productos-proceso.svg",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "5cec7dfd1d752e376c9b33f0d524d0300a5d77a283db04b7133cfe9027e36b55"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "images/diagramas/roles-espaciales.svg",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "c91e0ce364e22950a1da1f3c0503ecac6442aa25f80b4e534946a64593be3852"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "images/diagramas/condiciones-cierre.svg",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "6e7885057490d3d6211266636fe3874e8ed84182ceea2fc10446b634b4c32579"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "images/diagramas/productos-proceso.html",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "978f9417fcb248e681e57e41d119cfd8e5d6d472e6c39d769f1dcbba58d8b121"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "images/diagramas/roles-espaciales.html",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "525a71650d0906195a275509f435a8d5364f91b7c96b0374f4ff9f5e4dae423c"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "images/diagramas/condiciones-cierre.html",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "ac4eac7623037749d9fb2cb4087dd318a0786b9e28db8151e60232a067b0c6ba"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "fuentes/diagramas_claridad.py.txt",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "635398efb9c840b31ab603452882e46515480006268f2db7084e5890dd02eb45"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "fuentes/verificar_libro.py.txt",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "c8a5a1eb40f3d99b29587a55fcd5209b7344efdc53482c369098d2c222ff27a1"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "datos/auditoria-resolucion.json",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "4b5a814f663fc1e3c73aa7071f2fe8b691030c66265c463ed7eed253f86c0d32"
+    },
+    {
+      "origen": "Elaboración documental; ver herramientas/, datos/ejemplos-visuales.json y datos/mapas-materiales.json",
+      "copia": "fuentes/auditar_resolucion.py.txt",
+      "tipo": "diagrama explicativo o ejemplo; no nueva inferencia",
+      "sha256": "3526f42d699dec87b37f9e3073498ebc062fe58092addda5ce34379c396cc59e"
+    }
+  ]
+}

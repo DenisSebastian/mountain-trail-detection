@@ -1,0 +1,21 @@
+{
+  "experimento": "E04",
+  "fecha_local": "2026-11-27",
+  "estado": "evaluado_exploratorio",
+  "decision": "mantener_base_050",
+  "configuracion_siguiente": {
+    "prompt": "trails",
+    "confidence_threshold": 0.2,
+    "mask_threshold": 0.5
+  },
+  "promocion_cientifica": false,
+  "reserva_evaluada": false,
+  "razones": [
+    "0.30 no alcanza +3 pp de recuperación y pierde concordancia ampliamente",
+    "0.70 reduce recuperación y no demuestra mejora del F1 bajo el bootstrap espacial",
+    "0.50 conserva el mayor F1 observado; no se justifica reemplazarlo"
+  ],
+  "siguiente": "E05 factorial confianza x máscara, conservando paths como base histórica",
+  "comparacion_sha256": "7c28fa08cf40a6e922e46ae09477e9dbdb3857e88fdacbbbc3dc9c7e2a29d0a2",
+  "pareada_sha256": "4544de35b9fe46fbe51d3bff9ca700e0f2ced008f944a9afe37563ec40340922"
+}

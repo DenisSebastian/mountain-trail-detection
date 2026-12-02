@@ -1,0 +1,45 @@
+{
+  "tipo": "láminas documentales; sin nueva inferencia o evaluación",
+  "tile": "tile_r008_c015.png",
+  "ventana_tile_px": [
+    128,
+    64,
+    256,
+    256
+  ],
+  "bounds_epsg32719": [
+    362441.5,
+    6314470.0,
+    362569.5,
+    6314598.0
+  ],
+  "seleccion": "Máxima diferencia de píxeles 0,30 vs 0,50, buscando ventanas de 256 px con zancada 64; restringida a ventanas completamente válidas de desarrollo; sin usar GT",
+  "fuentes_mascaras": [
+    "outputs/optimizacion/zona_eval_20261126_v1/E04_mascara_030_trails_v1/inferencia/tile_r008_c015_p00_mask.tif",
+    "outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_v1/inferencia/tile_r008_c015_p01_mask.tif",
+    "outputs/optimizacion/zona_eval_20261126_v1/E04_mascara_070_trails_v1/inferencia/tile_r008_c015_p00_mask.tif"
+  ],
+  "caso_ejes": {
+    "tile": "tile_r008_c011.png",
+    "ventana_tile_px": [
+      704,
+      640,
+      256,
+      256
+    ],
+    "bounds_epsg32719": [
+      361000.0,
+      6314182.0,
+      361128.0,
+      6314310.0
+    ],
+    "seleccion": "Mayor presencia de eje en ventana válida con máscara no saturada; caso diagnóstico"
+  },
+  "productos": [
+    "images/ejemplos/mascaras-pareadas.png",
+    "images/ejemplos/mascara-y-eje.png",
+    "images/ejemplos/operaciones-sinteticas.png",
+    "images/ejemplos/prompts-pareados.png",
+    "images/ejemplos/confianza-pareada.png"
+  ]
+}

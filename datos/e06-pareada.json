@@ -1,0 +1,133 @@
+{
+  "base": "2 m sin cierre ni filtro, dentro de cada prompt",
+  "bloque_m": 500.0,
+  "remuestreos": 1000,
+  "nivel": 0.95,
+  "variantes": {
+    "paths_r050": {
+      "bloques": 50,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": 0.36083547245576164,
+          "ic95_pp": [
+            0.06748345574605949,
+            0.8096371047643244
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": -4.535576469115476,
+          "ic95_pp": [
+            -6.132000886563768,
+            -2.977232844800844
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -1.768122961190599,
+          "ic95_pp": [
+            -2.684528794788825,
+            -0.7970962490544067
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "paths_r100": {
+      "bloques": 50,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": 0.09458163797784747,
+          "ic95_pp": [
+            -0.08124969635511292,
+            0.3108088138269398
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": -2.0339622106901323,
+          "ic95_pp": [
+            -3.3079376333389026,
+            -1.05998532527963
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -0.8065612369066222,
+          "ic95_pp": [
+            -1.348647651239563,
+            -0.3222489033666732
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "trails_r050": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": 0.1450301537611498,
+          "ic95_pp": [
+            0.05237979159843781,
+            0.2518399410769521
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": -0.9227981393985396,
+          "ic95_pp": [
+            -2.145141433924468,
+            -0.0664692422793173
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -0.10952598405288283,
+          "ic95_pp": [
+            -0.4331742286703461,
+            0.12971398671651976
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "trails_r100": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": 0.05531494127167247,
+          "ic95_pp": [
+            -0.016448250038727515,
+            0.12881331367232154
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": -0.5146631381471978,
+          "ic95_pp": [
+            -1.1908518856078627,
+            0.08571220067139114
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -0.08180280590948108,
+          "ic95_pp": [
+            -0.2663784335560304,
+            0.08546505061761632
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    }
+  },
+  "limite": "Exploratorio; sin corrección múltiple ni incertidumbre del GT"
+}

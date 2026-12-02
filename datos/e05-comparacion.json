@@ -1,0 +1,282 @@
+{
+  "ambito": "desarrollo",
+  "reserva_evaluada": false,
+  "variantes": [
+    {
+      "confidence_threshold": 0.2,
+      "mask_threshold": 0.5,
+      "evaluacion_ruta": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_validacion_v2/trails",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 14.401975541710854,
+      "referencia_cubierta_km": 21.997842289563444,
+      "prediccion_concordante_km": 12.844324581623077,
+      "prediccion_no_verificada_km": 1.5576509600877761,
+      "cobertura": 0.4721344618450448,
+      "concordancia": 0.8918446323161344,
+      "f1_concordancia": 0.6174150136618043,
+      "cobertura_ic": [
+        0.35406347980507125,
+        0.5839297170886204
+      ],
+      "concordancia_ic": [
+        0.7959710835380914,
+        0.9706221523164672
+      ],
+      "bloques": 47,
+      "n_huecos": 122,
+      "largo_huecos_km": 24.47209901312878,
+      "mediana_hueco_m": 73.3923612058758,
+      "p95_hueco_m": 830.3192762413371,
+      "max_hueco_m": 1784.2190525385788,
+      "delta_cobertura_pp": 0.0,
+      "delta_concordancia_pp": 0.0,
+      "delta_f1_concordancia_pp": 0.0
+    },
+    {
+      "confidence_threshold": 0.2,
+      "mask_threshold": 0.7,
+      "evaluacion_ruta": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E04_mascaras_v1/evaluacion_070",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 12.9091773955822,
+      "referencia_cubierta_km": 21.236800532707136,
+      "prediccion_concordante_km": 11.967369155287743,
+      "prediccion_no_verificada_km": 0.9418082402944565,
+      "cobertura": 0.4558004034594444,
+      "concordancia": 0.9270435124226611,
+      "f1_concordancia": 0.6111272604720107,
+      "cobertura_ic": [
+        0.33413120084023673,
+        0.5669332035724243
+      ],
+      "concordancia_ic": [
+        0.8511136668180194,
+        0.9845638898928065
+      ],
+      "bloques": 47,
+      "n_huecos": 131,
+      "largo_huecos_km": 25.21883907753913,
+      "mediana_hueco_m": 64.01720301852588,
+      "p95_hueco_m": 775.3871578487617,
+      "max_hueco_m": 1987.0035015455733,
+      "delta_cobertura_pp": -1.6334058385600425,
+      "delta_concordancia_pp": 3.519888010652672,
+      "delta_f1_concordancia_pp": -0.6287753189793577
+    },
+    {
+      "confidence_threshold": 0.35,
+      "mask_threshold": 0.5,
+      "evaluacion_ruta": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E05_interaccion_v1/evaluacion/c035_m050",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 10.081140413403512,
+      "referencia_cubierta_km": 18.001660884847617,
+      "prediccion_concordante_km": 9.699233770608902,
+      "prediccion_no_verificada_km": 0.38190664279460906,
+      "cobertura": 0.3863653699443444,
+      "concordancia": 0.9621167222026944,
+      "f1_concordancia": 0.5513289134031016,
+      "cobertura_ic": [
+        0.2612152967387968,
+        0.5142671331985359
+      ],
+      "concordancia_ic": [
+        0.9164189393712402,
+        0.9925677077579804
+      ],
+      "bloques": 46,
+      "n_huecos": 148,
+      "largo_huecos_km": 28.484133637447822,
+      "mediana_hueco_m": 64.90542874634286,
+      "p95_hueco_m": 846.8225100404716,
+      "max_hueco_m": 2094.9493658146457,
+      "delta_cobertura_pp": -8.576909190070042,
+      "delta_concordancia_pp": 7.027208988655998,
+      "delta_f1_concordancia_pp": -6.608610025870265
+    },
+    {
+      "confidence_threshold": 0.35,
+      "mask_threshold": 0.7,
+      "evaluacion_ruta": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E05_interaccion_v1/evaluacion/c035_m070",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 9.778228721261025,
+      "referencia_cubierta_km": 17.890281791071335,
+      "prediccion_concordante_km": 9.522304835438728,
+      "prediccion_no_verificada_km": 0.25592388582229614,
+      "cobertura": 0.38397486692097277,
+      "concordancia": 0.9738271732930694,
+      "f1_concordancia": 0.5507800816241053,
+      "cobertura_ic": [
+        0.2588827317916907,
+        0.5117139080891835
+      ],
+      "concordancia_ic": [
+        0.9376179812035256,
+        0.9978765569574357
+      ],
+      "bloques": 46,
+      "n_huecos": 144,
+      "largo_huecos_km": 28.548670851419363,
+      "mediana_hueco_m": 70.29412422600176,
+      "p95_hueco_m": 851.3212693896505,
+      "max_hueco_m": 2094.9493658146457,
+      "delta_cobertura_pp": -8.815959492407204,
+      "delta_concordancia_pp": 8.198254097693503,
+      "delta_f1_concordancia_pp": -6.6634932037698995
+    },
+    {
+      "confidence_threshold": 0.35,
+      "mask_threshold": 0.3,
+      "evaluacion_ruta": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E05_interaccion_v1/evaluacion/c035_m030",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 10.814669424772262,
+      "referencia_cubierta_km": 18.24422521905961,
+      "prediccion_concordante_km": 10.032400292873383,
+      "prediccion_no_verificada_km": 0.78226913189888,
+      "cobertura": 0.3915714706104227,
+      "concordancia": 0.9276659229077311,
+      "f1_concordancia": 0.5506931678148443,
+      "cobertura_ic": [
+        0.2648802094225953,
+        0.519772009118119
+      ],
+      "concordancia_ic": [
+        0.870137163963463,
+        0.9712637572155692
+      ],
+      "bloques": 46,
+      "n_huecos": 145,
+      "largo_huecos_km": 28.227984945056065,
+      "mediana_hueco_m": 65.11355799639354,
+      "p95_hueco_m": 849.3594928768531,
+      "max_hueco_m": 2094.9493658146457,
+      "delta_cobertura_pp": -8.056299123462212,
+      "delta_concordancia_pp": 3.5821290591596666,
+      "delta_f1_concordancia_pp": -6.672184584695994
+    },
+    {
+      "confidence_threshold": 0.1,
+      "mask_threshold": 0.7,
+      "evaluacion_ruta": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E05_interaccion_v1/evaluacion/c010_m070",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 25.364752608537675,
+      "referencia_cubierta_km": 23.192027758965164,
+      "prediccion_concordante_km": 13.956453675627708,
+      "prediccion_no_verificada_km": 11.408298932909965,
+      "cobertura": 0.4977649808076545,
+      "concordancia": 0.5502302305495391,
+      "f1_concordancia": 0.5226843351594913,
+      "cobertura_ic": [
+        0.3853255804232313,
+        0.6090515195800168
+      ],
+      "concordancia_ic": [
+        0.4180091948704417,
+        0.6848124593354523
+      ],
+      "bloques": 50,
+      "n_huecos": 126,
+      "largo_huecos_km": 23.214233479124367,
+      "mediana_hueco_m": 63.602938728290766,
+      "p95_hueco_m": 761.7066354884698,
+      "max_hueco_m": 1605.1753171230494,
+      "delta_cobertura_pp": 2.5630518962609705,
+      "delta_concordancia_pp": -34.16144017665953,
+      "delta_f1_concordancia_pp": -9.473067850231299
+    },
+    {
+      "confidence_threshold": 0.2,
+      "mask_threshold": 0.3,
+      "evaluacion_ruta": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E04_mascaras_v1/evaluacion_030",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 39.701621225476266,
+      "referencia_cubierta_km": 22.50928364833919,
+      "prediccion_concordante_km": 15.070041531682014,
+      "prediccion_no_verificada_km": 24.63157969379425,
+      "cobertura": 0.4831114061976937,
+      "concordancia": 0.37958252248932517,
+      "f1_concordancia": 0.42513489456679643,
+      "cobertura_ic": [
+        0.3618388910646434,
+        0.5967593730529552
+      ],
+      "concordancia_ic": [
+        0.2923610180975938,
+        0.5005324061624408
+      ],
+      "bloques": 47,
+      "n_huecos": 141,
+      "largo_huecos_km": 23.864718870043937,
+      "mediana_hueco_m": 53.99930176643911,
+      "p95_hueco_m": 778.2278817306743,
+      "max_hueco_m": 1605.1753171230494,
+      "delta_cobertura_pp": 1.0976944352648899,
+      "delta_concordancia_pp": -51.22621098268092,
+      "delta_f1_concordancia_pp": -19.228011909500786
+    },
+    {
+      "confidence_threshold": 0.1,
+      "mask_threshold": 0.5,
+      "evaluacion_ruta": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E05_interaccion_v1/evaluacion/c010_m050",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 96.00235009396076,
+      "referencia_cubierta_km": 25.08794743285654,
+      "prediccion_concordante_km": 17.133578929185866,
+      "prediccion_no_verificada_km": 78.8687711647749,
+      "cobertura": 0.5384566542523187,
+      "concordancia": 0.17847041153072452,
+      "f1_concordancia": 0.2680846776817037,
+      "cobertura_ic": [
+        0.4170068695556109,
+        0.6547763337409663
+      ],
+      "concordancia_ic": [
+        0.13655314829722298,
+        0.23022047270152138
+      ],
+      "bloques": 52,
+      "n_huecos": 148,
+      "largo_huecos_km": 21.24526420618696,
+      "mediana_hueco_m": 47.55985350552061,
+      "p95_hueco_m": 570.3149762128146,
+      "max_hueco_m": 1395.2831523684788,
+      "delta_cobertura_pp": 6.632219240727388,
+      "delta_concordancia_pp": -71.337422078541,
+      "delta_f1_concordancia_pp": -34.93303359801006
+    },
+    {
+      "confidence_threshold": 0.1,
+      "mask_threshold": 0.3,
+      "evaluacion_ruta": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E05_interaccion_v1/evaluacion/c010_m030",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 71.8407101777792,
+      "referencia_cubierta_km": 19.512855802923593,
+      "prediccion_concordante_km": 14.10705365025997,
+      "prediccion_no_verificada_km": 57.73365652751922,
+      "cobertura": 0.41879978737478807,
+      "concordancia": 0.1963657321225003,
+      "f1_concordancia": 0.26736845370593054,
+      "cobertura_ic": [
+        0.30282271197785643,
+        0.5197444460190033
+      ],
+      "concordancia_ic": [
+        0.1596277713710331,
+        0.23457350342410596
+      ],
+      "bloques": 52,
+      "n_huecos": 249,
+      "largo_huecos_km": 26.64702465397783,
+      "mediana_hueco_m": 39.899918257478795,
+      "p95_hueco_m": 489.73773338936286,
+      "max_hueco_m": 1419.2708283404297,
+      "delta_cobertura_pp": -5.333467447025675,
+      "delta_concordancia_pp": -69.54789001936341,
+      "delta_f1_concordancia_pp": -35.00465599558738
+    }
+  ],
+  "base": [
+    0.2,
+    0.5
+  ],
+  "referencia_tipo": "plata_no_revisada",
+  "forward_compartido": true
+}

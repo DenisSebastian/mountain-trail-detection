@@ -1,0 +1,51 @@
+{
+  "ambito": "diagnostico_historico_no_validacion_independiente",
+  "reproducida": true,
+  "segundos_evaluacion": 2.267939415993169,
+  "inferencia_ejecutada": false,
+  "comparacion": "E02/evaluacion/0edfe6e3fc36/comparacion.json",
+  "metricas": [
+    {
+      "particion": "ajuste",
+      "metrica": "cobertura",
+      "historico": 0.6104663327286406,
+      "actual": 0.6104663327286406,
+      "delta_pp": 0.0
+    },
+    {
+      "particion": "ajuste",
+      "metrica": "concordancia",
+      "historico": 0.6248748432544358,
+      "actual": 0.6248748432544358,
+      "delta_pp": 0.0
+    },
+    {
+      "particion": "ajuste",
+      "metrica": "f1_concordancia",
+      "historico": 0.6175865605262484,
+      "actual": 0.6175865605262484,
+      "delta_pp": 0.0
+    },
+    {
+      "particion": "prueba",
+      "metrica": "cobertura",
+      "historico": 0.294629214292358,
+      "actual": 0.294629214292358,
+      "delta_pp": 0.0
+    },
+    {
+      "particion": "prueba",
+      "metrica": "concordancia",
+      "historico": 0.7009072449449119,
+      "actual": 0.7009072449449119,
+      "delta_pp": 0.0
+    },
+    {
+      "particion": "prueba",
+      "metrica": "f1_concordancia",
+      "historico": 0.41486727874970364,
+      "actual": 0.41486727874970364,
+      "delta_pp": 0.0
+    }
+  ]
+}

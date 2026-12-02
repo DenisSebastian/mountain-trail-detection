@@ -1,0 +1,7 @@
+{
+  "tiles": 84,
+  "comparaciones_E04_identicas": 252,
+  "anidamiento_ambos_factores": true,
+  "cache_dtype": "float32",
+  "cache_sin_pickle": true
+}

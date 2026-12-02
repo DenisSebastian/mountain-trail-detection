@@ -1,0 +1,555 @@
+{
+  "edicion": "2026-12-01",
+  "version_auditoria": 2,
+  "alcance": "Cabeceras, tamaños, índices y código; sin verificar todo el contenido de píxeles ni resolución óptica.",
+  "rasters": [
+    {
+      "archivo": "insumos/pleiades/C16_17.tif",
+      "bytes": 4445622395,
+      "crs": "EPSG:32719",
+      "unidad_crs": "metre",
+      "ancho_px": 48836,
+      "alto_px": 88984,
+      "bandas": 3,
+      "tipos": [
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "pixel_m": [
+        0.5,
+        0.5
+      ],
+      "transformacion_afin": [
+        0.5,
+        0.0,
+        347682.0,
+        0.0,
+        -0.5,
+        6337002.0
+      ],
+      "limites": [
+        347682.0,
+        6292510.0,
+        372100.0,
+        6337002.0
+      ],
+      "nodata": 65535.0,
+      "descripciones_banda": [
+        null,
+        null,
+        null
+      ],
+      "interpretacion_color": [
+        "gray",
+        "undefined",
+        "undefined"
+      ],
+      "metadatos_generales": {
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256_metadatos_y_tamano": "62c5d3a3671402b0388228d993401ed24604cce70e2e6d7158ce1180ffde9304"
+    },
+    {
+      "archivo": "insumos/pleiades/C16_17_box-test.tif",
+      "bytes": 83448647,
+      "crs": "EPSG:32719",
+      "unidad_crs": "metre",
+      "ancho_px": 20032,
+      "alto_px": 16000,
+      "bandas": 3,
+      "tipos": [
+        "uint16",
+        "uint16",
+        "uint16"
+      ],
+      "pixel_m": [
+        0.5,
+        0.5
+      ],
+      "transformacion_afin": [
+        0.5,
+        0.0,
+        355892.0,
+        0.0,
+        -0.5,
+        6317961.5
+      ],
+      "limites": [
+        355892.0,
+        6309961.5,
+        365908.0,
+        6317961.5
+      ],
+      "nodata": 65535.0,
+      "descripciones_banda": [
+        null,
+        null,
+        null
+      ],
+      "interpretacion_color": [
+        "gray",
+        "undefined",
+        "undefined"
+      ],
+      "metadatos_generales": {
+        "clip_rule": "pixel_center",
+        "clip_vector": "box-test.shp",
+        "source_raster": "C16_17.tif",
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256_metadatos_y_tamano": "7c1a8e4b86b9a0efa4124af0da85fc4534046e62f596cffbaa92b3e3ea7e80a2"
+    },
+    {
+      "archivo": "outputs/gt_gnss/gnss_atletas_total.tif",
+      "bytes": 1764669,
+      "crs": "EPSG:32719",
+      "unidad_crs": "metre",
+      "ancho_px": 5008,
+      "alto_px": 4000,
+      "bandas": 1,
+      "tipos": [
+        "uint16"
+      ],
+      "pixel_m": [
+        2.0,
+        2.0
+      ],
+      "transformacion_afin": [
+        2.0,
+        0.0,
+        355892.0,
+        0.0,
+        -2.0,
+        6317961.5
+      ],
+      "limites": [
+        355892.0,
+        6309961.5,
+        365908.0,
+        6317961.5
+      ],
+      "nodata": null,
+      "descripciones_banda": [
+        null
+      ],
+      "interpretacion_color": [
+        "gray"
+      ],
+      "metadatos_generales": {
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256_metadatos_y_tamano": "d4be8ff94d9c0bc8262667705980837bce6e10f16047c62183dba0be51874bb2"
+    },
+    {
+      "archivo": "outputs/optimizacion/zona_eval_20261126_v1/E06_resolucion_v1/evaluacion/paths_r050/eje.tif",
+      "bytes": 178229,
+      "crs": "EPSG:32719",
+      "unidad_crs": "metre",
+      "ancho_px": 7332,
+      "alto_px": 8769,
+      "bandas": 1,
+      "tipos": [
+        "uint8"
+      ],
+      "pixel_m": [
+        0.5,
+        0.5
+      ],
+      "transformacion_afin": [
+        0.5,
+        0.0,
+        360645.0,
+        0.0,
+        -0.5,
+        6315879.5
+      ],
+      "limites": [
+        360645.0,
+        6311495.0,
+        364311.0,
+        6315879.5
+      ],
+      "nodata": 255.0,
+      "descripciones_banda": [
+        null
+      ],
+      "interpretacion_color": [
+        "gray"
+      ],
+      "metadatos_generales": {
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256_metadatos_y_tamano": "2bdc27228212332f413f58f8c9c891357cef91489c2d3f567546d44ed98732c9"
+    },
+    {
+      "archivo": "outputs/optimizacion/zona_eval_20261126_v1/E06_resolucion_v1/evaluacion/paths_r100/eje.tif",
+      "bytes": 68126,
+      "crs": "EPSG:32719",
+      "unidad_crs": "metre",
+      "ancho_px": 3666,
+      "alto_px": 4385,
+      "bandas": 1,
+      "tipos": [
+        "uint8"
+      ],
+      "pixel_m": [
+        1.0,
+        1.0
+      ],
+      "transformacion_afin": [
+        1.0,
+        0.0,
+        360645.0,
+        0.0,
+        -1.0,
+        6315879.5
+      ],
+      "limites": [
+        360645.0,
+        6311494.5,
+        364311.0,
+        6315879.5
+      ],
+      "nodata": 255.0,
+      "descripciones_banda": [
+        null
+      ],
+      "interpretacion_color": [
+        "gray"
+      ],
+      "metadatos_generales": {
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256_metadatos_y_tamano": "87bd5456e274966d4fbfd4c6a9c07816869007a6a093081fb661527c9a9b2a36"
+    },
+    {
+      "archivo": "outputs/optimizacion/zona_eval_20261126_v1/E06_resolucion_v1/evaluacion/paths_r200/eje.tif",
+      "bytes": 28210,
+      "crs": "EPSG:32719",
+      "unidad_crs": "metre",
+      "ancho_px": 1833,
+      "alto_px": 2193,
+      "bandas": 1,
+      "tipos": [
+        "uint8"
+      ],
+      "pixel_m": [
+        2.0,
+        2.0
+      ],
+      "transformacion_afin": [
+        2.0,
+        0.0,
+        360645.0,
+        0.0,
+        -2.0,
+        6315879.5
+      ],
+      "limites": [
+        360645.0,
+        6311493.5,
+        364311.0,
+        6315879.5
+      ],
+      "nodata": 255.0,
+      "descripciones_banda": [
+        null
+      ],
+      "interpretacion_color": [
+        "gray"
+      ],
+      "metadatos_generales": {
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256_metadatos_y_tamano": "10fa2aeceb96f7daa2b0eaa71df25ed54acf6c3d59c40d2f58f42cdd48101843"
+    },
+    {
+      "archivo": "outputs/optimizacion/zona_eval_20261126_v1/E06_resolucion_v1/evaluacion/trails_r050/eje.tif",
+      "bytes": 153115,
+      "crs": "EPSG:32719",
+      "unidad_crs": "metre",
+      "ancho_px": 7332,
+      "alto_px": 8769,
+      "bandas": 1,
+      "tipos": [
+        "uint8"
+      ],
+      "pixel_m": [
+        0.5,
+        0.5
+      ],
+      "transformacion_afin": [
+        0.5,
+        0.0,
+        360645.0,
+        0.0,
+        -0.5,
+        6315879.5
+      ],
+      "limites": [
+        360645.0,
+        6311495.0,
+        364311.0,
+        6315879.5
+      ],
+      "nodata": 255.0,
+      "descripciones_banda": [
+        null
+      ],
+      "interpretacion_color": [
+        "gray"
+      ],
+      "metadatos_generales": {
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256_metadatos_y_tamano": "e06486bef63bfa124467c1a665f419fbacf3723b3d5631342b253466485d4d72"
+    },
+    {
+      "archivo": "outputs/optimizacion/zona_eval_20261126_v1/E06_resolucion_v1/evaluacion/trails_r100/eje.tif",
+      "bytes": 57111,
+      "crs": "EPSG:32719",
+      "unidad_crs": "metre",
+      "ancho_px": 3666,
+      "alto_px": 4385,
+      "bandas": 1,
+      "tipos": [
+        "uint8"
+      ],
+      "pixel_m": [
+        1.0,
+        1.0
+      ],
+      "transformacion_afin": [
+        1.0,
+        0.0,
+        360645.0,
+        0.0,
+        -1.0,
+        6315879.5
+      ],
+      "limites": [
+        360645.0,
+        6311494.5,
+        364311.0,
+        6315879.5
+      ],
+      "nodata": 255.0,
+      "descripciones_banda": [
+        null
+      ],
+      "interpretacion_color": [
+        "gray"
+      ],
+      "metadatos_generales": {
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256_metadatos_y_tamano": "8335b5e96bde183c1d65d3341f126d0e7520dd4c31b5512ab760953bc73267e0"
+    },
+    {
+      "archivo": "outputs/optimizacion/zona_eval_20261126_v1/E06_resolucion_v1/evaluacion/trails_r200/eje.tif",
+      "bytes": 23242,
+      "crs": "EPSG:32719",
+      "unidad_crs": "metre",
+      "ancho_px": 1833,
+      "alto_px": 2193,
+      "bandas": 1,
+      "tipos": [
+        "uint8"
+      ],
+      "pixel_m": [
+        2.0,
+        2.0
+      ],
+      "transformacion_afin": [
+        2.0,
+        0.0,
+        360645.0,
+        0.0,
+        -2.0,
+        6315879.5
+      ],
+      "limites": [
+        360645.0,
+        6311493.5,
+        364311.0,
+        6315879.5
+      ],
+      "nodata": 255.0,
+      "descripciones_banda": [
+        null
+      ],
+      "interpretacion_color": [
+        "gray"
+      ],
+      "metadatos_generales": {
+        "AREA_OR_POINT": "Area"
+      },
+      "sha256_metadatos_y_tamano": "adab707633f01dc983e1131ea872a68c7f87bf2b55933de3ed5ef87848b0b935"
+    }
+  ],
+  "indices_proveedor": [
+    {
+      "archivo": "insumos/pleiades/preview/PREVIEW_PHR1A_MS_201702081449446/INDEX.HTM",
+      "sha256_archivo": "13cd930a28f5a76c0201ef97823829994efa044d09683575deaa8a8c250f9f11",
+      "producto": "PREVIEW_PHR1A_MS_201702081449446",
+      "map_name": "DS_PHR1A_201702081449092_FR1_PX_W071S34_0924_01126",
+      "muestreo_literal": "2 x 2",
+      "pixel_declarado_m": [
+        2.0,
+        2.0
+      ],
+      "bandas": 4,
+      "columnas": 9256,
+      "filas": 6949,
+      "nivel_geometrico": "ORTHO",
+      "nivel_radiometrico": "BASIC",
+      "crs_declarado": "32719",
+      "productor": "AIRBUS DS GEO",
+      "fecha_produccion": "2017-10-11T14:27:38.534"
+    },
+    {
+      "archivo": "insumos/pleiades/preview/PREVIEW_PHR1A_MS_201702151446181/INDEX.HTM",
+      "sha256_archivo": "56004eebd0aa9a1af8711ec3a28215b53754824fc7b9d846fc9f1e31598f4f79",
+      "producto": "PREVIEW_PHR1A_MS_201702151446181",
+      "map_name": "DS_PHR1A_201702151445411_FR1_PX_W071S34_0717_03277",
+      "muestreo_literal": "2 x 2",
+      "pixel_declarado_m": [
+        2.0,
+        2.0
+      ],
+      "bandas": 4,
+      "columnas": 10576,
+      "filas": 18698,
+      "nivel_geometrico": "ORTHO",
+      "nivel_radiometrico": "BASIC",
+      "crs_declarado": "32719",
+      "productor": "AIRBUS DS GEO",
+      "fecha_produccion": "2017-10-11T14:47:57.658"
+    },
+    {
+      "archivo": "insumos/pleiades/preview/PREVIEW_PHR1A_MS_201702201457324/INDEX.HTM",
+      "sha256_archivo": "8e6b8604c647a0cd166be1d83c2a0bf716d23c562e31a881ca84f0210a807bf7",
+      "producto": "PREVIEW_PHR1A_MS_201702201457324",
+      "map_name": "DS_PHR1A_201702201456567_FR1_PX_W071S34_0519_01145",
+      "muestreo_literal": "2 x 2",
+      "pixel_declarado_m": [
+        2.0,
+        2.0
+      ],
+      "bandas": 4,
+      "columnas": 2167,
+      "filas": 6587,
+      "nivel_geometrico": "ORTHO",
+      "nivel_radiometrico": "BASIC",
+      "crs_declarado": "32719",
+      "productor": "AIRBUS DS GEO",
+      "fecha_produccion": "2017-10-11T14:31:31.319"
+    },
+    {
+      "archivo": "insumos/pleiades/preview/PREVIEW_PHR1B_MS_201602231450584/INDEX.HTM",
+      "sha256_archivo": "9e4c11a8a06ec880eb267ae04cd3e839d3fbe1af8de77676c1968e22f0d34d8d",
+      "producto": "PREVIEW_PHR1B_MS_201602231450584",
+      "map_name": "DS_PHR1B_201602231450239_FR1_PX_W071S34_0820_03926",
+      "muestreo_literal": "2 x 2",
+      "pixel_declarado_m": [
+        2.0,
+        2.0
+      ],
+      "bandas": 4,
+      "columnas": 10445,
+      "filas": 22431,
+      "nivel_geometrico": "ORTHO",
+      "nivel_radiometrico": "BASIC",
+      "crs_declarado": "32719",
+      "productor": "AIRBUS DS GEO",
+      "fecha_produccion": "2017-10-11T15:42:09.775"
+    },
+    {
+      "archivo": "insumos/pleiades/preview/PREVIEW_PHR1B_MS_201702211450415/INDEX.HTM",
+      "sha256_archivo": "92d4eeff74099870a41e3e9a1106dd3b2b831f2a29dcdd19bb726140762fe174",
+      "producto": "PREVIEW_PHR1B_MS_201702211450415",
+      "map_name": "DS_PHR1B_201702211450052_FR1_PX_W071S34_1018_02148",
+      "muestreo_literal": "2 x 2",
+      "pixel_declarado_m": [
+        2.0,
+        2.0
+      ],
+      "bandas": 4,
+      "columnas": 2265,
+      "filas": 11961,
+      "nivel_geometrico": "ORTHO",
+      "nivel_radiometrico": "BASIC",
+      "crs_declarado": "32719",
+      "productor": "AIRBUS DS GEO",
+      "fecha_produccion": "2017-10-11T14:35:42.451"
+    },
+    {
+      "archivo": "insumos/pleiades/preview/PREVIEW_PHR1B_MS_201702211451039/INDEX.HTM",
+      "sha256_archivo": "e29c12e170714d89ea5acecde11a664f3c93403ccb8f25df749d7d3012defff2",
+      "producto": "PREVIEW_PHR1B_MS_201702211451039",
+      "map_name": "DS_PHR1B_201702211450269_FR1_PX_W071S34_0917_03219",
+      "muestreo_literal": "2 x 2",
+      "pixel_declarado_m": [
+        2.0,
+        2.0
+      ],
+      "bandas": 4,
+      "columnas": 10461,
+      "filas": 18612,
+      "nivel_geometrico": "ORTHO",
+      "nivel_radiometrico": "BASIC",
+      "crs_declarado": "32719",
+      "productor": "AIRBUS DS GEO",
+      "fecha_produccion": "2017-10-11T14:40:48.404"
+    }
+  ],
+  "tiles": {
+    "archivo": "insumos/pleiades/tiles/metadata.json",
+    "sha256_archivo": "630c5197ed80b7be91d47588c735a7a8f4e6ed2e32d0ad4454e59774e631dc1a",
+    "transformacion_afin": [
+      0.5,
+      0.0,
+      355892.0,
+      0.0,
+      -0.5,
+      6317961.5
+    ],
+    "lado_px": 1008
+  },
+  "codigo_sha256": {
+    "python/clip_pleiades.py": "6d7955c858c7cb0569ae37345575b544333e52e0c6e17d989cce5d95e3270e3d",
+    "python/tile_pleiades.py": "0366ce6d9b4af5ba6aa7bdcd3bdfaebed286f7bef9002614130685dd39176fc8",
+    "book-montain/herramientas/auditar_resolucion.py": "3526f42d699dec87b37f9e3073498ebc062fe58092addda5ce34379c396cc59e"
+  },
+  "afirmaciones": {
+    "celda_mosaico_m": {
+      "valor": [
+        0.5,
+        0.5
+      ],
+      "estado": "comprobado_en_cabecera"
+    },
+    "muestreo_MS_indices_m": {
+      "valor": [
+        2.0,
+        2.0
+      ],
+      "estado": "declarado_en_seis_indices_proveedor",
+      "alcance": "No acredita por sí solo que estas escenas originaran C16_17.tif"
+    },
+    "pansharpening_mosaico": {
+      "valor": null,
+      "estado": "no_verificado"
+    },
+    "resolucion_efectiva_mosaico_m": {
+      "valor": null,
+      "estado": "no_determinada"
+    },
+    "procedencia_escenas_a_mosaico": {
+      "valor": null,
+      "estado": "no_documentada"
+    }
+  },
+  "errores": []
+}

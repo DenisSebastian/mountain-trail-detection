@@ -1,0 +1,39 @@
+{
+  "crs": "EPSG:32719",
+  "zona_crs_origen": "EPSG:4326",
+  "zona_area_km2": 17.891176520340256,
+  "gt_entidades": 512,
+  "gt_longitud_km": 68.18434800602208,
+  "gpkg_shp_equivalentes": true,
+  "tiles": 130,
+  "raster": {
+    "shape": [
+      16000,
+      20032
+    ],
+    "res": [
+      0.5,
+      0.5
+    ],
+    "descriptions": [
+      null,
+      null,
+      null
+    ],
+    "colorinterp": [
+      "gray",
+      "undefined",
+      "undefined"
+    ]
+  },
+  "fuentes": {
+    "gnss": 149,
+    "osm": 363
+  },
+  "pendientes_humanos": [
+    "Confirmar orden RGB con proveedor",
+    "Revisar clases, duplicados cercanos y visibilidad del GT",
+    "Definir y anotar subzonas de desarrollo y evaluación",
+    "No hay todavía reserva independiente"
+  ]
+}

@@ -1,0 +1,37 @@
+[
+  {
+    "grafico": "images/resultados/confianza-concordancia.svg",
+    "origen": "outputs/evaluacion_sam_zona_confianza/0edfe6e3fc36/concordancia.svg",
+    "curvas": 6,
+    "variantes": 3,
+    "cambio": "Rótulos, leyendas y transformación afín del dibujo; sin cambio de series o métricas"
+  },
+  {
+    "grafico": "images/resultados/continuidad-cobertura.svg",
+    "origen": "outputs/evaluacion_sam_continuidad/0edfe6e3fc36/cobertura.svg",
+    "curvas": 22,
+    "variantes": 11,
+    "cambio": "Rótulos, leyendas y transformación afín del dibujo; sin cambio de series o métricas"
+  },
+  {
+    "grafico": "images/resultados/tiles-cobertura.svg",
+    "origen": "outputs/evaluacion/101bc12e53fa/cobertura.svg",
+    "curvas": 4,
+    "variantes": 2,
+    "cambio": "Rótulos, leyendas y transformación afín del dibujo; sin cambio de series o métricas"
+  },
+  {
+    "grafico": "images/resultados/confianza-cobertura.svg",
+    "origen": "outputs/evaluacion_sam_zona_confianza/0edfe6e3fc36/cobertura.svg",
+    "curvas": 6,
+    "variantes": 3,
+    "cambio": "Rótulos, leyendas y transformación afín del dibujo; sin cambio de series o métricas"
+  },
+  {
+    "grafico": "images/resultados/limpieza-cobertura.svg",
+    "origen": "outputs/evaluacion_gt_lineas_barrido/0edfe6e3fc36/cobertura.svg",
+    "curvas": 18,
+    "variantes": 9,
+    "cambio": "Rótulos, leyendas y transformación afín del dibujo; sin cambio de series o métricas"
+  }
+]
