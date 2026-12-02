@@ -1,0 +1,41 @@
+# Inferencia SAM 3
+
+## Entrada y propósito
+
+SAM recibe un tile RGB y un prompt de texto. Devuelve propuestas de instancias con puntuaciones, cajas y máscaras. Se usa el checkpoint preentrenado `facebook/sam3`, revisión `3c879f39826c281e95690f02c7821c4de09afae7`, sin entrenamiento local de pesos.
+
+![Inferencia SAM: la confianza selecciona instancias y el umbral de máscara selecciona píxeles.](../images/diagramas/inferencia-modelo.svg){fig-alt="Inferencia SAM: la confianza selecciona instancias y el umbral de máscara selecciona píxeles."}
+
+[Ampliar diagrama](../images/diagramas/inferencia-modelo.html).
+
+## Tres decisiones diferentes
+
+La **confianza** descarta instancias con puntuación insuficiente. El **umbral de máscara** decide qué píxeles de cada instancia se conservan. El **umbral raster del evaluador** actúa después sobre el archivo guardado. No son tres formas intercambiables de filtrar la misma información.
+
+Las instancias aceptadas se unen por tile y se excluye NoData. La transformación del manifiesto permite guardar una máscara en coordenadas del terreno. Se conserva máscara GeoTIFF, overlay, tabla de instancias y registro de parámetros. La suma de instancias entre ventanas solapadas incluye duplicados y no cuenta caminos únicos.
+
+## Configuraciones de referencia
+
+| Uso | Prompt | Confianza | Máscara | Conversión |
+|---|---|---|---|---|
+| Comparador histórico | paths | 0,20 | 0,50 | Depende del protocolo declarado |
+| Configuración provisional de desarrollo | trails | 0,20 | 0,50 | Histórica: 2 m, cierre 1 px y mínimo 20 m |
+| Control de resolución | paths y trails | 0,20 | 0,50 | 2 m sin cierre ni filtro dentro de cada prompt |
+
+No se debe resumir esta tabla diciendo sólo «la base». [Comparadores y protocolos](../diseno/comparadores.qmd).
+
+## Caché de la interacción
+
+La ejecución inicial guardaba máscaras binarias. El experimento de interacción añadió un caché float32 de logits, cajas y presencia. Calcula una salida cruda por tile y aplica los nueve pares de umbrales con el posprocesador oficial. Se comprobó equivalencia con 252 máscaras anteriores.
+
+El caché conserva queries con score combinado mayor que 0,10. No puede recuperar queries descartadas para estudiar una confianza menor. Cambiar pesos, entrada o prompt exige comprobar dependencias y generar otra salida adecuada.
+
+## Ejemplo real
+
+![Mismo recorte real de desarrollo: imagen y máscaras con umbrales 0,30, 0,50 y 0,70; confianza fija 0,20.](../images/ejemplos/mascaras-pareadas.png){fig-alt="Mismo recorte real de desarrollo: imagen y máscaras con umbrales 0,30, 0,50 y 0,70; confianza fija 0,20."}
+
+[Ver imagen completa](../images/ejemplos/mascaras-pareadas.png).
+
+El caso se eligió por diferencia de píxeles entre 0,30 y 0,50, sin consultar GT y dentro del dominio válido. Es diagnóstico, no una muestra representativa ni una etiqueta de error. La correspondencia RGB es provisional. [Procedencia y coordenadas](../datos/ejemplos-visuales.json).
+
+**Fuentes:** [ejecución de prompts](../fuentes/desarrollo.md), [interacción](../fuentes/e05-interaccion.md). [Resultados de máscara](../experimentacion/mascaras.qmd).

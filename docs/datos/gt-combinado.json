@@ -1,0 +1,60 @@
+{
+  "crs": "EPSG:32719",
+  "zona": "insumos/shapes/zona_eval.shp",
+  "fuentes": {
+    "gnss": {
+      "entidades_entrada": 938,
+      "tramos_salida": 149,
+      "longitud_recortada_m": 45553.97498675113,
+      "longitud_salida_m": 45553.97498675112
+    },
+    "osm": {
+      "entidades_entrada": 338,
+      "tramos_salida": 363,
+      "longitud_recortada_m": 22630.373019270948,
+      "longitud_salida_m": 22630.373019270955
+    }
+  },
+  "tramos": 512,
+  "longitud_total_m": 68184.34800602208,
+  "entradas": [
+    {
+      "archivo": "outputs/gt_gnss/gnss_ejes.shp",
+      "sha256": "32567f7a3184b1f467aefc80aeaaca324733b0a265c2ffa2e63cdb2efef9bc61"
+    },
+    {
+      "archivo": "outputs/gt_gnss/gnss_ejes.shx",
+      "sha256": "24cc4a6765a81d8665554967573421aacc505e2cb4e26648a49dda42d94f2843"
+    },
+    {
+      "archivo": "outputs/gt_gnss/gnss_ejes.dbf",
+      "sha256": "8f1192b98711cdde9cd67173ccbe6d162bab99bc3f20d5186e098a372cdcb379"
+    },
+    {
+      "archivo": "outputs/gt_gnss/gnss_ejes.prj",
+      "sha256": "d2b17b827a8c8222180a72a4a1358cbfe4e2bc452f049d004a79ca57cf9d0402"
+    },
+    {
+      "archivo": "insumos/shapes/osm_red_vial.gpkg",
+      "sha256": "fb451051a2093597f1a7008ee2543847e591d8866a66cceb0935d39700b2d415"
+    },
+    {
+      "archivo": "insumos/shapes/zona_eval.shp",
+      "sha256": "babf2d07445eff0f49e01436745b180ea0d947e824e5d4c2ede5a7713d2097f9"
+    },
+    {
+      "archivo": "insumos/shapes/zona_eval.shx",
+      "sha256": "d1225106ed20cfbdfbe78d6f28481ec55b623b9f2e40180c0713d5daea70ddc8"
+    },
+    {
+      "archivo": "insumos/shapes/zona_eval.dbf",
+      "sha256": "7f7a8c56c924654c5e78db1477d165e5e449f41cd35cf9ee193e1228d95ab329"
+    },
+    {
+      "archivo": "insumos/shapes/zona_eval.prj",
+      "sha256": "a02a27b1d1982c8516d83398e85a3c8b1aef1713c13ef4d84d7bde17430c07c4"
+    }
+  ],
+  "metodo": "Recorte al polígono, unión de fuentes con prioridad GNSS y eliminación de solapes exactos; sin snapping, buffer ni filtro de clases OSM.",
+  "alcance": "Referencia combinada OSM+GNSS, no validación exhaustiva independiente de terreno."
+}

@@ -1,0 +1,31 @@
+# Ground truth: construcción, versiones y revisión
+
+El GT (ground truth) es aquí una **referencia auxiliar**, no una verdad de terreno exhaustiva. Sus coincidencias permiten medir proximidad; sus ausencias no prueban que una predicción sea falsa.
+
+## Evolución de la referencia
+
+| Versión / estrategia | Estado | Uso legítimo |
+|---|---|---|
+| Eje GNSS inicial | Construido automáticamente | Diagnóstico histórico del box-test |
+| GT combinado OSM+GNSS | Construido en zona_eval | Seguimiento y ajuste exploratorios |
+| Anotación experta por subzonas | Pendiente | Evaluación local independiente de candidatos |
+| GT de polígonos y fondo | Pendiente | Segmentación de superficie |
+| Grafo GT revisado y nodificado | Pendiente | Topología y rutas conectadas |
+
+## Construcción combinada disponible
+
+El archivo `outputs/gt_lineas/gt_lineas.gpkg`, capa `gt_lineas`, contiene **512 tramos y 68,184 km** en EPSG:32719. GNSS aporta 149 tramos y 45,554 km; OSM, 363 tramos y 22,630 km. Se recortó al polígono, se priorizó GNSS y se eliminaron solapes exactos. No hubo snapping, buffers ni filtro de clases OSM.
+
+La auditoría de campaña comprobó equivalencia geométrica y de atributos entre GPKG y Shapefile. Que dos formatos sean equivalentes verifica integridad de exportación; no demuestra corrección de terreno.
+
+## Qué verdad se desea evaluar
+
+**GT visible:** trazas distinguibles en la imagen 2016–2017, apropiadas para estudiar detección visual. **GT existente:** rutas utilizadas aunque estén ocultas, apropiadas para estudiar el producto integrado. La anotación debe registrar visibilidad, clase, incertidumbre y compatibilidad temporal.
+
+## Revisión propuesta
+
+La separación geométrica de desarrollo/reserva está implementada para E03. Sigue pendiente anotar áreas completas con caminos y fondo comprobado, revisar representatividad y congelar la referencia para la evaluación final. La anotación inicial se plantea sin superponer SAM. Los candidatos auxiliares podrán auditarse después, manteniendo procedencia y evitando desplazar la referencia hacia la predicción.
+
+La estrategia híbrida inicial es un antecedente de diseño; las reglas más recientes de E01 gobiernan la campaña. Las cantidades antiguas de tiles sugeridos no significan que exista una muestra revisada.
+
+**Fuentes:** [resumen efectivo](../datos/gt-combinado.json), [estrategia inicial](../fuentes/gt-estrategia.md), [plan vigente](../fuentes/plan.md).

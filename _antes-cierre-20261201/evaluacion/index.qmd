@@ -1,0 +1,21 @@
+# Evaluación
+
+## Qué se compara
+
+Se compara longitud de una referencia auxiliar con longitud de ejes predichos dentro de un dominio común. La calidad medida corresponde a la combinación de inferencia y posprocesamiento declarados, no únicamente al checkpoint de SAM.
+
+![Proceso de evaluación lineal: fijar protocolo, muestrear referencia, preparar eje, medir distancias y agregar indicadores.](../images/diagramas/evaluacion-proceso.svg){fig-alt="Proceso de evaluación lineal: fijar protocolo, muestrear referencia, preparar eje, medir distancias y agregar indicadores."}
+
+[Ampliar diagrama](../images/diagramas/evaluacion-proceso.html).
+
+## Recorrido
+
+| Página | Pregunta |
+|---|---|
+| [Referencia y límites](gt.qmd) | ¿Qué representa el GT y qué puede omitir? |
+| [Separación espacial](espacial.qmd) | ¿Qué territorio participa y qué se reserva? |
+| [Protocolo](protocolo.qmd) | ¿Qué se mantiene común entre variantes? |
+| [Métricas](metricas.qmd) | ¿Qué denominador usa cada indicador? |
+| [Diagnóstico visual](diagnostico.qmd) | ¿Qué se observa y qué requiere revisión? |
+
+Una referencia incompleta permite estudiar cobertura y concordancia. No demuestra que toda predicción fuera de su proximidad sea un falso positivo. Las pruebas de software verifican operaciones y aislamiento; la revisión experta determina qué evidencia representa rutas reales.

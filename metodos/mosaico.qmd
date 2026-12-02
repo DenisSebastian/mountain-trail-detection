@@ -1,0 +1,30 @@
+# Mosaico y solapes
+
+## Por qué hay que unir ventanas
+
+Un tile ofrece contexto local y puede cortar una traza en el borde. El solape hace que un píxel del terreno sea observado desde más de una ventana. Esas predicciones se colocan en una grilla común usando origen y transformación del manifiesto.
+
+![Fusión conceptual de ventanas mediante OR. La posición se recupera del manifiesto.](../images/diagramas/mosaico-solapes.svg){fig-alt="Fusión conceptual de ventanas mediante OR. La posición se recupera del manifiesto."}
+
+[Ampliar diagrama](../images/diagramas/mosaico-solapes.html).
+
+## Regla vigente
+
+Un píxel válido queda detectado si cualquiera de los tiles que lo cubren lo detectó. OR conserva 1 frente a la combinación 1/0; conserva 0 si todas las ventanas válidas indican 0. NoData se excluye. No se interpreta una ventana fallida como predicción cero.
+
+| Tile A | Tile B | Mosaico OR |
+|---|---|---|
+| 1 | 0 | 1 |
+| 0 | 1 | 1 |
+| 1 | 1 | 1 |
+| 0 | 0 | 0 |
+
+La regla puede mantener una detección dudosa propuesta por una sola ventana. Su ventaja operativa no demuestra superioridad frente a prioridad al centro o voto; [E12](../experimentacion/fusion.qmd) ya comparó OR, centro válido y mayoría estricta bajo el mismo dominio y mantuvo OR.
+
+## Productos y controles
+
+Se guarda un mosaico GeoTIFF con grilla, CRS y NoData comunes. Se verifican huellas, alineación y cobertura del dominio. Las instancias duplicadas siguen en sus tablas por tile: el mosaico une píxeles, no identifica objetos únicos.
+
+La selección de desarrollo debe excluir contribuciones de ventanas de reserva. Después se recorta al dominio válido antes de remuestrear a la grilla del eje. [Posprocesamiento](ejes.qmd).
+
+**Fuente:** `python/merge_sam3_masks.py`, [preparación e inferencia](../fuentes/preparacion.md).

@@ -1,0 +1,64 @@
+# Trazas GNSS
+
+## Distribución espacial de la evidencia GNSS
+
+![Densidad de atletas distintos por celda fuente y ejes GNSS derivados, sobre la imagen aclarada.](../images/materiales/mapas/gnss.png){fig-alt="Densidad de atletas distintos por celda fuente y ejes GNSS derivados, sobre la imagen aclarada."}
+
+[Ampliar mapa](../images/materiales/mapas/gnss.png) · [Abrir visor con este material](../images/materiales/mapas/visor.html?material=gnss).
+
+### Cómo interpretarlo
+
+Los colores de claro a oscuro representan 1–2, 3–5, 6–10, 11–20 y 21 o más atletas distintos por celda fuente de 2 m. La capa procede del filtrado GNSS; el mapa resume ese producto para representar el material a esta escala. El cero queda transparente y no demuestra que un camino no exista.
+
+La reducción a la vista de aproximadamente 10 m usa el máximo dentro de cada celda de visualización. Por tanto, el color expresa el mayor conteo fuente representado allí, no el promedio de atletas de una superficie de 10 m ni personas presentes simultáneamente. No se suman esos valores como si fueran usuarios independientes por zona.
+
+Las líneas magenta son ejes automáticos derivados del haz, no rutas validadas. Algunos ejes atraviesan lugares sin imagen válida: la evidencia de uso y la observabilidad en Pléiades no coinciden necesariamente. El contorno ocre delimita zona_eval; el resto del recorte sigue siendo contexto. No se incorporan identificadores de atletas al visor.
+
+<details>
+<summary>Código y reproducción de este mapa</summary>
+
+Desde la raíz del proyecto, con el entorno existente:
+
+```bash
+python/.venv/bin/python book-montain/herramientas/mapas_materiales.py --material gnss
+```
+
+Fragmento de lectura de la fuente:
+
+```python
+import numpy as np
+import rasterio
+from rasterio.warp import reproject
+from rasterio.enums import Resampling
+from rasterio.transform import from_bounds
+
+with rasterio.open("outputs/gt_gnss/gnss_atletas_total.tif") as src:
+    vista = np.zeros((800, 1000), dtype=np.uint16)
+    reproject(rasterio.band(src, 1), vista,
+              src_transform=src.transform, src_crs=src.crs,
+              dst_transform=from_bounds(*src.bounds, 1000, 800),
+              dst_crs=src.crs, resampling=Resampling.max)
+# La escala de colores usa cortes 1, 3, 6, 11 y 21 atletas.
+```
+
+[Ver código completo](../fuentes/mapas_materiales.py.txt) · [Parámetros y procedencia](../datos/mapas-materiales.json).
+
+</details>
+
+## Características del material
+
+Las actividades exportadas de Strava aportan evidencia de uso observada por relojes y teléfonos. El inventario regional registra 65.046 actividades y 448 atletas entre 2010 y 2021. No son las cantidades exclusivas de zona_eval.
+
+| Propiedad | Implicación |
+|---|---|
+| LineString sin tiempo por vértice | No permite filtrar velocidad instantánea |
+| Recorridos repetidos | Pasadas no equivalen a personas distintas |
+| Haz espacial ancho | Requiere representación auxiliar de eje |
+| Predominio de bicicleta en selección histórica | La cobertura no representa todos los usuarios por igual |
+| Periodo distinto de imagen | Posibles diferencias temporales |
+
+La geometría puede contener saltos rectos y cada actividad, múltiples partes cortas. El procedimiento de [pretratamiento GNSS](../metodos/gnss.qmd) corta saltos y prepara densidad por atletas. La [construcción de referencia](../metodos/referencia.qmd) explica cómo se obtiene el eje.
+
+En la campaña actual GNSS no produce la predicción de SAM: es referencia auxiliar. Incorporarlo como entrada sería otra rama y exigiría una evaluación independiente de esa misma evidencia. El libro no incorpora identificadores de atleta.
+
+**Fuente:** `bitacora/insumos/INS-02 Trazas GNSS.md` y [actividad de filtrado](../fuentes/gnss-filtrado.md).

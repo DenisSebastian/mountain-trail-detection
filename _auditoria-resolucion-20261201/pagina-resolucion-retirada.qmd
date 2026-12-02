@@ -1,0 +1,63 @@
+# Resolución y origen
+
+## Conclusión de la auditoría
+
+**El mosaico disponible tiene celdas de 0,5 × 0,5 m; los seis índices del proveedor disponibles describen productos MS con muestreo de 2 × 2 m. No está documentada la transformación entre esos productos y el mosaico.** Por eso no se afirma que la resolución efectiva de la imagen sea de 0,5 m ni que se haya aplicado fusión pancromática.
+
+La auditoría del 1 de diciembre de 2026 distingue evidencia leída en archivos, declaraciones del proveedor e hipótesis de procedencia. No modifica imágenes, coordenadas, resultados ni configuraciones experimentales.
+
+## Qué significan los valores
+
+![Tres grillas ilustradas sobre la misma extensión: producto MS a 2 m, mosaico a 0,5 m y eje de evaluación a 2 m. No se representa la resolución óptica ni se reconstruye la transformación real entre productos.](../images/diagramas/resolucion-muestreo.svg){fig-alt="El producto MS declara muestreo de 2 m, el mosaico tiene celdas de 0,5 m y el eje de evaluación puede usar celdas de 2 m; son conceptos y productos diferentes."}
+
+[Ampliar figura](../images/diagramas/resolucion-muestreo.html).
+
+| Concepto | Qué describe | Qué podemos sostener |
+|---|---|---|
+| Tamaño de celda del archivo | Separación de su grilla en coordenadas del terreno | 0,5 m en mosaico y recorte, comprobados en cabeceras |
+| Muestreo del producto del proveedor | Grilla de entrega declarada en su índice | 2 m en los seis productos MS disponibles |
+| Resolución de adquisición | Muestreo del sensor bajo las condiciones de captura | No se deduce del mosaico procesado ni se confirma con su tamaño de celda |
+| Resolución espacial efectiva | Detalle que el producto permite distinguir tras adquisición y procesamiento | No determinada para este mosaico |
+| Grilla de procesamiento | Representación elegida para GNSS o ejes predichos | 2 m en GNSS; 0,5/1/2 m ensayados en E06 |
+| Exactitud posicional | Correspondencia de las coordenadas con posiciones reales | No se certifica con ninguno de los valores anteriores |
+
+## Evidencia local comprobable
+
+{{< include _tabla-resolucion.qmd >}}
+
+En `C16_17.tif`, la transformación afín tiene pasos **+0,5 m en X y −0,5 m en Y**, bajo EPSG:32719. El signo negativo indica que las filas avanzan hacia el sur. El recorte conserva esos pasos. El código de recorte copia ventanas y cambia su origen; no introduce un remuestreo de 2 a 0,5 m. El teselado conserva esa grilla y reduce valores radiométricos de 16 a 8 bits: cambiar profundidad de bits tampoco equivale a mejorar resolución espacial.
+
+Los índices `insumos/pleiades/preview/*/INDEX.HTM` declaran **Image sampling = 2 x 2**, cuatro bandas, CRS 32719, nivel ORTHO y producto MS. Son metadatos de productos, no una medición hecha sobre el JPEG reducido de previsualización. [Extracto completo y hashes de los índices](../datos/auditoria-resolucion.json).
+
+El mosaico contiene tres bandas sin nombres declarados y no conserva en sus etiquetas una historia verificable de fusión ni su relación con esas seis escenas. Que las escenas y el mosaico estén en la misma carpeta no prueba la cadena de procesamiento.
+
+## Por qué aparecieron dos cifras
+
+La ficha inicial registró el tamaño de celda de 0,5 m y añadió «pansharpened» sin documentar la transformación. El libro heredó esa descripción y algunos rótulos la presentaron como muestreo de adquisición confirmado. Fue una extrapolación no sustentada: la cabecera prueba la grilla del archivo, no el detalle observado por el sensor.
+
+Además, el proyecto usa una grilla de 2 m para GNSS y para parte de la extracción de ejes. Esa coincidencia numérica tiene otro origen y no demuestra la resolución de la imagen. La evidencia MS del proveedor sí respalda el valor de 2 m para **esos productos de entrega**.
+
+Airbus distingue productos multiespectrales a 2 m, pancromáticos a 0,5 m y productos de color a 0,5 m. Explica que el pansharpening combina información multiespectral y pancromática. Esa documentación establece opciones de producto, pero no identifica cuál originó nuestro mosaico. [Productos Pléiades de Airbus](https://space-solutions.airbus.com/oneatlas-my-services/calculate-the-size-of-your-images/) · [Glosario oficial](https://api.oneatlas.airbus.com/guides/oneatlas-data-pay-per-order/g-odp-glossary/).
+
+Un remuestreo de una imagen de 2 a 0,5 m aumenta cuatro veces el número de celdas por lado, dieciséis por unidad de superficie; por sí solo no añade nuevas observaciones del terreno. Una fusión con pancromática sería otro procesamiento y requeriría conservar evidencia de esa banda y del método aplicado. **Ninguno de esos dos escenarios se da por confirmado aquí.**
+
+## Consecuencias para los experimentos
+
+Un tile de 1008 px sigue abarcando 504 m en la grilla georreferenciada existente; no corresponde reinterpretarlo como 2016 m por cambiar la etiqueta de resolución del sensor. Tampoco se modifica la georreferenciación para hacerla coincidir con una resolución nominal.
+
+E06 comparó representaciones del eje, no resoluciones de adquisición ni versiones de imagen. Un eje más fino no demuestra detalle nuevo en la entrada. Las métricas conservadas describen los productos realmente usados y sus límites; las conclusiones sobre detección de detalle submétrico quedan sin respaldo mientras no se resuelva la procedencia.
+
+## Qué falta para cerrar la procedencia
+
+Se necesita vincular `C16_17.tif` con identificadores de escenas, archivos originales, bandas seleccionadas y registro de mosaico/remuestreo/fusión: herramienta, método, parámetros y versiones. Si hubo pancromática, debe identificarse y conservarse su vínculo con el producto. Si no existe ese registro, la limitación debe permanecer explícita en métodos y publicaciones.
+
+## Control para evitar repetir la confusión
+
+La tabla anterior se genera leyendo cabeceras e índices. El [auditor reproducible](../fuentes/auditar_resolucion.py.txt) contrasta nueve rasters, seis índices y el manifiesto de teselado. `--check` falla si cambia la evidencia registrada o reaparecen rótulos ambiguos ya identificados; se integra en la validación del libro.
+
+```bash
+python/.venv/bin/python book-montain/herramientas/auditar_resolucion.py --check
+python3 book-montain/herramientas/verificar_libro.py
+```
+
+El control verifica metadatos y declaraciones concretas; no mide resolución óptica ni sustituye una revisión científica. Las huellas de cabeceras y tamaño de archivo no son hashes de todos los píxeles TIFF. Una afirmación nueva sobre sensor, bandas o resolución requiere evidencia específica y revisión de su alcance antes de incorporarla.

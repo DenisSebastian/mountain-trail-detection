@@ -1,0 +1,47 @@
+# Resolución de ejes
+
+**Registro:** E06 · **Fecha de ejecución:** 27 de noviembre de 2026 · **Estado:** evaluado en desarrollo.
+
+## Pregunta y control
+
+¿Una representación más fina del eje recupera suficiente referencia para justificar su costo? Se mantuvieron las máscaras nativas de paths y trails, confianza 0,20 y máscara 0,50. Se compararon 0,5/1/2 m con **cierre y filtro desactivados en todas las variantes**. No se volvió a ejecutar SAM ni se evaluó reserva.
+
+La referencia permanece común: 23.448 muestras y 46,592325 km, paso 2 m, validez de referencia a 2 m y tolerancia principal 10 m. Las seis ejecuciones verificaron el mismo hash de muestras. Un eje de 0,5 m no demuestra exactitud submétrica del GT.
+
+## Qué cambia visualmente
+
+![Ejemplo real pareado de máscara y ejes a 0,5 y 2 m, sin cierre ni filtro en ambos casos.](../images/ejemplos/mascara-y-eje.png){fig-alt="Ejemplo real pareado de máscara y ejes a 0,5 y 2 m, sin cierre ni filtro en ambos casos."}
+
+[Ver imagen completa](../images/ejemplos/mascara-y-eje.png).
+
+El ejemplo conserva máscara, lugar y ausencia de limpieza, y permite inspeccionar la representación a dos resoluciones. Su selección diagnóstica no estima desempeño global; las cifras siguientes cubren el dominio completo de desarrollo. [Procedimiento de conversión](../metodos/ejes.qmd).
+
+## Resultados
+
+| Prompt | Resolución | Cobertura | Concordancia | F1 exploratorio | Tiempo | Memoria pico |
+|---|---:|---:|---:|---:|---:|---:|
+| paths | 0,5 m | 49,58 % | 54,26 % | 51,81 % | 4,96 s | 1524 MiB |
+| paths | 1,0 m | 49,31 % | 56,76 % | 52,78 % | 1,80 s | 565 MiB |
+| paths | 2,0 m | 49,22 % | 58,80 % | 53,58 % | 0,92 s | 279 MiB |
+| trails | 0,5 m | 47,81 % | 86,81 % | 61,66 % | 5,39 s | 1521 MiB |
+| trails | 1,0 m | 47,72 % | 87,22 % | 61,69 % | 1,83 s | 563 MiB |
+| trails | 2,0 m | 47,66 % | 87,73 % | 61,77 % | 0,92 s | 281 MiB |
+
+
+## Efecto frente a 2 m sin limpieza
+
+En trails, 0,5 m aporta sólo +0,15 pp de cobertura y −0,92 pp de concordancia. El cambio de F1 es −0,11 pp, IC pareado 95 % [−0,43; +0,13]. A 1 m, F1 cambia −0,08 pp, IC [−0,27; +0,09]. No hay mejora concluyente bajo ese procedimiento ni se alcanza el margen práctico de recuperación.
+
+En paths, las resoluciones finas reducen F1: −1,77 pp a 0,5 m, IC [−2,68; −0,80], y −0,81 pp a 1 m, IC [−1,35; −0,32]. Los contrastes usan 2 m dentro de cada prompt; no comparan modelos diferentes.
+
+## Costo e interpretación
+
+Cada variante se ejecutó una vez en un proceso nuevo. El tiempo incluye lectura, extracción, evaluación, bootstrap y diagnóstico de componentes; excluye imports, arranque, inferencia y preparación. La memoria pico incluye todo el proceso y se informa en MiB, aunque el campo fuente se llame `memoria_pico_mb`.
+
+Trails a 0,5 m usó aproximadamente 5,9 veces el tiempo y 5,4 veces la memoria de 2 m en esta medición. No es un benchmark universal. Los componentes raster tampoco prueban conectividad correcta.
+
+## Decisión
+
+**Mantener 2 m para estudiar limpieza en E07.** El control sin limpieza de trails tiene F1 61,77 %, frente a 61,74 % del control histórico con cierre/filtro. Esa diferencia involucra limpieza, no resolución. No se promueve automáticamente eliminar el posproceso histórico.
+
+**Fuentes:** [método completo](../fuentes/e06-resolucion.md), [decisión](../fuentes/e06-decision.md), [tabla CSV](../datos/e06-comparacion.csv), [diferencias pareadas](../datos/e06-pareada.json).

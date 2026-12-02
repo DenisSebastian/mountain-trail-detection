@@ -1,0 +1,11 @@
+# Introducción
+
+## Punto de encuentro entre CIT y CEN
+
+El CIT busca convertir observación de la Tierra, análisis espacial e integración de datos en evidencia útil para decisiones territoriales. El CEN reúne capacidades de desarrollo y operación espacial, procesamiento de información satelital e innovación. La colaboración se explora en la intersección de esas capacidades: partir de **un problema y un usuario concretos**, comprobar datos y aportes, y formular un piloto verificable. Esta complementariedad es una hipótesis de trabajo, sujeta a acuerdos institucionales.
+
+## De la conversación a una propuesta
+
+En la reunión del **27 de octubre de 2026** se planteó que el CIT prepararía tres ideas de interés potencial para ambas instituciones y las presentaría al laboratorio de ideas del CEN. Según el proceso explicado en esa reunión, una iniciativa pasa por recepción, maduración, formulación y evaluación técnica y estratégica antes de un eventual ingreso al portafolio. Preparar una terna **no equivale** a superar esas etapas.
+
+Una propuesta conjunta necesita definir el problema, el usuario, el territorio, los datos y permisos, la validación, los aportes de cada institución y la forma de colaboración. El capítulo siguiente muestra cuánto ha avanzado ese trabajo y qué decisiones permanecen abiertas.

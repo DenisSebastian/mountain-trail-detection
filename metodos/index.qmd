@@ -1,0 +1,30 @@
+# Métodos
+
+## Del dato a una decisión
+
+El proceso tiene cuatro bloques: **pretratamiento, inferencia, posprocesamiento y evaluación**. El diagnóstico de resultados permite diseñar la siguiente variante. La evaluación se realiza después de transformar las predicciones: así se mide el producto que efectivamente se compara.
+
+![Flujo general del trabajo. La referencia GNSS+OSM se construye por una rama distinta de la predicción.](../images/diagramas/metodo-general.svg){fig-alt="Flujo general del trabajo. La referencia GNSS+OSM se construye por una rama distinta de la predicción."}
+
+[Ampliar diagrama](../images/diagramas/metodo-general.html).
+
+## Dos ramas que deben permanecer separadas
+
+La rama de predicción comienza en la imagen y termina en una máscara o eje. La rama de referencia comienza en GNSS y OSM y termina en un GT auxiliar. Ambas se encuentran al calcular distancias. En esta campaña, GNSS y OSM no entran en SAM para producir la predicción.
+
+| Bloque | Entrada → producto | Desarrollo |
+|---|---|---|
+| Pretratamiento de imagen | GeoTIFF → tiles y manifiesto | [Preparar imagen](pretratamiento.qmd) |
+| Preparación de referencia | Trazas y OSM → GT versionado | [Filtrar GNSS](gnss.qmd) y [Construir GT](referencia.qmd) |
+| Inferencia | Tile y prompt → máscaras georreferenciadas | [Inferencia SAM](inferencia.qmd) |
+| Posprocesamiento | Máscaras → mosaico y eje | [Solapes](mosaico.qmd), [Ejes](ejes.qmd) y [Continuidad](continuidad.qmd) |
+| Evaluación | GT y eje → indicadores e incertidumbre | [Evaluación](../evaluacion/index.qmd) |
+| Exportación | Eje seleccionado → nodos y aristas | [Red vectorial](../experimentacion/red.qmd) |
+
+## Producto actual y producto esperado
+
+La [figura de productos](../lectura.qmd) distingue superficie, mosaico, eje raster y red. En el flujo actual, evaluar el eje requiere convertir la máscara antes de medir. Tras la evaluación vienen diagnóstico y decisión; una eventual reconexión añade otra transformación y exige nueva evaluación. No se corrige una predicción usando el GT para luego presentarla como independiente de él.
+
+## Reglas comunes
+
+Cada transformación tiene entradas, parámetros, productos y controles. Comparar variantes exige mantener dominio y referencia compatibles. Si cambia la referencia, se reevalúa el comparador. Cambiar limpieza o resolución modifica el sistema de extracción; su efecto no se atribuye automáticamente a SAM.

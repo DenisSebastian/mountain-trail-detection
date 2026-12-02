@@ -1,0 +1,31 @@
+# Materiales
+
+Los insumos tienen papeles diferentes. La imagen es entrada de SAM; GNSS y OSM construyen una referencia auxiliar. El polígono y las grillas determinan qué territorio participa. Las transformaciones se explican después, en Métodos.
+
+| Material | Papel | Página |
+|---|---|---|
+| Pléiades | Evidencia visual de trazas físicas | [Imagen](pleiades.qmd) |
+| GNSS | Evidencia de uso, con ruido y sesgos | [Trazas](gnss.qmd) |
+| OSM | Cartografía complementaria, no exhaustiva | [OpenStreetMap](osm.qmd) |
+| Área y dominios | Control territorial | [Área de estudio](zona.qmd) |
+
+El desfase entre imagen 2016–2017 y trazas 2010–2021 impide asumir coincidencia temporal perfecta. Antes de interpretar una discrepancia, se revisan visibilidad, fecha y clase. [Preparación de datos](../metodos/index.qmd).
+
+
+## Explorar los materiales sobre el mismo territorio
+
+El visor permite superponer imagen, densidad GNSS, ejes derivados, clases OSM y particiones espaciales. La rueda o los botones cambian el zoom; arrastrar desplaza el mapa. La leyenda cambia con las capas activas y el cursor muestra coordenadas proyectadas.
+
+```{=html}
+<iframe src="../images/materiales/mapas/visor.html" title="Visor espacial local de los materiales del proyecto" style="width:100%;height:900px;border:1px solid #dbe5ea;border-radius:6px" loading="lazy"></iframe>
+```
+
+[Abrir visor a pantalla completa](../images/materiales/mapas/visor.html). Funciona sin servicios externos; se incluyen sólo geometrías e imágenes documentales. Los vectores del visor se simplifican a 2 m para dibujo, sin cambiar las capas fuente ni sus métricas.
+
+## Reproducir las visualizaciones
+
+```bash
+python/.venv/bin/python book-montain/herramientas/mapas_materiales.py --material all
+```
+
+El generador usa Rasterio, NumPy, Shapely, Pyogrio y Pillow del entorno local. Guarda cuatro mapas PNG, las capas reducidas y un HTML autocontenido en `images/materiales/mapas/`; no modifica insumos, no descarga cartografía y no ejecuta SAM. [Código completo](../fuentes/mapas_materiales.py.txt) · [Registro espacial](../datos/mapas-materiales.json).

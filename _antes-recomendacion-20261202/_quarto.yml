@@ -1,0 +1,187 @@
+project:
+  type: book
+  output-dir: docs
+  render:
+    - index.qmd
+    - intro.qmd
+    - lectura.qmd
+    - estado.qmd
+    - materiales/index.qmd
+    - materiales/pleiades.qmd
+    - materiales/gnss.qmd
+    - materiales/osm.qmd
+    - materiales/zona.qmd
+    - metodos/index.qmd
+    - metodos/pretratamiento.qmd
+    - metodos/gnss.qmd
+    - metodos/referencia.qmd
+    - metodos/inferencia.qmd
+    - metodos/mosaico.qmd
+    - metodos/ejes.qmd
+    - metodos/continuidad.qmd
+    - evaluacion/index.qmd
+    - evaluacion/gt.qmd
+    - evaluacion/espacial.qmd
+    - evaluacion/protocolo.qmd
+    - evaluacion/metricas.qmd
+    - evaluacion/diagnostico.qmd
+    - diseno/index.qmd
+    - diseno/comparadores.qmd
+    - experimentacion/parametros.qmd
+    - diseno/decisiones.qmd
+    - experimentacion/index.qmd
+    - experimentacion/base.qmd
+    - experimentacion/tiles.qmd
+    - experimentacion/confianza.qmd
+    - experimentacion/limpieza.qmd
+    - experimentacion/continuidad.qmd
+    - experimentacion/corredores.qmd
+    - experimentacion/optimizacion.qmd
+    - experimentacion/prompts.qmd
+    - experimentacion/mascaras.qmd
+    - experimentacion/interaccion.qmd
+    - experimentacion/resolucion.qmd
+    - experimentacion/limpieza-desarrollo.qmd
+    - experimentacion/fusion.qmd
+    - experimentacion/reconexion.qmd
+    - experimentacion/red.qmd
+    - experimentacion/ablaciones.qmd
+    - resultados/index.qmd
+    - trabajo-futuro/index.qmd
+    - reproducibilidad/index.qmd
+    - registro/cronologia.qmd
+    - reproducibilidad/plantilla.qmd
+    - reproducibilidad/fuentes.qmd
+    - reproducibilidad/revision.qmd
+  resources:
+    - images/**
+    - datos/**
+    - fuentes/**
+    - plantillas/**
+lang: es
+book:
+  title: "Rutas de montaña · Bitácora de experimentación"
+  subtitle: "Datos, métodos, experimentos y decisiones"
+  author: "Centro de Inteligencia Territorial · Universidad Adolfo Ibáñez"
+  date: "2026-12-01"
+  date-format: "D [de] MMMM [de] YYYY"
+  search: true
+  sidebar:
+    title: "Rutas de montaña"
+    collapse-level: 1
+  chapters:
+    - href: index.qmd
+      text: "Inicio"
+    - href: intro.qmd
+      text: "Contexto"
+    - href: lectura.qmd
+      text: "Guía de lectura"
+    - href: estado.qmd
+      text: "Estado actual"
+    - part: materiales/index.qmd
+      chapters:
+        - href: materiales/pleiades.qmd
+          text: "Imagen Pléiades"
+        - href: materiales/gnss.qmd
+          text: "Trazas GNSS"
+        - href: materiales/osm.qmd
+          text: "OpenStreetMap"
+        - href: materiales/zona.qmd
+          text: "Área de estudio"
+    - part: metodos/index.qmd
+      chapters:
+        - href: metodos/pretratamiento.qmd
+          text: "Preparar imagen"
+        - href: metodos/gnss.qmd
+          text: "Preparar GNSS"
+        - href: metodos/referencia.qmd
+          text: "Construir referencia"
+        - href: metodos/inferencia.qmd
+          text: "Inferencia SAM"
+        - href: metodos/mosaico.qmd
+          text: "Mosaico y solapes"
+        - href: metodos/ejes.qmd
+          text: "Máscara a eje"
+        - href: metodos/continuidad.qmd
+          text: "Continuidad y red"
+    - part: evaluacion/index.qmd
+      chapters:
+        - href: evaluacion/gt.qmd
+          text: "Referencia y límites"
+        - href: evaluacion/espacial.qmd
+          text: "Separación espacial"
+        - href: evaluacion/protocolo.qmd
+          text: "Protocolo"
+        - href: evaluacion/metricas.qmd
+          text: "Métricas"
+        - href: evaluacion/diagnostico.qmd
+          text: "Diagnóstico visual"
+    - part: diseno/index.qmd
+      chapters:
+        - href: diseno/comparadores.qmd
+          text: "Comparadores"
+        - href: experimentacion/parametros.qmd
+          text: "Parámetros y variantes"
+        - href: diseno/decisiones.qmd
+          text: "Reglas de decisión"
+    - part: experimentacion/index.qmd
+      chapters:
+        - href: experimentacion/base.qmd
+          text: "Prueba inicial"
+        - href: experimentacion/tiles.qmd
+          text: "Tamaño de tile"
+        - href: experimentacion/confianza.qmd
+          text: "Confianza"
+        - href: experimentacion/limpieza.qmd
+          text: "Limpieza histórica"
+        - href: experimentacion/continuidad.qmd
+          text: "Continuidad guiada"
+        - href: experimentacion/corredores.qmd
+          text: "Corredores auxiliares"
+    - part: experimentacion/optimizacion.qmd
+      chapters:
+        - href: experimentacion/prompts.qmd
+          text: "Prompts"
+        - href: experimentacion/mascaras.qmd
+          text: "Umbral de máscara"
+        - href: experimentacion/interaccion.qmd
+          text: "Interacción"
+        - href: experimentacion/resolucion.qmd
+          text: "Resolución de ejes"
+        - href: experimentacion/limpieza-desarrollo.qmd
+          text: "Limpieza de ejes"
+        - href: experimentacion/fusion.qmd
+          text: "Fusión de tiles"
+        - href: experimentacion/reconexion.qmd
+          text: "Reconexión"
+        - href: experimentacion/red.qmd
+          text: "Red vectorial"
+        - href: experimentacion/ablaciones.qmd
+          text: "Ablaciones"
+    - href: resultados/index.qmd
+      text: "Análisis integrado"
+    - href: trabajo-futuro/index.qmd
+      text: "Trabajo futuro"
+    - part: reproducibilidad/index.qmd
+      chapters:
+        - href: registro/cronologia.qmd
+          text: "Cronología"
+        - href: reproducibilidad/plantilla.qmd
+          text: "Nuevo experimento"
+        - href: reproducibilidad/fuentes.qmd
+          text: "Fuentes y datos"
+        - href: reproducibilidad/revision.qmd
+          text: "Revisión del libro"
+format:
+  html:
+    theme: cosmo
+    css: [style.css, bitacora.css]
+    toc: true
+    toc-title: "En esta página"
+    link-external-newwindow: true
+    code-copy: true
+    number-sections: true
+    fig-cap-location: bottom
+    lightbox: true
+execute:
+  enabled: false

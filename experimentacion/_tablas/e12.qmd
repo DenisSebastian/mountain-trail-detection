@@ -1,0 +1,5 @@
+| Fusión | Cobertura | Concordancia | F1 | Sin verificar (km) |
+|---|---|---|---|---|
+| OR | 47,21 % | 89,18 % | 61,74 % | 1,558 |
+| Centro válido | 45,14 % | 92,06 % | 60,58 % | 1,036 |
+| Mayoría estricta | 42,74 % | 93,38 % | 58,64 % | 0,792 |

@@ -1,0 +1,60 @@
+# Confianza de instancia
+
+**Registro:** Antecedente de confianza · **Contexto:** zona_eval; OSM+GNSS histórico.
+
+## Pregunta y diseño
+
+¿Qué se pierde y qué se conserva al exigir mayor confianza a las instancias SAM? Se procesaron los mismos **130 tiles de 1008 px**, prompt `paths`, máscara 0,50 y conversión de ejes base. Referencia OSM+GNSS; protocolo `0edfe6e3fc36`; tolerancia principal 10 m.
+
+| Confianza | Cobertura prueba | Concordancia prueba | F1 de concordancia prueba | F1 ajuste |
+|---|---:|---:|---:|---:|
+| 0,20 | 29,46 % | 70,09 % | 41,49 % | 61,76 % |
+| 0,35 | 21,10 % | 89,79 % | 34,16 % | 68,08 % |
+| 0,50 | 15,04 % | 93,46 % | 25,91 % | 63,02 % |
+
+## Lectura visual y cuantitativa
+
+::: {.panel-tabset}
+
+### Cobertura
+
+![Cobertura por tolerancia para las tres confianzas.](../images/resultados/confianza-cobertura.svg){fig-alt="Comparación de recuperación GT al variar la confianza"}
+
+**Ejes y leyenda.** Horizontal: tolerancia de correspondencia en metros; más a la derecha admite mayor separación. Vertical: porcentaje de longitud GT recuperada; más alto significa menos referencia omitida a esa tolerancia. Cada color representa una confianza SAM. Línea segmentada = ajuste; continua = prueba. No son dos límites de un intervalo ni se dibujan IC.
+
+**Qué muestra aquí.** A 10 m en prueba, confianza 0,20 recupera 29,46 %; 0,35, 21,10 %; y 0,50, 15,04 %. Exigir más confianza conserva menos recuperación en estas corridas. La distancia vertical entre ajuste y prueba muestra distintos resultados en sus sectores; no es una barra de error ni basta para atribuir la diferencia a una causa. Para decidir, leer también concordancia.
+
+### Concordancia
+
+![Acuerdo espacial por tolerancia; no equivale a precisión real.](../images/resultados/confianza-concordancia.svg){fig-alt="Concordancia de longitud predicha para tres umbrales de confianza"}
+
+**Ejes y leyenda.** Horizontal: tolerancia en metros. Vertical: porcentaje de longitud **predicha** próxima al GT. Un valor alto indica mayor acuerdo con la referencia auxiliar a esa distancia, pero no precisión de terreno. Los colores son confianzas; segmentada = ajuste y continua = prueba. No se dibujan intervalos de confianza.
+
+**Qué muestra aquí.** En prueba a 10 m, confianza 0,50 alcanza 93,46 % de concordancia frente a 70,09 % de 0,20. Sin embargo, 0,50 recupera sólo 15,04 % del GT, frente a 29,46 % de 0,20. Una curva alta puede corresponder a una predicción corta que omite muchos trazados. Por eso no se elige una confianza sólo por maximizar este eje. Al aumentar tolerancia también aumenta el acuerdo porque se admiten predicciones más alejadas.
+
+### Lámina 0,20
+
+![Primera lámina conservada para 0,20.](../images/experimentos/zona-c020.png){fig-alt="Primera lámina de revisión SAM con confianza 0,20"}
+
+### Lámina 0,35
+
+![Primera lámina conservada para 0,35.](../images/experimentos/zona-c035.png){fig-alt="Primera lámina de revisión SAM con confianza 0,35"}
+
+### Lámina 0,50
+
+![Primera lámina conservada para 0,50.](../images/experimentos/zona-c050.png){fig-alt="Primera lámina de revisión SAM con confianza 0,50"}
+:::
+
+Las láminas se ofrecen para inspección general; no constituyen por sí solas una muestra de casos pareados. Para revisar un mismo lugar se deben alinear los overlays por identificador de tile.
+
+## Ejemplo visual pareado
+
+![Comparación real sobre el mismo tile y ventana: paths con máscara 0,50 y tres confianzas.](../images/ejemplos/confianza-pareada.png){fig-alt="Comparación real sobre el mismo tile y ventana: paths con máscara 0,50 y tres confianzas."}
+
+[Ampliar imagen](../images/ejemplos/confianza-pareada.png) · [Procedencia](../datos/ejemplos-visuales.json).
+
+## Interpretación y decisión
+
+Mayor confianza produce menos longitud y mayor acuerdo con el GT, pero disminuye la cobertura. El ranking en ajuste favorece 0,35; no debe justificarse una selección formal usando el mejor resultado de prueba. Se conserva 0,20 como comparador histórico de recuperación para la campaña. Su uso no implica que sea un óptimo demostrado.
+
+**Evidencia:** [comparación CSV](../datos/confianza.csv), [diferencias pareadas](../datos/confianza-pareada.csv). Los valores CSV son fracciones; las tablas del libro muestran porcentajes.

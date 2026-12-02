@@ -1,0 +1,9 @@
+{
+  "definicion": "Mayor distancia a borde entre tiles que cubren cada muestra GT; cerca ≤32 m de coordenadas métricas",
+  "fraccion_omision_cerca_borde": 0.0,
+  "cobertura_cerca": 1.0,
+  "cobertura_interior": 0.47138698554041353,
+  "activar_teselado": false,
+  "regla_previa": "≥10 % de omisión cerca de borde y cobertura cercana ≥10 pp menor",
+  "limite": "Diagnóstico de proximidad, no atribución causal del error ni clasificación de visibilidad"
+}

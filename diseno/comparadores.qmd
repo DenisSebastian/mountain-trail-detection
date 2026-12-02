@@ -1,0 +1,28 @@
+# Comparadores y contextos
+
+## Evitar la expresión «la base» sin apellido
+
+Una configuración sólo es comparable bajo un dominio, referencia y conversión declarados. El mismo prompt y umbral pueden dar porcentajes distintos al cambiar territorio o GT.
+
+| Comparador | Contexto | Uso |
+|---|---|---|
+| paths histórico del box-test | GNSS inicial; protocolo 101bc12e53fa | Tamaño de tile |
+| paths en zona_eval | OSM+GNSS; protocolo 0edfe6e3fc36 | Confianza, limpieza y continuidad históricas |
+| paths en desarrollo | 84 tiles, GT recortado y sin reserva | Control de prompts |
+| trails en desarrollo | Confianza 0,20; máscara 0,50; conversión histórica | Máscara e interacción |
+| 2 m sin limpieza por prompt | paths o trails, sin cierre ni filtro | Resolución de ejes |
+| Cierre 1/mínimo 20 por prompt | 2 m, misma máscara y dominio | Limpieza E07 |
+| OR de trails | Misma conversión 2 m, cierre 1/mínimo 20 | Fusión E12; sin reconexión como control E13 |
+| Paths/trails fijados | OR, conversión histórica, sin reconexión | Ablaciones E15 y contraste futuro E16 |
+
+## Denominadores
+
+El GT combinado tiene 68,184 km geométricos. Su longitud evaluable cambia al aplicar validez raster y seleccionar partición. Desarrollo usa 46,592 km; la prueba histórica de zona_eval es otra selección. Las razones de cobertura no se comparan entre ellas como si reflejaran una misma población.
+
+Una diferencia de F1 entre trails a 2 m sin limpieza y trails a 2 m con limpieza no mide resolución. Para aislarla, el experimento compara todas las resoluciones sin cierre ni filtro, manteniendo muestras de referencia comunes.
+
+## Identificadores y versiones
+
+**Experimento:** pregunta que se prueba. **Variante:** combinación de factores. **Corrida:** ejecución concreta. **Protocolo:** reglas y versiones de referencia, dominio y método. **Comparador:** variante de referencia del contraste. Registrar los cinco evita confundir reutilización de productos con otra inferencia.
+
+[Protocolo espacial](../evaluacion/protocolo.qmd) · [Plantilla de registro](../reproducibilidad/plantilla.qmd).

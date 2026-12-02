@@ -1,0 +1,32 @@
+# Diagnóstico visual
+
+## Observar antes de atribuir causas
+
+Una discrepancia por distancia indica falta de correspondencia con el GT. Por sí sola no demuestra una omisión de sendero visible ni un falso positivo. Puede deberse a referencia incompleta, desplazamiento, cambio temporal, vegetación o predicción errónea. La causa se adjudica revisando evidencia.
+
+## Comparación controlada de máscaras
+
+![Ejemplo diagnóstico real de sensibilidad de máscara. Los paneles mantienen imagen, ventana y confianza.](../images/ejemplos/mascaras-pareadas.png){fig-alt="Ejemplo diagnóstico real de sensibilidad de máscara. Los paneles mantienen imagen, ventana y confianza."}
+
+[Ver imagen completa](../images/ejemplos/mascaras-pareadas.png).
+
+La selección busca la mayor diferencia entre máscaras 0,30 y 0,50 en ventanas completamente válidas de desarrollo. No es una muestra aleatoria ni permite estimar precisión. El amarillo significa propuesta del modelo; no clasifica la superficie como correcta.
+
+## Ficha de revisión
+
+| Campo | Registro necesario |
+|---|---|
+| Lugar | Tile, ventana, coordenadas y dominio |
+| Evidencia | Imagen, GT y productos de la misma versión |
+| Observación | Qué se ve, sin atribución automática |
+| Causa | Confirmada, probable o indeterminada |
+| Visibilidad y tiempo | Visible/oculto/ambiguo; compatibilidad temporal |
+| Revisión | Autor, fecha, criterio y acción |
+
+El catálogo inicial tiene 80 ubicaciones diagnósticas; la revisión de desarrollo preparó doce lugares y dos láminas. Preparar una imagen no completa los campos de revisión ni crea una muestra probabilística.
+
+## Interpretación responsable
+
+Separar el mapa de errores cuantitativos de la adjudicación experta. Si se corrige el GT, guardar una nueva versión y reevaluar el comparador afectado. No desplazar la referencia hacia SAM para mejorar concordancia.
+
+**Fuentes:** [implementación](../fuentes/implementacion.md), [desarrollo](../fuentes/desarrollo.md) y [procedencia de esta lámina](../datos/ejemplos-visuales.json).

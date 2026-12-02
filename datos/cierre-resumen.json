@@ -1,0 +1,70 @@
+{
+  "estado": "desarrollo_automatico",
+  "seleccion": {
+    "inferencia": {
+      "prompt": "trails",
+      "confidence": 0.2,
+      "mask": 0.5
+    },
+    "limpieza": "trails_c1_min20",
+    "fusion": "OR",
+    "reconexion": "sin_reconexion",
+    "resolucion_ejes_m": 2.0
+  },
+  "redes": {
+    "trails": {
+      "pixels": 6257,
+      "arcs": 6228,
+      "nodes": 198,
+      "edges": 169,
+      "components": 33,
+      "isolated_pixels": 0,
+      "source_length_m": 14401.975316028802,
+      "vector_length_m": 14401.975316028818,
+      "length_difference_m": 1.6370904631912708e-11
+    },
+    "paths": {
+      "pixels": 9297,
+      "arcs": 9264,
+      "nodes": 532,
+      "edges": 499,
+      "components": 67,
+      "isolated_pixels": 0,
+      "source_length_m": 21387.73043462385,
+      "vector_length_m": 21387.730434623867,
+      "length_difference_m": 1.8189894035458565e-11
+    }
+  },
+  "referencia_muestras_sha256": "99c47a5ed2304b577bd4fb199660c43fbb8da4a621e114152e3db4545cb66617",
+  "reserva_evaluada": false,
+  "pendientes_expertos": [
+    "E01",
+    "E02",
+    "E08",
+    "E16"
+  ],
+  "metricas_seleccion": {
+    "referencia_km": 46.592324999108335,
+    "prediccion_km": 14.401975541710854,
+    "referencia_cubierta_km": 21.997842289563444,
+    "prediccion_concordante_km": 12.844324581623077,
+    "prediccion_no_verificada_km": 1.5576509600877761,
+    "cobertura": 0.4721344618450448,
+    "concordancia": 0.8918446323161344,
+    "f1_concordancia": 0.6174150136618043,
+    "cobertura_ic": [
+      0.35406347980507125,
+      0.5839297170886204
+    ],
+    "concordancia_ic": [
+      0.7959710835380914,
+      0.9706221523164672
+    ],
+    "bloques": 47,
+    "n_huecos": 122,
+    "largo_huecos_km": 24.47209901312878,
+    "mediana_hueco_m": 73.3923612058758,
+    "p95_hueco_m": 830.3192762413371,
+    "max_hueco_m": 1784.2190525385788
+  }
+}

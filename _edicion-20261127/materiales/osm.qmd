@@ -1,0 +1,17 @@
+# OpenStreetMap como referencia complementaria
+
+## Disponibilidad y evolución
+
+La nota INS-04 del 16 de noviembre aún describía la exportación OSM como pendiente. Los productos posteriores ya registran `insumos/shapes/osm_red_vial.gpkg` como entrada del GT combinado. El libro adopta este estado posterior y conserva la nota inicial como antecedente.
+
+## Qué se incorporó
+
+El resumen del GT registra 338 entidades OSM de entrada y **363 tramos recortados**, con **22,630 km** de longitud de salida. Se unen a los ejes GNSS con prioridad GNSS y eliminación de solapes exactos. No se hizo snapping, buffer ni filtrado de clases OSM en esa construcción.
+
+## Qué requiere revisión
+
+Las clases de sendero, camino y vía pavimentada deben distinguirse antes de una evaluación por clase. No asumir que todas las geometrías importadas representan el objeto de interés. También debe documentarse la fecha del extracto y su compatibilidad temporal con la imagen.
+
+OSM puede haberse construido con apoyo de trazas GNSS; ambas fuentes no garantizan independencia entre sí. El estado actual del GT es **auxiliar o plata**, sin revisión exhaustiva.
+
+**Evidencia:** [resumen de construcción del GT](../datos/gt-combinado.json) y [plan vigente](../fuentes/plan.md).

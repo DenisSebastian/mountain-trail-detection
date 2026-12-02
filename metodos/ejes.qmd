@@ -1,0 +1,37 @@
+# Posprocesamiento de ejes
+
+## Objeto que se transforma
+
+SAM entrega una superficie binaria. La evaluación lineal necesita una representación del trazado. Se agrega la máscara a una grilla de resolución declarada, se realizan las operaciones configuradas y se obtiene un esqueleto raster. Ese eje se utiliza para evaluar; la [red vectorial de desarrollo](../experimentacion/red.qmd) se exporta después y todavía requiere revisión de conectividad real.
+
+![Transformaciones de máscara a eje: dominio, resolución, cierre, esqueleto, filtro y longitud.](../images/diagramas/posproceso-ejes.svg){fig-alt="Transformaciones de máscara a eje: dominio, resolución, cierre, esqueleto, filtro y longitud."}
+
+[Ampliar diagrama](../images/diagramas/posproceso-ejes.html).
+
+## Secuencia y parámetros
+
+Primero se excluyen píxeles fuera de desarrollo en la grilla original del archivo. La agregación por máximo conserva una detección si algún subpíxel válido la contiene. Después se umbraliza y se aplica cierre cuando está activado. Esqueletizar reduce la superficie a un eje de un píxel de ancho.
+
+El filtro identifica componentes de ocho vecinos. Su longitud aproximada es número de píxeles por resolución; elimina componentes aisladas cortas. No poda todas las ramas cortas dentro de un componente grande. Los pesos de longitud del eje consideran pasos horizontales, verticales y diagonales.
+
+![Ejemplo sintético didáctico de cierre, esqueletización y filtro. No es una corrida del proyecto.](../images/ejemplos/operaciones-sinteticas.png){fig-alt="Ejemplo sintético didáctico de cierre, esqueletización y filtro. No es una corrida del proyecto."}
+
+[Ver imagen completa](../images/ejemplos/operaciones-sinteticas.png).
+
+La lámina usa parámetros elegidos para hacer visibles las operaciones. No permite concluir que un hueco real de determinada longitud sea recuperado ni que el cierre cree una conexión correcta.
+
+## Ejemplo sobre datos reales
+
+![Ventana real común: imagen, máscara de entrada y dos ejes almacenados por la evaluación.](../images/ejemplos/mascara-y-eje.png){fig-alt="Ventana real común: imagen, máscara de entrada y dos ejes almacenados por la evaluación."}
+
+[Ver imagen completa](../images/ejemplos/mascara-y-eje.png).
+
+La comparación usa dos productos reales del mismo ensayo, con cierre y filtro desactivados. El encuadre se mantiene y cambia sólo la resolución de representación del eje. No sustituye las métricas de todo desarrollo. El efecto se estudia en [Resolución de ejes](../experimentacion/resolucion.qmd), con cierre y filtro desactivados en todas las variantes.
+
+## Comparadores y producto vectorial
+
+La conversión histórica usa 2 m, cierre 1 px y mínimo aislado 20 m. El experimento de resolución compara 0,5/1/2 m sin limpieza; conservó 2 m; E07 ya evaluó la limpieza y mantuvo cierre 1/mínimo 20 m. Esa decisión no promueve automáticamente eliminar cierre o filtro.
+
+Una red `LineString` exige exportación, nodos en extremos y cruces, aristas, ciclos y procedencia. La reconexión debe identificar enlaces añadidos y controlar errores. E14 ya exporta esa representación para SAM y conserva el grafo fuente. E13 evaluó propuestas y no añadió enlaces; siguen pendientes revisión experta de conexiones y validación local. La construcción de referencia GNSS conserva su propio refinamiento.
+
+**Fuente:** `python/evaluate_routes.py`, [método vigente](../fuentes/evaluacion.md), [resolución](../fuentes/e06-resolucion.md).

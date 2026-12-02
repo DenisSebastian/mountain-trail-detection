@@ -1,0 +1,44 @@
+# H03 · Umbral de confianza en zona_eval
+
+## Pregunta y diseño
+
+¿Qué se pierde y qué se conserva al exigir mayor confianza a las instancias SAM? Se procesaron los mismos **130 tiles de 1008 px**, prompt `paths`, máscara 0,50 y conversión de ejes base. Referencia OSM+GNSS; protocolo `0edfe6e3fc36`; tolerancia principal 10 m.
+
+| Confianza | Cobertura prueba | Concordancia prueba | F1 de concordancia prueba | F1 ajuste |
+|---|---:|---:|---:|---:|
+| 0,20 | 29,46 % | 70,09 % | 41,49 % | 61,76 % |
+| 0,35 | 21,10 % | 89,79 % | 34,16 % | 68,08 % |
+| 0,50 | 15,04 % | 93,46 % | 25,91 % | 63,02 % |
+
+## Lectura visual y cuantitativa
+
+::: {.panel-tabset}
+
+### Cobertura
+
+![Cobertura por tolerancia para las tres confianzas.](../images/resultados/confianza-cobertura.svg){fig-alt="Comparación de recuperación GT al variar la confianza"}
+
+### Concordancia
+
+![Acuerdo espacial por tolerancia; no equivale a precisión real.](../images/resultados/confianza-concordancia.svg){fig-alt="Concordancia de longitud predicha para tres umbrales de confianza"}
+
+### Lámina 0,20
+
+![Primera lámina conservada para 0,20.](../images/experimentos/zona-c020.png){fig-alt="Primera lámina de revisión SAM con confianza 0,20"}
+
+### Lámina 0,35
+
+![Primera lámina conservada para 0,35.](../images/experimentos/zona-c035.png){fig-alt="Primera lámina de revisión SAM con confianza 0,35"}
+
+### Lámina 0,50
+
+![Primera lámina conservada para 0,50.](../images/experimentos/zona-c050.png){fig-alt="Primera lámina de revisión SAM con confianza 0,50"}
+:::
+
+Las láminas se ofrecen para inspección general; no constituyen por sí solas una muestra de casos pareados. Para revisar un mismo lugar se deben alinear los overlays por identificador de tile.
+
+## Interpretación y decisión
+
+Mayor confianza produce menos longitud y mayor acuerdo con el GT, pero disminuye la cobertura. El ranking en ajuste favorece 0,35; no debe justificarse una selección formal usando el mejor resultado de prueba. Se conserva 0,20 como comparador histórico de recuperación para la campaña. Su uso no implica que sea un óptimo demostrado.
+
+**Evidencia:** [comparación CSV](../datos/confianza.csv), [diferencias pareadas](../datos/confianza-pareada.csv). Los valores CSV son fracciones; las tablas del libro muestran porcentajes.

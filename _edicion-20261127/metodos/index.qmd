@@ -1,0 +1,21 @@
+# Métodos
+
+## Del material al indicador
+
+1. Recortar Pléiades y conservar dominio válido.
+2. Preparar PNG con contraste común y manifiesto espacial.
+3. Ejecutar SAM 3 con configuración versionada.
+4. Unir máscaras solapadas, excluyendo NoData.
+5. Convertir la máscara a eje para comparar longitudes.
+6. Medir distancias respecto al GT y agregar por partición.
+7. Registrar evidencia y decidir si conservar o promover una variante.
+
+La [inferencia](inferencia.qmd) y la [extracción de ejes](ejes.qmd) cambian objetos distintos. Modificar umbrales de SAM requiere su propia ejecución o un caché crudo verificable; modificar limpieza del eje permite reutilizar las máscaras existentes.
+
+![Flujo vigente de evaluación lineal, extraído de la documentación técnica del proyecto.](../images/diagramas/01-flujo-lineal.svg){fig-alt="Máscaras y líneas GT se transforman en muestras y pesos de longitud para medir distancias en ambos sentidos"}
+
+## Diseño comparativo
+
+Mantener fijo dominio, referencia y protocolo al comparar variantes. Cambiar un factor por vez durante el diagnóstico; probar interacciones y ablaciones cuando su contribución esté definida. Una nueva referencia obliga a evaluar de nuevo la base.
+
+**Fuente:** [guía técnica vigente](../fuentes/evaluacion.md).

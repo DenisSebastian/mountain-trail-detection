@@ -1,0 +1,27 @@
+# Imagen Pléiades y preparación
+
+## Material de entrada
+
+| Propiedad | Registro |
+|---|---|
+| Raster original | `insumos/pleiades/C16_17.tif` |
+| CRS | EPSG:32719 · WGS 84 / UTM 19S |
+| Resolución | 0,5 m/píxel |
+| Bandas | Tres, uint16; sin nombres declarados |
+| NoData original | 65535 |
+| Recorte | `C16_17_box-test.tif`, 20.032 × 16.000 px |
+| Preparación para SAM | PNG RGB de 8 bits; contraste global p2–p98 |
+| Teselado histórico | 361 ventanas de 1008 × 1008 px; solape solicitado 128 px |
+
+## Decisiones de preparación
+
+El contraste común evita que cada tile cambie por separado su escala de intensidad. El manifiesto conserva posición y ventana para devolver las máscaras a coordenadas proyectadas. Debe registrarse el solape efectivo: el teselador distribuye ventanas y puede superar el solape solicitado.
+
+Las previsualizaciones disponibles corresponden a escenas de febrero de 2016 y 2017. La composición exacta del mosaico y la fecha efectiva de cada sector requieren confirmación. La fecha de un archivo no sustituye la fecha de adquisición.
+
+::: {.callout-warning}
+## Control pendiente
+La asociación 1→R, 2→G, 3→B es una hipótesis de preparación. Se debe confirmar con metadatos del proveedor antes de interpretar nuevos ensayos de contraste. También queda por confirmar el permiso de publicación de figuras y derivados.
+:::
+
+**Fuente operativa:** [preparación y parámetros](../fuentes/preparacion.md). Nota de inventario original: `bitacora/insumos/INS-01 Imagen satelital Pléiades.md`.

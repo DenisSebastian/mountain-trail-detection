@@ -1,0 +1,16 @@
+# Exploración inicial
+
+## Qué aprendimos antes de la campaña
+
+Estos ensayos construyeron la viabilidad y los primeros comparadores. No son etapas de una única evaluación: el tamaño de tile usa GNSS histórico del box-test y otros antecedentes usan OSM+GNSS en zona_eval. Sus porcentajes se leen dentro de cada contexto.
+
+| Ensayo | Pregunta | Qué se conserva |
+|---|---|---|
+| [Prueba inicial](base.qmd) | ¿SAM produce propuestas localizables? | Flujo ejecutable y productos |
+| [Tamaño de tile](tiles.qmd) | ¿Menor ventana mejora cobertura? | 1008 px como decisión práctica |
+| [Confianza](confianza.qmd) | ¿Qué longitud se pierde al exigir más score? | Compromiso cobertura/concordancia |
+| [Limpieza](limpieza.qmd) | ¿Cierre y filtro mejoran la comparación? | Base histórica y alternativas |
+| [Continuidad](continuidad.qmd) | ¿Semillas conservan mejor soporte? | Candidata sin mejora concluyente |
+| [Corredores](corredores.qmd) | ¿Cómo cambia el acuerdo de área con ancho supuesto? | Diagnóstico auxiliar, no precisión final |
+
+La campaña de [optimización en desarrollo](optimizacion.qmd) introduce separación espacial y controles adicionales. Antes de leer resultados, consultar [parámetros](parametros.qmd) y [comparadores](../diseno/comparadores.qmd).

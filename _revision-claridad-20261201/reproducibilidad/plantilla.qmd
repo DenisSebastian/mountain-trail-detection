@@ -1,0 +1,28 @@
+# Ficha para un nuevo experimento
+
+## Unidad mínima del registro
+
+Usar una ficha por pregunta y una fila por variante. Las repeticiones conservan un `run_id` distinto. [Descargar plantilla Quarto](../plantillas/experimento.qmd.txt) · [Plantilla JSON de corrida del plan](../datos/plantilla-corrida.json).
+
+| Campo | Qué debe quedar claro |
+|---|---|
+| Pregunta e hipótesis | Qué efecto se desea probar |
+| Estado y fecha | Planificado, ejecutado, evaluado o decisión final |
+| Base y padre | De dónde hereda sus parámetros |
+| Factor cambiado | Unidades, niveles y controles |
+| Dominio / GT / protocolo | Qué población se compara y con qué referencia |
+| Corridas y hashes | Archivo efectivo, código, datos y entorno |
+| Resultado | Métrica, partición, tolerancia, IC y costo |
+| Análisis | Efecto, errores y explicaciones aún no comprobadas |
+| Decisión | Promover, conservar base, descartar o inconcluso |
+| Próximo paso | Condición verificable para avanzar |
+
+## Estructura repetible
+
+**Pregunta → materiales → método → variantes → resultados → revisión visual → límites → decisión.** Una tabla vacía indica que falta registrar un dato; no se rellena con cero. Un proceso fallido mantiene su log y no se representa como predicción nula.
+
+## Distinción de estados
+
+La campaña propone `planificado → preparado → ejecutando → completado → evaluado → promovido / descartado / inconcluso`. Un fallo queda como `fallido`. Completar archivos no significa que exista evaluación científica ni promoción automática.
+
+**Fuente:** [reglas de trazabilidad](../fuentes/plan.md).

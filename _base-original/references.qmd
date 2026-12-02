@@ -1,0 +1,39 @@
+# Bibliografía {.unnumbered}
+
+## Fuentes institucionales y lecturas de apoyo
+
+- [Fuerza Aérea de Chile: estructura orgánica y función del CEN](https://fach.mil.cl/gob_transp/organica/emgcen.html). Fuente institucional para el capítulo Misión.
+- [Fuerza Aérea de Chile: inauguración del Centro Espacial Nacional](https://fach.mil.cl/presidente-de-la-republica-inaugura-el-centro-espacial-nacional-hito) (23-12-2025).
+- [Fuerza Aérea de Chile: rol del CEN presentado por su director](https://fach.mil.cl/fuerza-aerea-dio-a-conocer-el-rol-del-centro-espacial-nacional-en-feria) (27-07-2026).
+- [Fuerza Aérea de Chile: ensamblaje de SNSAT-1 y SNSAT-2](https://fach.mil.cl/centro-espacial-nacional-avanza-en-la-construccion-de-dos-nuevos-satelites) (25-08-2026).
+
+### Fuentes empleadas para especificar la terna
+
+- Flores-Ferrer, A. y cols. (2026). [*Dynamics of Native Forests and Exotic Tree Plantations in Southern Chile*](https://doi.org/10.3390/land15010188). *Land*, 15(1), 188.
+- Silva, M. y cols. (2023). [*Automated Detection and Analysis of Massive Mining Waste Deposits Using Sentinel-2 Satellite Imagery and Artificial Intelligence*](https://doi.org/10.3390/rs15204949). *Remote Sensing*, 15(20), 4949. Estudia botaderos de estériles y lixiviación, no un catastro de relaves.
+- Eudaric, J. y cols. (2024). [*A satellite imagery-driven framework for rapid resource allocation in flood scenarios to enhance loss and damage fund effectiveness*](https://doi.org/10.1038/s41598-024-69977-1). *Scientific Reports*, 14, 19290.
+- Olofsson, P. y cols. (2014). [*Good practices for estimating area and assessing accuracy of land change*](https://doi.org/10.1016/j.rse.2014.02.015). *Remote Sensing of Environment*, 148, 42–57.
+- Datos y antecedentes institucionales: [CONAF, catastro regional](https://sit.conaf.cl/?pid=222); [SERNAGEOMIN, catastro de relaves](https://www.sernageomin.cl/catastro-relaves.html); [DGA, estaciones](https://dga.mop.gob.cl/estadisticas-estaciones-dga/); [IDE Chile, Geoportal](https://c.ide.cl/index.php/productos-y-servicios/herramientas/geoportal-de-chile).
+- Documentación de imágenes: [USGS, Landsat Surface Reflectance](https://www.usgs.gov/landsat-missions/landsat-surface-reflectance); [Copernicus, Sentinel-1](https://documentation.dataspace.copernicus.eu/Data/Sentinel1.html) y [Sentinel-2](https://documentation.dataspace.copernicus.eu/Data/Sentinel2.html).
+
+## Antecedentes científicos para las ideas
+
+Estos trabajos ofrecen antecedentes metodológicos. No constituyen evidencia de factibilidad local ni justifican por sí solos los puntajes de la evaluación interna.
+
+| Idea | Caso citado |
+|---|---|
+| A1 | [Superficies impermeables con datos ópticos y SAR](https://www.sciencedirect.com/science/article/pii/S1569843223004326) |
+| A2 | [Dinámica de bosque nativo y plantaciones en Chile](https://www.mdpi.com/2073-445X/15/1/188) |
+| A3 | [Inundación estacional en humedales](https://www.sciencedirect.com/science/article/pii/S0303243422000927) |
+| A4 | [Cambios costeros con Landsat y Sentinel-2](https://repository.library.noaa.gov/view/noaa/70962) |
+| A5 | [Cambios glaciares en los Andes centrales](https://www.sciencedirect.com/science/article/pii/S0895981119301026) |
+| B1 | [Extracción de huellas de edificios](https://www.tandfonline.com/doi/abs/10.1080/14498596.2022.2037473) |
+| B2 | [Extracción de caminos](https://www.sciencedirect.com/science/article/pii/S092427162300206X) |
+| B3 | [Mapeo de copas urbanas](https://www.mdpi.com/2072-4292/15/3/765) |
+| B4 | Referencia científica específica pendiente. |
+| B5 | [Depósitos mineros con Sentinel-2 e IA](https://www.mdpi.com/2072-4292/15/20/4949) |
+| C1 | [Severidad de incendios con Sentinel-2](https://www.tandfonline.com/doi/full/10.1080/01431161.2023.2205981) |
+| C2 | [Inundación y exposición de edificios y población](https://www.nature.com/articles/s41598-024-69977-1) |
+| C3 | [Deslizamientos en los Andes patagónicos](https://www.mdpi.com/2072-4292/14/18/4622) |
+| C4 | [Arbolado y calor urbano](https://www.sciencedirect.com/science/article/pii/S1618866723002868) |
+| C5 | [Requerimientos de riego en la cuenca del Maipo](https://www.sciencedirect.com/science/article/pii/S2772737822000335) |

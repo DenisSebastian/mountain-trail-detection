@@ -1,0 +1,28 @@
+# Optimización en desarrollo
+
+## Qué caracteriza esta campaña
+
+La campaña `zona_eval_20261126_v1` congela entradas y usa un dominio de desarrollo separado de la reserva propuesta. La predicción principal procede sólo de imagen. Sus resultados permiten preselección exploratoria con GT auxiliar, no validación científica final.
+
+| Trabajo | Registro técnico | Estado y decisión |
+|---|---|---|
+| Congelar entradas y código | E00 | Completado; copias y SHA-256 |
+| Revisar referencia y particiones | E01 | Parcial; controles automáticos y separación disponibles; anotación pendiente |
+| Reproducir comparador y diagnosticar | E02 | Parcial; métricas reproducidas; causas sin adjudicar |
+| [Prompts](prompts.qmd) | E03 | Evaluado; paths comparador y trails candidato |
+| [Umbral de máscara](mascaras.qmd) | E04 | Evaluado; conservar 0,50 |
+| [Interacción](interaccion.qmd) | E05 | Evaluado; conservar confianza 0,20/máscara 0,50 |
+| [Resolución de ejes](resolucion.qmd) | E06 | Evaluado; conservar 2 m para E07 |
+| Limpieza de ejes | E07 | Siguiente ensayo planificado |
+
+## Por qué las etapas parciales no impiden todo diagnóstico
+
+La auditoría, reproducción e aislamiento espacial permiten ejecutar comparaciones exploratorias. La revisión de clases, visibilidad, RGB y anotación sigue pendiente; por ello ningún ranking completa E01/E02 ni promueve una mejora científica final.
+
+## Evidencia y alcance
+
+La congelación verificó 130 tiles y equivalencia GPKG/Shapefile. La base histórica se reprodujo con diferencias cero. Desarrollo usa 84 tiles y su propio GT recortado: no comparar sus porcentajes como mejora directa frente a la prueba histórica de zona_eval.
+
+Las variantes conservan configuraciones, código, hashes y decisiones. El siguiente candidato hereda sólo cambios preseleccionados; las demás ramas se conservan para ablaciones o se descartan explícitamente.
+
+[Mapa de parámetros](parametros.qmd) · [Reglas de decisión](../diseno/decisiones.qmd) · [Registro técnico actualizado](../datos/campana.csv).

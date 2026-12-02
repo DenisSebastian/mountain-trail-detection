@@ -1,0 +1,130 @@
+{
+  "definicion": "[(c,m)-(0.2,m)]-[(c,0.5)-(0.2,0.5)]",
+  "ambito": "desarrollo",
+  "contrastes": {
+    "c010_m030": {
+      "bloques": 53,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "contrastes": {
+        "cobertura": {
+          "interaccion_pp": -13.063381123018042,
+          "ic95_pp": [
+            -20.115071914644595,
+            -7.017870082561885
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "interaccion_pp": 53.0157430418585,
+          "ic95_pp": [
+            38.35549534627135,
+            65.37955651694655
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "interaccion_pp": 19.156389511923493,
+          "ic95_pp": [
+            8.952374480760128,
+            27.796665370700296
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c010_m070": {
+      "bloques": 52,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "contrastes": {
+        "cobertura": {
+          "interaccion_pp": -2.4357615059063695,
+          "ic95_pp": [
+            -4.088422119526694,
+            -0.7774589840808521
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "interaccion_pp": 33.65609389122879,
+          "ic95_pp": [
+            20.841959028555728,
+            46.80551690808313
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "interaccion_pp": 26.088741066758146,
+          "ic95_pp": [
+            17.34961574371808,
+            34.088318702748964
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c035_m030": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "contrastes": {
+        "cobertura": {
+          "interaccion_pp": -0.5770843686571103,
+          "ic95_pp": [
+            -2.512272390690481,
+            1.2168191351425088
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "interaccion_pp": 47.78113105318459,
+          "ic95_pp": [
+            31.559025874365055,
+            60.325263087347146
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "interaccion_pp": 19.164437350675083,
+          "ic95_pp": [
+            9.614023523543239,
+            27.163763182414826
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c035_m070": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "contrastes": {
+        "cobertura": {
+          "interaccion_pp": 1.3943555362228799,
+          "ic95_pp": [
+            0.16759570248028782,
+            3.230165159672892
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "interaccion_pp": -2.348842901615167,
+          "ic95_pp": [
+            -4.8238617575536615,
+            0.6293782791672828
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "interaccion_pp": 0.573892141079746,
+          "ic95_pp": [
+            -0.8142039952923442,
+            2.31807549155368
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# Revisión del libro
+
+**Revisión editorial: 1 de diciembre de 2026.** Se revisaron las 44 páginas de la edición anterior, su navegación, figuras, fuentes y concordancia con el registro de experimentos. Esta revisión amplía la explicación; no ejecuta nuevos experimentos ni modifica sus resultados.
+
+## Diagnóstico y cambios aplicados
+
+| Problema encontrado | Por qué dificultaba la lectura | Mejora incorporada |
+|---|---|---|
+| Conceptos definidos después de usarlos | Desarrollo podía confundirse con entrenamiento y reserva con área protegida | [Guía inicial](../lectura.qmd), definiciones antes del visor y leyenda funcional |
+| Objetivo de clase todavía heterogéneo | Ruta visible, recorrido de uso y sendero podían confundirse | Definición del alcance actual y clasificación pendiente explícita en Contexto/E01 |
+| Productos nombrados sin contraste visual suficiente | Máscara, eje y red podían parecer equivalentes | Figura de representaciones y alcance de cada producto |
+| Tabla de protocolo con una única «base» | Mezclaba conversión histórica con el ensayo de resolución sin limpieza | [Protocolo por contexto](../evaluacion/protocolo.qmd) y controles separados |
+| Conteos espaciales incompletos | 84 + 36 no explicaba los 130 tiles de zona_eval | Jerarquía de ventanas y 10 no admitidas por la separación de huellas |
+| Estados y pasos siguientes de fechas diferentes | E06 aparecía a la vez como futuro y evaluado | Cierre actualizado de E03–E05 y distinción entre cronología y estado actual |
+| Candidatura confundible con validación | Un ranking podía leerse como mejora científica demostrada | Alcance explícito de trails y reglas de promoción |
+| Colores y símbolos variables en mapas | Un relleno de sector y un contorno podían interpretarse como la misma capa | Contorno de zona_eval consistente y símbolos de línea/área diferenciados |
+| Ensayo de corredores sin cifras en su página | El lector debía abrir el CSV para ver el efecto del ancho | Extracto de resultados existentes e interpretación con predicción fija |
+| Descripción del futuro poco vinculada al cierre | Faltaba saber qué evidencia permitiría entregar el producto | Dependencias, controles y productos de aceptación |
+| Pies y textos alternativos genéricos | «E04 flujo» no explicaba la figura | Pies descriptivos y diagramas con lectura de productos, territorio y cierre |
+| Texto justificado en columnas estrechas | Espacios irregulares y lectura menos fluida | Alineación izquierda y espaciado en la extensión de estilos |
+
+Se mantiene la estructura de carpetas, los títulos breves del menú y el estilo base. Materiales, métodos, evaluación y diseño conservan páginas propias; los resultados se leen después de conocer sus reglas.
+
+## Lo que sigue faltando en el proyecto
+
+| Evidencia pendiente | Qué conclusión limita | Cómo cerrarla |
+|---|---|---|
+| Bandas, fechas efectivas y temporalidad | Atribuir errores a contraste o a ausencia de rutas | Registrar metadatos de imagen y fuentes |
+| Clases y visibilidad de la referencia | Llamar precisión real a la concordancia | Revisar y versionar GT; anotar caminos, fondo y ambigüedad |
+| Causas adjudicadas de discrepancias | Explicar por qué falla una variante | Revisar casos con evidencia y autor de adjudicación |
+| Revisión de limpieza y conexiones | Validar efectos sobre rutas reales | E07 ya conserva cierre 1/mínimo 20 m; falta revisión experta |
+| Conexiones reales de la red | Afirmar conectividad o navegabilidad | E14 ya exporta la red; falta revisión experta de conexiones |
+| Evaluación final con diseño revisado | Afirmar generalización y mejora científica | Cerrar candidatos y GT antes de una nueva evaluación |
+
+Estos vacíos no se completan con redacción o esquemas. Permanecen visibles en [Estado actual](../estado.qmd) y [Trabajo futuro](../trabajo-futuro/index.qmd), con productos verificables y sin resultados supuestos.
+
+## Verificación de la edición
+
+La edición se reconstruye con Quarto. El [validador local](../fuentes/verificar_libro.py.txt) comprueba páginas esperadas, enlaces y anclas locales, estructura SVG, procedencia mediante SHA-256 y conservación de `style.css`. Su [informe](../datos/validacion-libro.json) verifica integridad documental, sin certificar contenido científico ni todas las funciones interactivas. La revisión visual complementa ese control para detectar rótulos cortados, contraste y legibilidad.
+
+Para futuras revisiones, contrastar cada ficha con el registro efectivo y conservar la fecha del resultado. Un cambio editorial no debe convertirse en un nuevo hito experimental.
+
+## Actualización de experimentos
+
+El cierre del 1 de diciembre incorpora E07 y E12–E15 con evidencia; E08–E11 permanecen pendientes o no activadas. Se actualizaron estados, métodos, parámetros, figuras, síntesis y trabajo futuro para distinguir redes de desarrollo disponibles de validación local pendiente. Se verificaron manifiestos y reproducción portátil. E17 se describe como paquete de desarrollo mientras E16 siga sin evaluación.

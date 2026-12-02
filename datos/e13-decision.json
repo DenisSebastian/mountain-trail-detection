@@ -1,0 +1,10 @@
+{
+  "estado": "evaluado_diagnostico_no_promovido",
+  "propuestas_por_estado": {
+    "orientacion": 11,
+    "misma_componente": 34,
+    "soporte_imagen_insuficiente": 9
+  },
+  "red_seleccionada": "sin_reconexion",
+  "motivo": "Falta revisión independiente de conexiones; métricas GT auxiliar no la sustituyen"
+}

@@ -1,0 +1,27 @@
+# Bitácora de experimentación {.unnumbered}
+
+::: {.book-lead}
+Detección de rutas de montaña con SAM 3. **Edición documental: 1 de diciembre de 2026**. Resultados incorporados hasta el experimento de resolución de ejes, ejecutado el 27 de noviembre.
+:::
+
+Este libro explica cómo se preparan los datos, cómo se generan y transforman las predicciones, y qué muestran los experimentos. El producto esperado es una red vectorial de rutas; los productos actuales permiten evaluación exploratoria, pero todavía no validan una red final independiente.
+
+## Recorrido de lectura
+
+| Para comprender… | Leer |
+|---|---|
+| El problema y los datos | [Contexto](intro.qmd) y [Materiales](materiales/index.qmd) |
+| Cómo se pasa del dato al resultado | [Métodos](metodos/index.qmd) y [Evaluación](evaluacion/index.qmd) |
+| Qué cambia en cada ensayo | [Diseño experimental](diseno/index.qmd) y [Parámetros](experimentacion/parametros.qmd) |
+| Qué se observó | [Exploración inicial](experimentacion/index.qmd) y [Optimización en desarrollo](experimentacion/optimizacion.qmd) |
+| Qué se conserva y qué falta | [Síntesis](resultados/index.qmd), [Estado](estado.qmd) y [Trabajo futuro](trabajo-futuro/index.qmd) |
+
+## Estado en una mirada
+
+Se ejecutaron la preparación, inferencia y evaluación auxiliar. La campaña comparó prompts, umbrales, su interacción y resolución de ejes. Se conserva **trails, confianza 0,20 y máscara 0,50** como configuración provisional; **2 m** se mantiene para estudiar limpieza. La revisión experta de la referencia y la evaluación final siguen pendientes.
+
+## Cómo interpretar el libro
+
+Los capítulos usan nombres descriptivos. Los códigos E00–E17 se conservan como identificadores técnicos dentro de las fichas, sin exigir que el lector memorice la numeración. Los antecedentes tienen su propio contexto y no forman una secuencia comparable con la campaña actual.
+
+Las figuras distinguen **diagramas conceptuales**, **ejemplos sintéticos** y **productos reales**. Renderizar este libro no vuelve a ejecutar SAM ni las métricas. Una traza detectada no acredita acceso público, autorización o transitabilidad.

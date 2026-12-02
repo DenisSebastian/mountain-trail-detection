@@ -1,0 +1,11 @@
+<!-- Ficha generada desde cabeceras e índices del proveedor. -->
+| Propiedad | Valor |
+|---|---|
+| Mosaico utilizado | `insumos/pleiades/C16_17.tif` |
+| Muestreo de productos multiespectrales (MS) | 2 × 2 m; cuatro bandas, según los índices del proveedor |
+| Tamaño de celda del mosaico utilizado | 0,5 × 0,5 m; comprobado en la cabecera GeoTIFF |
+| Resolución efectiva del mosaico | Sin confirmar; falta el registro de su generación |
+| Bandas del mosaico | 3, uint16; identificación RGB pendiente |
+| Sistema de coordenadas | EPSG:32719 · WGS 84 / UTM 19S |
+| Recorte box-test | 20.032 × 16.000 px; conserva la celda del mosaico |
+| NoData | 65535 |

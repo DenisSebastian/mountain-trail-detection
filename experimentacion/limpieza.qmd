@@ -1,0 +1,28 @@
+# Limpieza histórica
+
+**Registro:** Antecedente de conversión · **Contexto:** zona_eval; OSM+GNSS histórico.
+
+## Pregunta y diseño
+
+¿La limpieza geométrica del eje mejora la evaluación sin repetir inferencia? Se reutilizó la máscara base y se compararon **nueve combinaciones**: cierre 0/1/2 píxeles × mínimo aislado 0/20/50 m, manteniendo 2 m de resolución y el protocolo vigente.
+
+| Variante | F1 ajuste | F1 prueba | Cobertura prueba | Concordancia prueba |
+|---|---:|---:|---:|---:|
+| Base: cierre 1, mínimo 20 m | 61,76 % | 41,49 % | 29,46 % | 70,09 % |
+| Seleccionada en ajuste: cierre 2, mínimo 50 m | 62,94 % | 40,99 % | 28,60 % | 72,31 % |
+
+![Curvas del barrido de limpieza geométrica.](../images/resultados/limpieza-cobertura.svg){fig-alt="Cobertura según tolerancia y combinación de cierre y mínimo de componente"}
+
+**Cómo leer este gráfico.** Horizontal: tolerancia en metros. Vertical: porcentaje de longitud GT cubierta. Los colores identifican el cierre en píxeles y el mínimo de componente aislada en metros; “Base” es cierre 1 px y mínimo 20 m. Segmentada = ajuste; continua = prueba. Los IC no están representados en estas curvas.
+
+**Interpretación del resultado.** Las curvas próximas indican cambios pequeños de cobertura bajo varias limpiezas, no equivalencia estadística demostrada. A 10 m en prueba, la base cubre 29,46 % y cierre 2/mínimo 50 m, 28,60 %. Esa variante fue seleccionada por F1 en ajuste: el gráfico muestra sólo cobertura, por lo que no permite reconstruir por sí solo ese ranking ni valorar concordancia. Estar más alto a 30 m no sustituye el contraste a la tolerancia principal fijada.
+
+## Interpretación
+
+La variante seleccionada por ajuste no mejoró el F1 de prueba respecto a la base. La tabla completa contiene combinaciones con otros compromisos, pero escogerlas por su prueba sería reutilizar esa partición para ajustar.
+
+## Decisión
+
+La decisión histórica fue conservar la base y estudiar por separado resolución y limpieza. [E06](resolucion.qmd) ya evaluó resolución y conserva 2 m; [E07](limpieza-desarrollo.qmd) ya evaluó limpieza a esa resolución en desarrollo; conserva cierre 1/mínimo 20 m. El mínimo de componente aislada no poda ramas de un componente grande. El cierre debe documentarse en píxeles y soporte físico; no corresponde llamarlo directamente distancia máxima de reconexión.
+
+**Fuente:** [barrido completo](../datos/limpieza.csv), origen `outputs/evaluacion_gt_lineas_barrido/0edfe6e3fc36/`.

@@ -1,0 +1,77 @@
+# E04 · Sensibilidad de máscara
+
+::: {.callout-note}
+## Estado: ejecutado y evaluado en desarrollo
+Ejecución del **27 de noviembre de 2026**. Se conserva **trails, confianza 0,20 y máscara 0,50** para continuar con E05. No se promueve un cambio de máscara ni se evalúa la reserva propuesta. `paths` se mantiene como comparador histórico.
+:::
+
+## Pregunta y diseño
+
+¿El umbral de máscara mejora la recuperación sin deteriorar el acuerdo espacial? Se compararon **0,30 / 0,50 / 0,70**, manteniendo el prompt `trails` preseleccionado en [E03](prompts.qmd), confianza de instancia 0,20 y los mismos 84 tiles de desarrollo. Cambia la decisión sobre píxeles de máscara, no el umbral de confianza de las instancias.
+
+| Control | Valor |
+|---|---|
+| Modelo y entrada | Revisión SAM congelada; tiles de 1008 px |
+| Cómputo | CPU, float32, 8 hilos; ejecuciones secuenciales |
+| Fusión | Unión OR |
+| Extracción de ejes | 2 m; cierre 1 px; mínimo aislado 20 m |
+| Dominio y referencia | Desarrollo; 46,592 km OSM+GNSS evaluables |
+| Tolerancia principal | 10 m; sensibilidad 5/10/15/20/30 m |
+| Variante base | 0,50, reutilizada de E03 validado |
+
+Se ejecutaron inferencias nuevas para 0,30 y 0,70; no se entrenaron pesos. El evaluador recorta en resolución nativa antes de agregar por máximo y calcula distancias exclusivamente con muestras de desarrollo.
+
+## Cómo se hizo E04
+
+{{< include _diagramas/e04-flujo.qmd >}}
+
+*Flujo del experimento: las tres variantes reciben la misma evaluación. Sólo 0,30 y 0,70 requieren inferencias nuevas; 0,50 proviene de E03.* [Ampliar diagrama](../images/diagramas/e04-flujo.html).
+
+## Qué significa cambiar el umbral
+
+{{< include _diagramas/e04-umbrales.qmd >}}
+
+*Anidamiento conceptual confirmado en las máscaras nativas. Las superficies del dibujo no están a escala ni representan áreas medidas.* [Ampliar diagrama](../images/diagramas/e04-umbrales.html).
+
+El umbral se aplica a la salida de máscara de cada instancia que superó confianza 0,20. Al subirlo se conservan menos píxeles. Después, la unión de instancias y el posproceso producen los ejes utilizados para medir cobertura y concordancia.
+
+## Resultados a 10 m
+
+| Umbral de máscara | Cobertura | Concordancia | F1 exploratorio | Longitud predicha | Sin verificar |
+|---|---:|---:|---:|---:|---:|
+| 0,30 | 48,31 % | 37,96 % | 42,51 % | 39,70 km | 24,63 km |
+| **0,50 · base** | **47,21 %** | **89,18 %** | **61,74 %** | **14,40 km** | **1,56 km** |
+| 0,70 | 45,58 % | 92,70 % | 61,11 % | 12,91 km | 0,94 km |
+
+Los porcentajes corresponden a longitudes, no a caminos contados ni a exactitud por píxel. La referencia es auxiliar e incompleta: longitud sin verificar no significa falsos positivos demostrados. [Tabla completa](../datos/e04-comparacion.csv).
+
+## Diferencias pareadas frente a 0,50
+
+| Variante | Cambio de cobertura · IC 95 % | Cambio de concordancia · IC 95 % | Cambio de F1 · IC 95 % |
+|---|---|---|---|
+| 0,30 | +1,10 pp [−0,55; +2,92] | −51,23 pp [−63,19; −34,67] | −19,23 pp [−27,65; −9,94] |
+| 0,70 | −1,63 pp [−3,44; −0,37] | +3,52 pp [+0,19; +7,01] | −0,63 pp [−2,30; +0,76] |
+
+Se remuestrearon los mismos **47 bloques de 500 m**, 1000 veces, con semilla 42. Estos intervalos son exploratorios y condicionales al dominio y GT actuales; no incorporan incertidumbre de anotación ni corrigen comparaciones múltiples.
+
+Con 0,30, el pequeño aumento de recuperación no alcanza el margen práctico de +3 pp y está acompañado por una pérdida amplia de concordancia. Con 0,70 se gana concordancia a costa de recuperación; su IC de cambio de F1 incluye cero y no demuestra mejora bajo este procedimiento.
+
+## Controles y costo
+
+El control nativo encontró **cero violaciones de anidamiento en los 84 tiles**: 0,70 está contenida en 0,50, y 0,50 en 0,30, con grilla y NoData idénticos. El control precede al cierre y la esqueletización; no implica anidamiento de los ejes procesados.
+
+| Máscara | Inferencia | Mosaico | Área propuesta |
+|---|---:|---:|---:|
+| 0,30 | 276,37 s | 3,97 s | 0,420 km² |
+| 0,50 | Reutilizada de E03 | Reutilizado | 0,115 km² |
+| 0,70 | 273,61 s | 3,95 s | 0,085 km² |
+
+Son mediciones únicas por configuración; no incluyen el resto de evaluación y análisis. El tiempo de E03 comprendía cuatro prompts y no es un benchmark equivalente. El área propuesta cambia fuertemente, pero no representa superficie real de caminos validada ni un aumento proporcional de rutas recuperadas.
+
+## Decisión y siguiente experimento
+
+**Conservar máscara 0,50** con `trails` y confianza 0,20. Se descarta 0,30 como reemplazo bajo la configuración probada. El nivel 0,70 se conserva para estudiar interacciones en E05, sin reemplazar la base provisional. La promoción científica continúa condicionada a precisión revisada y control de conexiones correctas.
+
+La continuación, [E05: confianza × máscara](interaccion.qmd), ya está evaluada y conserva la misma configuración. El siguiente ensayo es E06, resolución de ejes. La revisión experta de clases, visibilidad, RGB y referencia sigue pendiente; E04 no completa E01/E02 ni constituye validación final independiente.
+
+**Fuentes:** [método E04](../fuentes/e04-mascaras.md), [decisión registrada](../fuentes/e04-decision.md), [resultados JSON](../datos/e04-comparacion.json), [IC pareados](../datos/e04-pareada.json) y [anidamiento](../datos/e04-anidamiento.json). Originales: `E04_mascaras_v1`, `E04_analisis_v1` y `E04_decision_v1` de la campaña `zona_eval_20261126_v1`.

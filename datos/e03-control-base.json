@@ -1,0 +1,10 @@
+{
+  "tiles_paths_identicos": 84,
+  "delta_metricas_paths": {
+    "cobertura": 0.0,
+    "concordancia": 0.0,
+    "f1_concordancia": 0.0
+  },
+  "inferencia_segundos": 391.14,
+  "inferencia_run_sha256": "20695585879c6ff14375f92d593953ae988428d92b89af281d71494a5916862c"
+}

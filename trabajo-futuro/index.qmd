@@ -1,0 +1,42 @@
+# Trabajo futuro
+
+## Próximo paso: revisión y validación local
+
+El cierre automático de desarrollo ya está documentado: limpieza, fusión y reconexión evaluadas; redes exportadas; paths/trails fijados. La prioridad es completar la revisión científica necesaria para E16, no presentar otra búsqueda de parámetros como validación.
+
+![El desarrollo automático dispone de producto y candidatos; la revisión de referencia sigue pendiente antes de evaluar localmente.](../images/diagramas/condiciones-cierre.svg){fig-alt="Ensayos de cierre, red y candidatos disponibles convergen con la revisión de referencia pendiente en E16, que aún no se ejecuta."}
+
+[Ampliar diagrama](../images/diagramas/condiciones-cierre.html).
+
+## Evidencias que faltan
+
+| Trabajo | Producto necesario |
+|---|---|
+| Materiales y procedencia | Vincular mosaico, bandas y productos del proveedor; confirmar RGB y fechas efectivas |
+| Referencia E01 | Clases incluidas/excluidas, visibilidad, duplicidades y versiones corregidas |
+| Diagnóstico E02 | Casos con observación, causa adjudicada, autor y fecha |
+| Anotación local | Ejes y zonas completamente revisadas; fondo y ambigüedades registrados |
+| Diseño de evaluación | Representatividad, separación de huellas, temporalidad y tolerancia de 10 m justificadas |
+| Candidatos | Acta asociada a las configuraciones y hashes cerrados de paths/trails |
+
+Una geometría válida, un hash o una plantilla creada no acredita revisión experta. Si cambia la referencia o el método, se versiona y se reevalúan comparador y candidato bajo reglas comunes.
+
+## Qué está preparado para E16
+
+Existen plantillas vacías de `ejes_revisados` y `zonas_revisadas`; `zona_objetivo` es sólo una guía espacial. No se debe convertir automáticamente OSM+GNSS en una anotación revisada. El formato v2 declara MultiPolygon para esa guía; es una corrección de formato, no evidencia científica nueva.
+
+El controlador exige GPKG en EPSG:32719, cobertura de la reserva propuesta, anotación y acta con revisor, fecha, clases, incertidumbre, justificación de tolerancia y candidatos congelados. Sin esos requisitos se detiene antes de inferir o puntuar reserva. Las declaraciones de independencia y exhaustividad corresponden al juicio del revisor.
+
+Una vez completadas las condiciones, el contraste preparado procesará los 36 tiles reservados y comparará paths/trails sin reajuste posterior. El territorio fue explorado antes: se informará **validación local**, no generalización a otra montaña. [Instrucciones](../fuentes/e16-instrucciones.md) · [Plantilla de acta, aún vacía](../plantillas/e16-acta.json).
+
+## Ramas que pueden reabrirse
+
+E08 permanece pendiente de evidencia de procedencia y bandas. E09/E10 no se activaron por la regla de bordes; su grupo próximo es pequeño. E11 no se activó sin causas revisadas atribuibles al contexto. Estas decisiones pueden revisarse con nueva evidencia; no equivalen a demostrar que esos factores carezcan de efecto. [Parámetros y condiciones](../experimentacion/parametros.qmd#ramas-no-activadas).
+
+E13 no encontró enlaces aceptables. Si la revisión identifica cortes reales, cualquier cambio de reglas o soporte debe documentarse como nueva exploración y volver a controlar enlaces falsos. No ajustar contra los resultados de E16.
+
+## Entrega científica final
+
+El paquete E17 actual es una **entrega de desarrollo**: conserva propuestas, resultados y reproducción. La entrega científica final deberá incorporar E16, su referencia revisada, incertidumbre, decisiones y conexiones auditadas. No se presenta una tercera configuración eficiente diferenciada en el contraste preparado actual.
+
+La extensión territorial, el entrenamiento supervisado o usar GNSS como entrada pertenecen a otras campañas y requieren su propio diseño de evaluación.

@@ -1,0 +1,92 @@
+{
+  "ambito": "desarrollo",
+  "referencia_tipo": "plata_no_revisada",
+  "reserva_evaluada": false,
+  "variantes": [
+    {
+      "mask_threshold": 0.5,
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 14.401975541710854,
+      "referencia_cubierta_km": 21.997842289563444,
+      "prediccion_concordante_km": 12.844324581623077,
+      "prediccion_no_verificada_km": 1.5576509600877761,
+      "cobertura": 0.4721344618450448,
+      "concordancia": 0.8918446323161344,
+      "f1_concordancia": 0.6174150136618043,
+      "cobertura_ic": [
+        0.35406347980507125,
+        0.5839297170886204
+      ],
+      "concordancia_ic": [
+        0.7959710835380914,
+        0.9706221523164672
+      ],
+      "bloques": 47,
+      "n_huecos": 122,
+      "largo_huecos_km": 24.47209901312878,
+      "mediana_hueco_m": 73.3923612058758,
+      "p95_hueco_m": 830.3192762413371,
+      "max_hueco_m": 1784.2190525385788,
+      "delta_cobertura_pp": 0.0,
+      "delta_concordancia_pp": 0.0,
+      "delta_f1_concordancia_pp": 0.0
+    },
+    {
+      "mask_threshold": 0.7,
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 12.9091773955822,
+      "referencia_cubierta_km": 21.236800532707136,
+      "prediccion_concordante_km": 11.967369155287743,
+      "prediccion_no_verificada_km": 0.9418082402944565,
+      "cobertura": 0.4558004034594444,
+      "concordancia": 0.9270435124226611,
+      "f1_concordancia": 0.6111272604720107,
+      "cobertura_ic": [
+        0.33413120084023673,
+        0.5669332035724243
+      ],
+      "concordancia_ic": [
+        0.8511136668180194,
+        0.9845638898928065
+      ],
+      "bloques": 47,
+      "n_huecos": 131,
+      "largo_huecos_km": 25.21883907753913,
+      "mediana_hueco_m": 64.01720301852588,
+      "p95_hueco_m": 775.3871578487617,
+      "max_hueco_m": 1987.0035015455733,
+      "delta_cobertura_pp": -1.6334058385600425,
+      "delta_concordancia_pp": 3.519888010652672,
+      "delta_f1_concordancia_pp": -0.6287753189793577
+    },
+    {
+      "mask_threshold": 0.3,
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 39.701621225476266,
+      "referencia_cubierta_km": 22.50928364833919,
+      "prediccion_concordante_km": 15.070041531682014,
+      "prediccion_no_verificada_km": 24.63157969379425,
+      "cobertura": 0.4831114061976937,
+      "concordancia": 0.37958252248932517,
+      "f1_concordancia": 0.42513489456679643,
+      "cobertura_ic": [
+        0.3618388910646434,
+        0.5967593730529552
+      ],
+      "concordancia_ic": [
+        0.2923610180975938,
+        0.5005324061624408
+      ],
+      "bloques": 47,
+      "n_huecos": 141,
+      "largo_huecos_km": 23.864718870043937,
+      "mediana_hueco_m": 53.99930176643911,
+      "p95_hueco_m": 778.2278817306743,
+      "max_hueco_m": 1605.1753171230494,
+      "delta_cobertura_pp": 1.0976944352648899,
+      "delta_concordancia_pp": -51.22621098268092,
+      "delta_f1_concordancia_pp": -19.228011909500786
+    }
+  ],
+  "criterio": "F1 exploratorio; decisión sin promoción científica"
+}

@@ -1,0 +1,35 @@
+# Parámetros y variantes
+
+## Mapa antes de los resultados
+
+Una variante expresa qué cambia en el sistema. La tabla distingue antecedentes, ensayos de campaña evaluados y propuestas futuras. No se ordenan todas sus métricas en un ranking común.
+
+| Ensayo | Bloque | Factor y niveles | Qué se mantiene / compara | Contexto y estado |
+|---|---|---|---|---|
+| [Tamaño de tile](tiles.qmd) | Entrada | 1008 / 756 px | Modelo, prompt y umbrales | GNSS histórico; evaluado |
+| [Confianza](confianza.qmd) | Inferencia | 0,20 / 0,35 / 0,50 | paths, máscara 0,50, conversión base | zona_eval histórico; evaluado |
+| [Limpieza](limpieza.qmd) | Posproceso | Cierre 0/1/2 px × mínimo 0/20/50 m | Máscara y resolución 2 m | zona_eval histórico; evaluado |
+| [Continuidad](continuidad.qmd) | Posproceso | Semilla 0,35/0,50 × extensión 20/50/100 m/sin límite | Soporte 0,20; conversión fija | zona_eval histórico; evaluado |
+| [Corredores](corredores.qmd) | Referencia auxiliar | Ancho 2/4/8 m × confianza | Máscaras originales; sin eje | zona_eval; auxiliar |
+| [Prompts](prompts.qmd), E03 | Inferencia | paths/trails/footpath/dirt road | Confianza 0,20; máscara 0,50 | Desarrollo; evaluado |
+| [Máscara](mascaras.qmd), E04 | Inferencia | 0,30 / 0,50 / 0,70 | trails; confianza 0,20 | Desarrollo; evaluado |
+| [Interacción](interaccion.qmd), E05 | Inferencia | Confianza 0,10/0,20/0,35 × máscara 0,30/0,50/0,70 | trails y conversión histórica | Desarrollo; evaluado |
+| [Resolución](resolucion.qmd), E06 | Posproceso | 0,5 / 1 / 2 m | paths y trails; sin cierre ni filtro | Desarrollo; evaluado |
+| E07 · Limpieza | Posproceso | Sin cierre / cierre ≈2 m × mínimo 0/20/50 m | Resolución elegida de 2 m | Planificado |
+
+## Ramas propuestas, aún sin resultado
+
+| Código técnico | Factor | Niveles propuestos | Condición |
+|---|---|---|---|
+| E08 | Contraste | p2–p98 / p1–p99 | RGB confirmado; diagnóstico radiométrico |
+| E09 | Solape | 64 / 128 / 256 px solicitados | Medir efectivo; controlar bordes |
+| E10 | Grilla | Original / media zancada | Auditar huellas y márgenes |
+| E11 | Contexto | 756 / 1008 / 1512 px | Controlar solape y reescalado |
+| E12 | Fusión | OR / prioridad al centro | Cobertura común |
+| E13 | Reconexión | Distancia 5/10/20 m × ángulo 20/40°; control sin enlace | Nueva implementación y revisión |
+
+No se ejecuta el producto cartesiano de todos los factores. Las ramas condicionales se activan por diagnóstico o se cierran como omitidas con razón. Un cambio de referencia obliga a reevaluar el comparador.
+
+## Lectura de una ficha
+
+Primero identificar pregunta y comparador; luego factor, niveles y controles; finalmente resultado, incertidumbre, costo y decisión. [Definiciones de variante y corrida](../diseno/comparadores.qmd) · [Reglas de decisión](../diseno/decisiones.qmd) · [Cola técnica](../datos/campana.csv).

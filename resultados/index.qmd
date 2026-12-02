@@ -1,0 +1,58 @@
+# Análisis integrado
+
+La decisión **D-26, del 2 de diciembre de 2026**, recomienda usar la configuración siguiente como **candidato operativo para un piloto en la escena general**, manteniendo `paths` como comparador. La selección se apoya en desarrollo sobre GT auxiliar; todavía no está validada en la escena general ni constituye un óptimo global.
+
+## Configuración recomendada
+
+| Componente | Valor seleccionado |
+|---|---|
+| Modelo | SAM 3, con la [revisión congelada de la campaña](../metodos/inferencia.qmd) y sin entrenamiento local |
+| Preparación | Contraste global p2–p98 por banda; tiles de 1008 px; solape solicitado de 128 px |
+| Inferencia | Prompt `trails`; confianza 0,20; umbral de máscara 0,50 |
+| Mosaico | Unión OR de máscaras válidas |
+| Conversión a eje | Grilla de 2 m; binarización del raster con valor mayor que 0 |
+| Limpieza | Cierre de una iteración; eliminación de componentes aisladas de longitud aproximada menor a 20 m |
+| Reconexión | Desactivada |
+| Salida | Máscara, eje y red vectorial con nodos, aristas `LineString` y procedencia; EPSG:32719 en el área actual |
+| Comparador | `paths`, con los mismos umbrales, fusión y conversión |
+
+El tamaño de tile, el solape y el contraste se mantienen para conservar la preparación experimental; no ganaron una nueva comparación en esta campaña. Los canales 1/2/3 siguen siendo una asignación RGB provisional. La grilla de ejes de 2 m es un parámetro de procesamiento; las características de la imagen se especifican en [Pléiades](../materiales/pleiades.qmd).
+
+## Evidencia y compromiso de la selección
+
+Las dos configuraciones se compararon en el mismo dominio de desarrollo, con **46,592 km de referencia OSM+GNSS** y tolerancia principal de **10 m**.
+
+| Configuración | Cobertura de referencia | Concordancia de predicción | F1 exploratorio | Predicción sin verificar |
+|---|---:|---:|---:|---:|
+| trails · candidata | 47,21 % | 89,18 % | 61,74 % | 1,558 km |
+| paths · comparador | 48,32 % | 62,45 % | 54,49 % | 8,031 km |
+
+`trails` aporta **+7,26 pp de F1 y +26,73 pp de concordancia**, con **−1,11 pp de cobertura**. Se recomienda por ese compromiso, conservando la alternativa que recupera algo más de referencia. El contraste entre prompts no tiene IC pareado y no cumple la meta de aumentar cobertura en 3 pp frente a `paths`. Por ello se retiene como candidato de piloto, sin declarar una mejora científica demostrada.
+
+La selección tampoco equivale a escoger el mayor F1 puntual de todas las variantes. En [E07](../experimentacion/limpieza-desarrollo.qmd), quitar el filtro manteniendo cierre 1 alcanza F1 61,80 %: **+0,06 pp**, IC 95 % **[−0,30; +0,58]** frente al control. El cambio es inconcluso y su aumento de cobertura de 0,42 pp no alcanza el margen práctico; se conserva el mínimo de 20 m.
+
+Las demás decisiones mantienen coherencia con ese criterio: [E04/E05](../experimentacion/interaccion.qmd) conservan 0,20/0,50; [E06](../experimentacion/resolucion.qmd) mantiene 2 m por falta de mejora práctica al afinar y por el mayor costo medido; [E12](../experimentacion/fusion.qmd) conserva OR porque centro y mayoría pierden cobertura y F1; [E13](../experimentacion/reconexion.qmd) no acepta ningún enlace. E12 no dispone de IC pareados de sus diferencias. Tampoco se identifica un candidato eficiente distinto que demuestre reducir al menos 25 % del tiempo total: el costo medido en E06 cubre sólo parte del proceso.
+
+Concordancia y F1 describen proximidad a una referencia incompleta. La menor longitud sin verificar no demuestra por sí sola menos falsos positivos, y estas métricas no certifican conectividad real, acceso público o transitabilidad. Los porcentajes históricos de otros dominios y particiones no se comparan como una mejora directa frente a estos resultados.
+
+## Orden de aplicación
+
+1. **Delimitar el raster válido.** Conservar CRS, transformación y NoData; registrar el área que efectivamente puede procesarse.
+2. **Preparar los tiles.** Aplicar el contraste global y la disposición de canales documentados; generar ventanas y manifiesto, registrando el solape efectivo.
+3. **Inferir con SAM 3.** Usar `trails`, admitir instancias con confianza 0,20 y seleccionar píxeles con umbral de máscara 0,50.
+4. **Construir el mosaico.** Colocar las máscaras mediante el manifiesto y unirlas por OR. Excluir NoData y el exterior del dominio en la grilla del archivo antes de agregar a otra grilla.
+5. **Obtener el eje.** Agregar por máximo a 2 m → binarizar con valor mayor que 0 → aplicar cierre de una iteración → esqueletizar → eliminar componentes aisladas menores a 20 m. El cierre precede a la esqueletización; no garantiza reparar huecos de una longitud máxima fija. El filtro aproxima la longitud mediante píxeles × resolución y no poda ramas individuales.
+6. **Exportar la red.** Contraer cadenas de grado 2, conservar extremos, bifurcaciones y ciclos existentes, y guardar nodos, aristas y procedencia. No añadir conexiones automáticas.
+
+El GT se prepara por una rama separada y participa únicamente en la evaluación; no se utiliza para dibujar máscaras o completar enlaces. [Método de conversión](../metodos/ejes.qmd) · [Red exportada](../experimentacion/red.qmd).
+
+## Condiciones para transferir a la escena general
+
+- **Fijar candidato y comparador.** Mantener configuración, checkpoint, procesador y entorno identificados. No reajustar umbrales observando la escena completa y presentar después esa misma aplicación como validación independiente.
+- **Conservar y registrar la entrada.** Documentar escena, fechas, canales, límites de contraste por banda, NoData, CRS métrico, huellas, solape efectivo y tiles fallidos. Si cambian canales o límites de contraste respecto del desarrollo, registrar ese cambio de preparación. Una ventana fallida o sin datos no se interpreta como ausencia de rutas.
+- **Entregar productos trazables.** Guardar máscara, eje, red, configuración efectiva, hashes y costo por etapa. La salida ampliada será una aplicación piloto del candidato mientras no disponga de evaluación propia.
+- **Validar antes de generalizar.** Completar revisión de clases, visibilidad, fondo y ambigüedad; anotar subzonas representativas, justificar la tolerancia de 10 m y formalizar el acta antes de consultar la reserva. Ejecutar E16 sin reajuste posterior. La exploración previa del territorio limita su alcance a validación local.
+
+La búsqueda automática de las ramas activadas está cerrada; **E01/E02 mantienen revisión experta, E08 requiere procedencia y E16 sigue pendiente**. E17 es una entrega de desarrollo reproducible. Si el piloto revela fallas, registrarlas como evidencia de transferencia; cualquier ajuste posterior abre una nueva etapa exploratoria con su propia evaluación. [Pendientes y requisitos](../trabajo-futuro/index.qmd).
+
+**Referencias:** [SINT-01](../fuentes/sintesis-configuracion-20261202.md), [PRY-04 actualizado](../fuentes/plan-transferencia-20261202.md), [decisión D-26](../fuentes/decisiones-20261202.md) e [índice de optimización](../fuentes/indice-optimizacion-20261202.md). Las fichas de experimentación conservan los resultados completos y sus controles.

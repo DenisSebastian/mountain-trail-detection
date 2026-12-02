@@ -1,0 +1,56 @@
+"""Diagramas de método, exportados como SVG desde HTML autocontenido."""
+from pathlib import Path
+from html import escape
+import re
+B=Path(__file__).resolve().parents[1];D=B/'images/diagramas';D.mkdir(exist_ok=True)
+def tx(x,y,s,c='body'):return f'<text x="{x}" y="{y}" class="{c}">{escape(s)}</text>'
+def node(x,y,title,lines,focus=False,w=360,h=176):
+ z=f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="8" fill="{"#fff4c7" if focus else "#fff"}" stroke="{"#876a00" if focus else "#cbcfd4"}"/>'+tx(x+20,y+40,title,'node')
+ for i,line in enumerate(lines):z+=tx(x+20,y+80+32*i,line)
+ return z
+def arrow(d,slug):return f'<path d="{d}" fill="none" stroke="#4c4c4d" stroke-width="2" marker-end="url(#{slug}-arrow)"/>'
+def save(slug,title,subtitle,body,footer):
+ svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-labelledby="{slug}-title {slug}-desc"><title id="{slug}-title">{escape(title)}</title><desc id="{slug}-desc">{escape(subtitle)}</desc><defs><style>text{{font-family:Arial,sans-serif;fill:#313135}}text.body{{font-size:24px}}text.node{{font-size:28px;font-weight:600}}text.title{{font-family:Georgia,serif;font-size:36px}}text.note{{font-size:24px;fill:#4c4c4d}}</style>'+''.join(f'<marker id="{slug}-{mark}" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="{color}"/></marker>' for mark,color in [('arrow','#4c4c4d'),('arrow-accent','#876a00'),('arrow-link','#245fd6')])+f'</defs><rect width="1280" height="720" fill="#fafaf7"/>'+tx(40,52,title,'title')+tx(40,96,subtitle,'note')+body+'<path d="M40 640 H1240" stroke="#cbcfd4"/>'+tx(40,684,footer,'note')+'</svg>'
+ html=f'<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)}</title><style>body{{margin:0;background:#fafaf7}}svg{{width:100%;height:auto;display:block}}</style></head><body>{svg}</body></html>'
+ (D/(slug+'.html')).write_text(html);(D/(slug+'.svg')).write_text('<?xml version="1.0" encoding="UTF-8"?>\n'+re.search(r'<svg\b.*?</svg>',html,re.S).group())
+def flow(slug,title,sub,steps,foot):
+ coords=[(40,144),(460,144),(880,144),(880,400),(460,400),(40,400)]; body=''
+ paths=['M400 232 H460','M820 232 H880','M1060 320 V400','M880 488 H820','M460 488 H400']
+ for i in range(len(steps)-1):body+=arrow(paths[i],slug)
+ for i,(name,lines) in enumerate(steps):body+=node(*coords[i],name,lines,i==len(steps)-1)
+ save(slug,title,sub,body,foot)
+flow('metodo-general','Del dato a la decisión','Rama de predicción; la referencia auxiliar se prepara por separado.',[
+ ('1 · Pretratar imagen',['Recorte y contraste común','Tiles + manifiesto espacial']),('2 · Inferir con SAM',['Prompt + dos umbrales','Instancias → máscaras']),('3 · Posprocesar',['Mosaico → grilla → eje','Controles de validez']),('4 · Evaluar',['Eje predicho frente a GT','Mismo dominio y tolerancia']),('5 · Diagnosticar',['Revisión de discrepancias','Costo e incertidumbre']),('6 · Decidir',['Conservar o preseleccionar','Registrar próxima pregunta'])], 'GNSS + OSM → referencia auxiliar → evaluación; no son entrada de SAM en esta campaña.')
+flow('preparacion-imagen','Preparación de la imagen','Se conserva la grilla TIFF; su celda no prueba detalle óptico.',[
+ ('1 · Verificar raster',['CRS, bandas y NoData','RGB aún por confirmar']),('2 · Recortar',['Polígono al CRS del raster','Exterior → NoData']),('3 · Contrastar',['p2–p98 global por banda','Límites comunes a los tiles']),('4 · Teselar',['1008 px; solape solicitado','128 px; registrar efectivo']),('5 · Guardar posición',['Ventana, origen y validez','manifest.csv + metadata']),('6 · Separar dominio',['361 total → 130 zona_eval','84 desarrollo; sin reserva'])], 'La conversión a 8 bits no cambia el GeoTIFF de 16 bits; NoData se excluye de predicciones.')
+flow('preparacion-gnss','Del recorrido GNSS a densidad de uso','Reglas documentadas del filtrado histórico; referencia auxiliar.',[
+ ('1 · Seleccionar',['Intersección territorial','Pie y bicicleta separados']),('2 · Reconstruir partes',['Unir partes de actividad','No hay tiempo por vértice']),('3 · Cortar saltos',['Segmento mayor a 100 m','Descartar fragmentos <100 m']),('4 · Rasterizar',['Grilla 2 m; tolerancia 4 m','Contar atletas distintos']),('5 · Definir candidatos',['Al menos 3 atletas','Conservar clases de uso']),('6 · Extraer núcleo',['Suavizado y cresta local','Entrada al eje del haz'])], 'Atletas distintos ≠ número de pasadas. Las reglas no certifican rutas reales ni ausencia de sesgos.')
+flow('construccion-referencia','Del haz GNSS al GT combinado','Esta rama construye la referencia; no transforma predicciones SAM.',[
+ ('1 · Núcleo del haz',['σ 3 m; ventana local 30 m','Al menos 40 % del máximo']),('2 · Esqueleto y líneas',['Cierre + limpieza del haz','Unir segmentos entre cruces']),('3 · Refinar eje GNSS',['Poda y unión con soporte','Suavizado y simplificación']),('4 · Incorporar OSM',['Recortar a zona_eval','Prioridad GNSS exacta']),('5 · Conservar origen',['Sin snapping ni filtro OSM','fuente + id_origen']),('6 · Versionar GT',['512 tramos; 68,184 km','GPKG y copia Shapefile'])], 'Poda y unión de extremos del GT GNSS no equivalen a implementar esas operaciones sobre SAM.')
+flow('inferencia-modelo','Qué produce SAM y dónde actúan los umbrales','Modelo preentrenado; sin ajuste local de pesos.',[
+ ('1 · Entrada',['Tile RGB + prompt','Modelo y revisión fijos']),('2 · Salida cruda',['Scores, logits y cajas','E05 añade caché float32']),('3 · Confianza',['Selecciona instancias','0,20 en base provisional']),('4 · Máscara',['Selecciona píxeles','0,50 en base provisional']),('5 · Unión por tile',['Unión de instancias','Excluir píxeles NoData']),('6 · Georreferenciar',['Transformación manifiesto','GeoTIFF + registro + overlay'])], 'Un mosaico binario no conserva probabilidades. El caché E05 no permite probar confianza <0,10.')
+flow('posproceso-ejes','De máscara a eje de evaluación','Operaciones configurables; su efecto se mide sobre la misma referencia.',[
+ ('1 · Unir tiles',['Mosaico OR de solapes','Sin contar objetos únicos']),('2 · Recortar dominio',['Excluir NoData en origen','Antes de agregar por máximo']),('3 · Cambiar grilla',['Resolución predicha','0,5 / 1 / 2 m en E06']),('4 · Cierre opcional',['Operación morfológica','No equivale a unir una red']),('5 · Esqueleto + filtro',['Eje de un píxel','Eliminar componentes cortas']),('6 · Ponderar longitud',['Aristas horizontales y','diagonales → muestras'])], 'El eje sigue siendo raster. Red LineString, nodificación y reconexión de SAM permanecen pendientes.')
+flow('evaluacion-proceso','Cómo se evalúan las predicciones','La referencia y la predicción tienen denominadores diferentes.',[
+ ('1 · Fijar protocolo',['Dominio + GT + tolerancias','Separación espacial']),('2 · Muestrear GT',['Paso 2 m; peso de longitud','Mismas muestras por variante']),('3 · Preparar predicción',['Eje y centros válidos','Peso de longitud aproximado']),('4 · Medir distancias',['GT → eje y eje → GT','Tolerancia principal 10 m']),('5 · Agregar e incertidumbre',['Cobertura y concordancia','Bootstrap espacial pareado']),('6 · Interpretar',['Efecto + IC + margen práctico','Nunca precisión de terreno'])], 'Histórico: ajuste/prueba consultados. Campaña: sólo desarrollo, sin puntuar la reserva propuesta.')
+flow('mosaico-solapes','Cómo se resuelve el solape entre tiles','La unión OR conserva una detección si al menos una ventana la contiene.',[
+ ('1 · Tiles solapados',['Mismo píxel del terreno','Dos contextos de imagen']),('2 · Predicción por tile',['Puede diferir en bordes','No son objetos independientes']),('3 · Volver a coordenadas',['Origen y ventana','registrados en manifiesto']),('4 · Aplicar OR',['1 OR 0 → 1','0 OR 0 → 0']),('5 · Excluir inválidos',['NoData no es ausencia','Comprobar cobertura']),('6 · Mosaico único',['Raster binario espacial','No deduplica instancias'])], 'Ejemplo conceptual: cambiar la fusión es otro experimento y puede cambiar continuidad o cobertura.')
+flow('mapa-experimentos','Qué parte del proceso cambia cada ensayo','Mapa de factores, no secuencia de resultados comparables entre todos.',[
+ ('Entrada',['Tiles, contraste y solape','Grilla y contexto espacial']),('Inferencia',['Prompt y confianza','Umbral de máscara']),('Representación',['Resolución del eje','Cierre y componentes']),('Continuidad',['Semillas y soporte','Reconexión futura separada']),('Evaluación auxiliar',['Corredores 2/4/8 m','No cambian predicción SAM']),('Decisión común',['Mismo GT y dominio','Comparador explícito'])], 'Los resultados se comparan dentro de su contexto: GNSS histórico, zona_eval o desarrollo.')
+flow('continuidad-metodo','Continuidad guiada: qué conserva y qué no une','Posproceso histórico de máscaras, sin nueva inferencia.',[
+ ('1 · Soporte permisivo',['Máscara confianza 0,20','Píxeles ya detectados']),('2 · Semillas',['Confianza 0,35 o 0,50','Soporte de mayor confianza']),('3 · Propagar',['8 vecinos dentro de soporte','Distancia geodésica']),('4 · Limitar extensión',['20 / 50 / 100 m','O conservar sin límite']),('5 · Convertir y evaluar',['Misma conversión de ejes','GT sólo para comparar']),('6 · Conservar candidata',['No mejora concluyente','frente a base 0,20'])], 'No atraviesa huecos sin soporte. No crea una red navegable ni verifica conexiones reales.')
+print('10 flujos SVG/HTML creados.')
+# Vista general con convergencia real de dos ramas; no sólo una nota al pie.
+slug='metodo-general'
+body=arrow('M400 232 H460',slug)+arrow('M820 232 H880',slug)+arrow('M1060 320 V400',slug)+arrow('M400 488 H460',slug)+arrow('M820 488 H880',slug)
+body+=node(40,144,'Pretratar imagen',['Recorte → contraste → tiles','Posición y validez comunes'])
+body+=node(460,144,'Inferir con SAM',['Tile + prompt → instancias','Confianza + máscara'])
+body+=node(880,144,'Posprocesar',['Mosaico → grilla → eje','Configuración declarada'])
+body+=node(40,400,'Preparar GNSS y OSM',['Filtrar trazas y extraer eje','Cartografía complementaria'])
+body+=node(460,400,'Construir referencia',['Recortar y conservar origen','GT auxiliar; no entra a SAM'])
+body+=node(880,400,'Evaluar producto',['GT y predicción en desarrollo','Distancia + métricas + IC'],True)
+save(slug,'Dos ramas: predicción y referencia','La evaluación reúne productos preparados de forma separada.',body,'Evaluación → diagnóstico → decisión de variante. La red final y validación experta siguen pendientes.')
+# Mapa de factores: sin flechas que sugieran una transformación de predicción en referencia.
+slug='mapa-experimentos';body=''
+for pos,(title,lines) in zip([(40,144),(460,144),(880,144),(40,400),(460,400),(880,400)],[('Entrada',['Tamaño de tile y contraste','Solape, grilla y contexto']),('Inferencia',['Prompts','Confianza × máscara']),('Conversión',['Resolución de eje','Cierre y filtro']),('Continuidad',['Semillas y soporte','Reconexión futura aparte']),('Referencia auxiliar',['Corredores de ancho supuesto','No cambian la predicción']),('Diseño común',['Dominio, GT y comparador','Criterio antes de resultados'])]):body+=node(*pos,title,lines,title=='Diseño común')
+save(slug,'Mapa de factores del experimento','Cada grupo modifica una operación distinta; no representa un orden de ejecución.',body,'Comparar dentro del mismo contexto: GNSS histórico, zona_eval o desarrollo.')

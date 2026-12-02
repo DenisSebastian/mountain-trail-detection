@@ -1,0 +1,35 @@
+# C01 · Campaña de optimización E00–E17
+
+## Objetivo y estado
+
+Mejorar recuperación, localización y continuidad con costo controlado dentro de zona_eval. Campaña: `zona_eval_20261126_v1`. La primera entrega congeló entradas y reprodujo la base. La extensión posterior ejecutó y evaluó [E03 · Prompts](prompts.qmd) en desarrollo; no evaluó la reserva.
+
+| Bloque | Etapas | Estado al corte |
+|---|---|---|
+| Preparación | E00 congelación | Completado |
+| Referencia y diagnóstico | E01 auditoría y particiones; E02 base y errores | Parciales |
+| Inferencia | E03 prompts | Evaluado en desarrollo; trails provisional y paths base |
+| Inferencia | E04 máscara | Evaluado; se conserva 0,50 con trails y confianza 0,20 |
+| Inferencia | E05 interacción | Evaluado; se conserva trails 0,20/0,50 |
+| Extracción de ejes | E06 resolución; E07 limpieza | Planificados |
+| Entrada y bordes | E08 contraste; E09 solape; E10 grilla; E11 contexto; E12 fusión | Planificados, condicionales |
+| Reconstrucción | E13 reconexión; E14 red vectorial | Planificados; E13 condicional |
+| Cierre | E15 ablaciones; E16 evaluación; E17 entrega | Planificados |
+
+## Evidencia ya producida
+
+La auditoría verificó 130 tiles y equivalencia de geometrías/atributos del GT GPKG y Shapefile. La reproducción dio 0 pp de diferencia en ajuste y prueba. Se exportaron 80 ubicaciones diagnósticas para revisión: no son una muestra probabilística ni tienen causas adjudicadas.
+
+## Resultado E04
+
+La [sensibilidad de máscara](mascaras.qmd) comparó 0,30/0,50/0,70 con trails y confianza 0,20. Se conserva 0,50: 0,30 aumenta poco la cobertura y pierde concordancia; 0,70 pierde cobertura sin mejora concluyente de F1. [E05](interaccion.qmd) ya está evaluado y conserva esa misma configuración; continúa E06.
+
+## Orden de decisiones
+
+E00 → completar E01/E02 → E03–E05 → E06–E07 → activar u omitir ramas justificadamente → E14 → E15 → E16 → E17. Ninguna etapa condicional se da por cumplida por no ejecutarse: se registra su omisión y motivo.
+
+Las etapas automáticas del ejecutor son `freeze`, `audit`, `baseline` y `diagnose`. Sus estados completados no equivalen al cierre de todas las tareas científicas E01/E02.
+
+[Ver niveles de parámetros](parametros.qmd) · [Consultar registro de etapas](../datos/campana.csv).
+
+**Fuentes:** [plan completo](../fuentes/plan.md), [implementación](../fuentes/implementacion.md), [auditoría](../datos/auditoria.json) y [reproducción](../datos/reproduccion.json).

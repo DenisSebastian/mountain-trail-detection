@@ -1,0 +1,76 @@
+# Interacción de umbrales
+
+**Registro:** E05 · **Contexto:** desarrollo; OSM+GNSS.
+
+::: {.callout-note}
+## Estado: ejecutado y evaluado en desarrollo
+Ejecución del **27 de noviembre de 2026**. Se conserva **trails, confianza 0,20 y máscara 0,50**. Ninguna alternativa cumple el margen práctico del plan. La reserva propuesta queda fuera de inferencia y métricas; la referencia sigue siendo auxiliar OSM+GNSS.
+:::
+
+## Pregunta y diseño
+
+¿El efecto de cambiar confianza depende del umbral de máscara? E04 cambió sólo máscara; E05 cruza confianza **0,10 / 0,20 / 0,35** con máscara **0,30 / 0,50 / 0,70**. Los nueve pares se comparan en los mismos 84 tiles de desarrollo, sin entrenar pesos ni combinar prompts.
+
+![Esquema explicativo: e05 matriz](../images/diagramas/e05-matriz.svg){fig-alt="e05 matriz"}
+
+*Matriz del diseño: seis variantes nuevas y tres reutilizadas, con la base en el centro.* [Ampliar matriz](../images/diagramas/e05-matriz.html).
+
+Se mantienen imagen, contraste, teselado y modelo; CPU float32 y 8 hilos; unión OR; extracción de ejes a 2 m, cierre 1 px y mínimo aislado 20 m. El GT evaluable tiene 46,592 km. La tolerancia principal es 10 m y sólo participa desarrollo.
+
+## Cómo se ejecutó y controló
+
+![Esquema explicativo: e05 flujo](../images/diagramas/e05-flujo.svg){fig-alt="e05 flujo"}
+
+*Flujo de inferencia compartida: el posprocesador aplica los pares de umbrales a la misma salida cruda de cada tile.* [Ampliar flujo](../images/diagramas/e05-flujo.html).
+
+El caché `.npz` guarda logits de instancias y máscaras, cajas, logits de presencia y tamaño destino, en float32 y sin pickle. Retiene queries cuyo score combinado supera 0,10: permite los nueve pares actuales, pero no recuperar queries para probar confianza menor a ese límite.
+
+El control real reprodujo exactamente **252 máscaras** previas (tres por tile), y verificó anidamiento en ambos factores antes de esqueletizar. Las seis variantes nuevas tienen máscaras y mosaicos propios; las tres de confianza 0,20 reutilizan las evaluaciones verificadas de E03/E04. Las pruebas sintéticas de equivalencia directa/caché están descritas en la fuente técnica.
+
+## Resultados a 10 m
+
+| Confianza | Máscara | Cobertura | Concordancia | F1 exploratorio | Sin verificar |
+|---|---|---:|---:|---:|---:|
+| 0,10 | 0,30 | 41,88 % | 19,64 % | 26,74 % | 57,73 km |
+| 0,10 | 0,50 | 53,85 % | 17,85 % | 26,81 % | 78,87 km |
+| 0,10 | 0,70 | 49,78 % | 55,02 % | 52,27 % | 11,41 km |
+| 0,20 | 0,30 | 48,31 % | 37,96 % | 42,51 % | 24,63 km |
+| 0,20 | 0,50 | 47,21 % | 89,18 % | 61,74 % | 1,56 km |
+| 0,20 | 0,70 | 45,58 % | 92,70 % | 61,11 % | 0,94 km |
+| 0,35 | 0,30 | 39,16 % | 92,77 % | 55,07 % | 0,78 km |
+| 0,35 | 0,50 | 38,64 % | 96,21 % | 55,13 % | 0,38 km |
+| 0,35 | 0,70 | 38,40 % | 97,38 % | 55,08 % | 0,26 km |
+
+
+La base 0,20/0,50 tiene el mayor F1 observado: **61,74 %**. La alternativa 0,10/0,50 aumenta cobertura a 53,85 %, pero su concordancia cae a 17,85 % y acumula 78,87 km sin verificar. Esa longitud no se clasifica automáticamente como falsos positivos.
+
+Las seis variantes nuevas tienen cambios pareados de F1 negativos con IC del 95 % por debajo de cero bajo este procedimiento local. Ejemplos: 0,35/0,50, **−6,61 pp [−12,20; −2,24]**; 0,10/0,70, **−9,47 pp [−15,38; −3,84]**. La alternativa reutilizada 0,20/0,70 permanece próxima a la base, con cambio de F1 inconcluso según E04.
+
+[Tabla completa](../datos/e05-comparacion.csv) · [Diferencias pareadas](../datos/e05-pareada.json).
+
+## Qué significa la interacción
+
+El contraste compara **dos efectos de confianza medidos con distintas máscaras**, no una variante contra la base directamente. Para una métrica M:
+
+```text
+Interacción(c,m) = [M(c,m) − M(0,20,m)]
+                 − [M(c,0,50) − M(0,20,0,50)]
+```
+
+Para confianza 0,10 y máscara 0,70, el efecto de reducir confianza sobre F1 es **−8,84 pp** con máscara 0,70, frente a **−34,93 pp** con máscara 0,50. Su diferencia es **+26,09 pp**, IC 95 % **[+17,35; +34,09]**: reducir confianza resulta menos desfavorable con 0,70. Esto **no significa superar la base**, pues el F1 de 0,10/0,70 sigue siendo menor.
+
+Para 0,35/0,70, el contraste es +0,57 pp, IC [−0,81; +2,32], inconcluso. Se usan los mismos bloques de 500 m para las cuatro configuraciones, 1000 remuestreos y semilla 42. Los IC son exploratorios, sin incorporar error del GT ni corrección por comparaciones múltiples. [Contrastes completos](../datos/e05-interacciones.json).
+
+## Costo y límites del resultado
+
+El contador agregado de forward/caché fue **271,51 s** y el caché ocupa aproximadamente **142,5 MB**. El tiempo es compartido: no corresponde atribuirlo por separado a cada variante ni compararlo con seis inferencias independientes no medidas. No incluye todas las exportaciones y tareas posteriores.
+
+El anidamiento raster no garantiza cobertura lineal monótona después del posproceso: con confianza 0,10, máscara 0,30 recupera menos eje que 0,50. E06 estudiará la conversión con las máscaras fijas. El ranking local no demuestra un óptimo universal ni precisión contra terreno exhaustivo.
+
+## Decisión y siguiente paso
+
+Conservar **trails · confianza 0,20 · máscara 0,50**. Ninguna alternativa consigue al menos +3 pp de cobertura perdiendo como máximo 2 pp de concordancia. El mejor F1 observado está en el interior de la grilla y no se amplía el rango.
+
+La continuación, [Resolución de ejes](resolucion.qmd), ya comparó 0,5/1/2 m con cierre y filtro desactivados, máscaras fijas y el protocolo de referencia conservado. `paths` permanece como comparador histórico. La revisión de referencia y conexiones sigue pendiente; no se completa E01 por cerrar esta preselección.
+
+**Fuentes:** [método E05](../fuentes/e05-interaccion.md), [decisión](../fuentes/e05-decision.md), [comparación JSON](../datos/e05-comparacion.json) y [controles](../datos/e05-controles.json). Originales: `E05_interaccion_v1`, `E05_analisis_v1` y `E05_decision_v1` de `zona_eval_20261126_v1`.

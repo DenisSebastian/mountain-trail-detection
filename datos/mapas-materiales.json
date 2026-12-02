@@ -1,0 +1,94 @@
+{
+  "crs": "EPSG:32719",
+  "extent_comun": [
+    355892.0,
+    6309961.5,
+    365908.0,
+    6317961.5
+  ],
+  "pixel_visualizacion_m": [
+    10.016,
+    10.0
+  ],
+  "contraste": {
+    "metodo": "p2-p98 global registrado",
+    "limites_bajos": [
+      234.0,
+      313.0,
+      407.0
+    ],
+    "limites_altos": [
+      728.0,
+      663.0,
+      672.0
+    ],
+    "rgb_provisional": true,
+    "pixel_archivo_m": [
+      0.5,
+      0.5
+    ],
+    "muestreo_MS_indices_m": [
+      2.0,
+      2.0
+    ],
+    "resolucion_efectiva_m": null,
+    "pansharpening_verificado": false
+  },
+  "gnss": {
+    "fuente": "outputs/gt_gnss/gnss_atletas_total.tif",
+    "agregacion_visual": "máximo al reducir a 1000×800; valores de atletas por celda fuente de 2m",
+    "clases": [
+      "1–2 atletas",
+      "3–5 atletas",
+      "6–10 atletas",
+      "11–20 atletas",
+      "21 o más atletas"
+    ],
+    "ejes": "outputs/gt_gnss/gnss_ejes.shp"
+  },
+  "osm": {
+    "fuente": "insumos/shapes/osm_red_vial.gpkg",
+    "entidades_fuente": 338,
+    "clases_fuente": {
+      "tertiary": 1,
+      "path": 86,
+      "residential": 43,
+      "living_street": 114,
+      "footway": 45,
+      "track": 10,
+      "service": 39
+    },
+    "entidades_que_intersectan_box_test": 337,
+    "nota": "clases cartográficas, no revisión de terreno; se recorta para dibujo"
+  },
+  "zona": {
+    "fuente": "insumos/cuencas/cuencas_zpec.gpkg",
+    "capa": "cuencas",
+    "raster_original_extension_rectangular": [
+      347682.0,
+      6292510.0,
+      372100.0,
+      6337002.0
+    ]
+  },
+  "geometria_visores": "Vectores recortados al marco y simplificados a 2 m sólo para dibujo; no modifica fuentes.",
+  "sin_identificadores_atleta": true,
+  "generador": "herramientas/mapas_materiales.py",
+  "convencion_leyenda": {
+    "zona_eval": "Contorno azul #245fd6",
+    "linea": "Capa lineal o límite",
+    "area": "Conteo raster o sector coloreado",
+    "desarrollo": "Comparación de parámetros",
+    "reserva_propuesta": "Evaluación posterior, pendiente de revisión y anotación",
+    "separacion": "Exclusión por regla de huellas; no área protegida"
+  },
+  "salidas": [
+    "images/materiales/mapas/densidad-gnss.png",
+    "images/materiales/mapas/visor.html",
+    "images/materiales/mapas/pleiades.png",
+    "images/materiales/mapas/osm.png",
+    "images/materiales/mapas/gnss.png",
+    "images/materiales/mapas/zona.png",
+    "images/materiales/mapas/base-pleiades.png"
+  ]
+}

@@ -1,0 +1,27 @@
+# Estado actual
+
+Los estados de esta página describen avance operativo y análisis exploratorio. «Evaluado» no significa validación final; las [definiciones](lectura.qmd) distinguen ambos alcances.
+
+**Edición documental: 1 de diciembre de 2026.** Se incorpora evidencia ejecutada hasta el 27 de noviembre, incluida resolución de ejes. La fecha de edición del libro no representa una nueva ejecución científica.
+
+| Componente | Estado | Qué falta |
+|---|---|---|
+| Preparación e inferencia | Ejecutadas | Confirmar RGB, procedencia del mosaico, resolución efectiva y compatibilidad temporal |
+| Referencia OSM+GNSS | Construida, auxiliar | Clases, visibilidad, duplicidades y anotación |
+| Separación espacial | Implementada para teselado actual | Revisar representatividad; auditar si cambia grilla |
+| Congelación E00 | Completada | Mantener integridad de versiones |
+| Referencia y diagnóstico E01/E02 | Parciales | Revisión experta y adjudicación de errores |
+| Prompts E03 | Evaluado | trails provisional, paths comparador |
+| Máscara E04 e interacción E05 | Evaluados | Conservar confianza 0,20/máscara 0,50 |
+| Resolución E06 | Evaluado | Conservar 2 m para ensayar limpieza |
+| Limpieza E07 | Planificada | Comparar con/sin limpieza a resolución fija |
+| E08–E17 | Planificados; varias ramas condicionales | Activar por evidencia y documentar decisiones |
+| Red final y evaluación independiente | Pendientes | Exportación, conexiones revisadas y reserva anotada |
+
+## Configuración conservada
+
+**trails · confianza 0,20 · máscara 0,50** en desarrollo. **2 m** como resolución para el siguiente ensayo de limpieza. Se mantienen el control histórico con cierre 1 px/mínimo 20 m y el control sin limpieza. Ninguna decisión declara una red final validada.
+
+## Siguiente condición de avance
+
+Ejecutar el ensayo de limpieza bajo parámetros y comparadores registrados, manteniendo en paralelo revisión del GT, RGB y errores. La reserva propuesta no se ha evaluado. [Trabajo futuro](trabajo-futuro/index.qmd) · [Síntesis de resultados](resultados/index.qmd).

@@ -1,0 +1,8 @@
+{
+  "OR_pixeles_distintos": 0,
+  "pixeles_sin_cobertura": 0,
+  "reglas": {
+    "centro": "Máscara del tile válido cuyo centro está más cerca; empate por nombre",
+    "mayoria": "Más del 50 % de tiles válidos; empate=ausencia"
+  }
+}

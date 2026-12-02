@@ -1,0 +1,41 @@
+# Análisis integrado de resultados
+
+## Hallazgos respaldados al corte
+
+| Evidencia | Lectura | Consecuencia |
+|---|---|---|
+| SAM produce máscaras georreferenciadas | Viabilidad técnica establecida | Pasar de detección a diagnóstico de omisiones |
+| 756 px: más tiempo sin mejora concluyente | Menor tile no garantiza mejor desempeño | Mantener 1008 px como base |
+| Mayor confianza: menor cobertura y mayor concordancia | Compromiso entre longitud recuperada y acuerdo | Explorar omisiones sin declarar un óptimo global |
+| Limpieza seleccionada: sin mejora de F1 en prueba | El ranking de ajuste no se transfiere automáticamente | Separar resolución, cierre y filtro |
+| Continuidad: IC de cambio frente a base incluye cero | No hay mejora concluyente bajo el procedimiento | Mantener candidata diagnóstica |
+| Corredores: ancho supuesto | Solape dependiente de construcción del GT | Anotar superficie antes de afirmar precisión |
+| Reproducción: diferencias 0 pp | Consistencia de cálculo desde copias | Base controlada para siguiente campaña |
+
+## Lo que explican las cifras actuales
+
+En zona_eval, la base recupera **29,46 %** de la referencia en prueba a 10 m; la concordancia de longitud predicha es **70,09 %**. Son proporciones con denominadores diferentes. Una concordancia alta no compensa por sí sola las omisiones ni certifica ausencia de caminos reales fuera del GT.
+
+La diferencia entre ajuste y prueba sugiere heterogeneidad espacial que debe estudiarse por condición y clase. Aún no se puede atribuir causalmente a sombra, vegetación o bordes sin revisar los casos sobre imagen.
+
+## Separar diagnóstico total y resultado de prueba
+
+El catálogo de campaña abarca ajuste y prueba: aproximadamente **38,04 km GT** sin correspondencia a 10 m y **9,23 km predichos** sin verificar. No son los denominadores exclusivos de la tabla de prueba. Sus 80 ubicaciones diagnósticas sirven para adjudicar causas; no estiman precisión por muestreo probabilístico.
+
+## E03 · Resultado de prompts en desarrollo
+
+En el dominio de 84 tiles, trails obtuvo cobertura 47,21 %, concordancia 89,18 % y F1 exploratorio 61,74 %, frente a 48,32 %, 62,45 % y 54,49 % de paths. La ganancia de F1 (+7,26 pp) combina mayor concordancia y menor cobertura (−1,11 pp); no hay IC pareado de esas diferencias. Se conserva paths y se preselecciona trails para E04. [Método, controles y tabla completa](../experimentacion/prompts.qmd).
+
+## E04 · Sensibilidad de máscara
+
+Con trails y confianza 0,20, la máscara 0,50 conserva el mejor F1 exploratorio (61,74 %). Bajar a 0,30 aumenta cobertura solo 1,10 pp y reduce concordancia 51,23 pp. Subir a 0,70 pierde cobertura 1,63 pp; el cambio de F1 es −0,63 pp, IC 95 % [−2,30; +0,76]. Se conserva 0,50 para E05. La reserva no fue evaluada. [Resultados y controles](../experimentacion/mascaras.qmd).
+
+## E05 · Interacción confianza × máscara
+
+La grilla de nueve pares mantiene trails 0,20/0,50 como mejor F1 observado (61,74 %). Las seis variantes nuevas tienen diferencias pareadas de F1 negativas con IC por debajo de cero bajo este bootstrap local. Existe interacción para 0,10/0,70, pero su contraste positivo no implica superar la base. Se conserva la configuración y sigue E06. [Diseño, ejecución compartida y resultados](../experimentacion/interaccion.qmd).
+
+## Cierre provisional
+
+No hay evidencia para presentar una mejora final de red ni validación independiente. Sí hay una base reproducible, familias de sensibilidad documentadas y un orden claro de preguntas siguientes.
+
+**Fuentes:** [implementación y diagnóstico](../fuentes/implementacion.md), [continuidad](../fuentes/continuidad.md), [tablas por familia](../reproducibilidad/fuentes.qmd).

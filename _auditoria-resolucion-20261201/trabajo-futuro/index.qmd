@@ -1,0 +1,57 @@
+# Trabajo futuro
+
+## Dependencias para cerrar la etapa
+
+![Dos ramas pendientes convergen en la evaluación final: cerrar el candidato y revisar la referencia. Los bordes discontinuos señalan tareas pendientes, no incertidumbre estadística.](../images/diagramas/condiciones-cierre.svg){fig-alt="Desde los productos evaluados se estudia limpieza, se exporta red y se cierran candidatos; en paralelo se revisa la referencia. Ambas ramas son necesarias para la evaluación final."}
+
+[Ampliar diagrama](../images/diagramas/condiciones-cierre.html). Es una hoja de ruta, no un registro de ejecuciones nuevas. La reserva propuesta todavía necesita revisión y anotación; no se incorpora automáticamente como prueba independiente.
+
+## Siguiente experimento: limpieza
+
+El ensayo de resolución ya se ejecutó y mantiene 2 m. El siguiente trabajo, E07, compara limpieza a resolución fija: mantener un control histórico con cierre 1 px/mínimo 20 m y otro sin limpieza, y estudiar los niveles registrados. Esto evita atribuir a resolución un efecto causado por cierre o filtro.
+
+### Cómo hacer E07 comparable
+
+| Elemento a registrar antes de ejecutar | Definición del ensayo |
+|---|---|
+| Entrada | Máscaras fijas de los candidatos y control paths; misma versión de GT y dominio de desarrollo |
+| Resolución | 2 m, mantenida tras E06 |
+| Factores del registro | Sin cierre / cierre de alcance aproximado 2 m × mínimo aislado 0/20/50 m; declarar implementación exacta en píxeles y metros |
+| Controles | Sin limpieza y conversión histórica: cierre 1 px/mínimo 20 m. Deduplicar si un nivel coincide exactamente |
+| Medición | Cobertura, concordancia, F1, huecos, longitud sin verificar, cambio pareado y costo; misma tolerancia y procedimiento |
+| Inspección | Pérdida de bifurcaciones, componentes eliminadas y uniones introducidas; proximidad no prueba conexión correcta |
+| Cierre | Conservar base o preseleccionar candidato con razón, incertidumbre y casos revisados; no usar reserva para reajustar |
+
+Esto define el trabajo necesario; no informa resultados de E07. Si cambia GT, dominio o conversión de control, se versiona y se reevalúa el comparador.
+
+## Pendientes científicos paralelos
+
+| Trabajo | Producto verificable |
+|---|---|
+| Confirmar RGB y fechas efectivas | Metadatos del proveedor y compatibilidad temporal |
+| Definir clases y revisar referencia | Criterios de inclusión/exclusión de rutas; visibilidad, duplicidades y versiones corregidas |
+| Adjudicar errores | Casos con evidencia, causa y autor de revisión |
+| Anotar subzonas | Caminos y fondo comprobados; áreas ambiguas explícitas |
+| Revisar separación espacial | Representatividad y ausencia de huellas compartidas ante cambios |
+
+Estas tareas siguen pendientes aunque existan comparaciones automáticas. El libro no las completa al describirlas.
+
+## Productos y condiciones de aceptación
+
+| Etapa | Para poder comenzar | Evidencia para darla por cerrada |
+|---|---|---|
+| Revisión E01/E02 | Fuentes, partición y catálogo disponibles | Clases, visibilidad, fechas y causas adjudicadas; versión y autor de revisión |
+| Red E14 | Limpieza cerrada y ramas activadas justificadas | Líneas, nodos, aristas, ciclos y procedencia exportados; enlaces añadidos identificados |
+| Candidatos E15 | Red y variantes comparables | Ablaciones; base y candidatos principal/eficiente fijados sin consultar reserva para elegir |
+| Evaluación E16 | Candidatos cerrados, GT anotado y diseño espacial revisado | Comparación pareada con límites e incertidumbre; sin reajuste después de leer el resultado |
+| Entrega E17 | Evaluación y decisiones cerradas | Red, máscaras, código, configuración, hashes, métricas, costo y límites reproducibles |
+
+La referencia GNSS+OSM automática no satisface por sí sola la anotación requerida. Si no se demuestra mejora suficiente, conservar la configuración anterior también es un cierre válido. La conclusión de independencia debe corresponder al diseño y a la historia real de exploración.
+
+## Ramas condicionales y cierre
+
+Contraste, solape, posición de grilla, contexto y fusión se activarán sólo si el diagnóstico los justifica. Reconexión, exportación de red, ablaciones y evaluación final tienen sus propias dependencias. [Cola de parámetros](../experimentacion/parametros.qmd).
+
+Una futura rama con GNSS como entrada necesita evaluación independiente de ese GNSS. El entrenamiento supervisado y la extensión territorial son otras campañas. No se mezclan con la inferencia principal de esta etapa.
+
+El cierre debe admitir conservar la configuración previa si no hay mejora suficiente. Debe entregar red, máscaras, configuraciones, hashes, tablas, costo y decisiones. No hay fechas comprometidas para los trabajos sin acuerdo; la numeración técnica expresa dependencias, no calendario.

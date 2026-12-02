@@ -1,0 +1,8 @@
+<!-- Generado desde cabeceras e índices por herramientas/auditar_resolucion.py. -->
+| Evidencia | Valor comprobado o declarado | Qué acredita |
+|---|---|---|
+| Cabecera de `C16_17.tif` | 0,5 × 0,5 m; 3 bandas | Tamaño de celda del mosaico disponible |
+| Cabecera del recorte | 0,5 × 0,5 m; 20032 × 16000 px | El recorte conserva la grilla del mosaico |
+| Seis índices del proveedor | MS; 2 × 2 m; 4 bandas; ORTHO | Muestreo declarado de esos productos, no su vínculo probado con el mosaico |
+| Fusión con pancromática | Sin evidencia suficiente | No se afirma que el mosaico sea pansharpened |
+| Resolución efectiva del mosaico | No determinada | El tamaño de celda no certifica detalle observable ni exactitud posicional |

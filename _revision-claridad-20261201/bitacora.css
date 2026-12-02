@@ -1,0 +1,21 @@
+/* Extensiones del libro; style.css conserva los estilos del proyecto base. */
+.book-lead { border-left: 4px solid var(--cen-verde); padding: .4rem 1.2rem; margin: 1.2rem 0 1.6rem; background: #f1f8f8; }
+.book-lead p { font-size: 18px; text-align: left; }
+.book-card { border: 1px solid #dbe5ea; border-top: 3px solid var(--cen-verde); border-radius: .5rem; padding: 1rem; background: #fff; }
+.book-card h3 { margin-top: 0; }
+.book-card p { text-align: left; }
+figure img { max-width: 100%; height: auto; }
+.quarto-figure { margin: 1.4rem 0 2rem; }
+th, td { text-align: left; vertical-align: top; }
+.table { display: block; overflow-x: auto; }
+.callout p { text-align: left; }
+@media(max-width: 700px) { body { text-align: left; } .book-lead p { font-size: 16px; } }
+
+#quarto-sidebar, #quarto-sidebar *, .book-card h3, .quarto-title-meta, .quarto-title-meta p { text-align: left; }
+
+.e04-diagrama { margin: 1.25rem 0 .75rem; }
+.e04-diagrama svg { display: block; width: 100%; height: auto; }
+
+#quarto-margin-sidebar, #quarto-margin-sidebar * { text-align: left; }
+figure img { object-fit: contain; }
+.figure-caption { text-align: left; }

@@ -1,0 +1,79 @@
+{
+  "variantes": [
+    {
+      "variante": "OR",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 14.401975541710854,
+      "referencia_cubierta_km": 21.997842289563444,
+      "prediccion_concordante_km": 12.844324581623077,
+      "prediccion_no_verificada_km": 1.5576509600877761,
+      "cobertura": 0.4721344618450448,
+      "concordancia": 0.8918446323161344,
+      "f1_concordancia": 0.6174150136618043,
+      "cobertura_ic": [
+        0.35406347980507125,
+        0.5839297170886204
+      ],
+      "concordancia_ic": [
+        0.7959710835380914,
+        0.9706221523164672
+      ],
+      "bloques": 47,
+      "n_huecos": 122,
+      "largo_huecos_km": 24.47209901312878,
+      "mediana_hueco_m": 73.3923612058758,
+      "p95_hueco_m": 830.3192762413371,
+      "max_hueco_m": 1784.2190525385788
+    },
+    {
+      "variante": "centro",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 13.042574366211891,
+      "referencia_cubierta_km": 21.031922044548818,
+      "prediccion_concordante_km": 12.0063985953331,
+      "prediccion_no_verificada_km": 1.0361757708787918,
+      "cobertura": 0.45140314515215363,
+      "concordancia": 0.9205543520945443,
+      "f1_concordancia": 0.6057638529661535,
+      "cobertura_ic": [
+        0.33103253858158843,
+        0.5684871739394178
+      ],
+      "concordancia_ic": [
+        0.8368423020740248,
+        0.9842764308517722
+      ],
+      "bloques": 47,
+      "n_huecos": 119,
+      "largo_huecos_km": 25.43595026072472,
+      "mediana_hueco_m": 76.93734111220807,
+      "p95_hueco_m": 880.4898864157715,
+      "max_hueco_m": 1784.2190525385788
+    },
+    {
+      "variante": "mayoria",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 11.952746791958809,
+      "referencia_cubierta_km": 19.91203398188219,
+      "prediccion_concordante_km": 11.160950748562813,
+      "prediccion_no_verificada_km": 0.7917960433959961,
+      "cobertura": 0.42736725377545026,
+      "concordancia": 0.9337561434892375,
+      "f1_concordancia": 0.5863638808074195,
+      "cobertura_ic": [
+        0.3039877551856594,
+        0.5539929637131666
+      ],
+      "concordancia_ic": [
+        0.8681214171652556,
+        0.9852726170966085
+      ],
+      "bloques": 46,
+      "n_huecos": 124,
+      "largo_huecos_km": 26.52033505466879,
+      "mediana_hueco_m": 82.00959563086415,
+      "p95_hueco_m": 832.2771754195163,
+      "max_hueco_m": 2062.965406031217
+    }
+  ]
+}

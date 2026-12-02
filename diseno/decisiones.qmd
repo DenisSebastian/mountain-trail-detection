@@ -1,0 +1,37 @@
+# Reglas de decisión
+
+## Preselección y validación tienen alcances distintos
+
+La referencia auxiliar OSM+GNSS, denominada «plata» en el plan por no estar revisada exhaustivamente, permite preseleccionar candidatos. La promoción científica requiere precisión revisada, control de conexiones correctas y una evaluación final adecuada. Un mejor F1 exploratorio no completa esas condiciones.
+
+## Márgenes operativos
+
+El plan busca al menos +3 puntos porcentuales de recuperación, con pérdida de precisión lineal no mayor a 2 pp en la muestra revisada y sin aumento de conexiones falsas. Con referencia auxiliar, cobertura y concordancia se utilizan provisionalmente para esa selección. La alternativa eficiente propone pérdida de F1 revisado no mayor a 1 pp y reducción de tiempo de al menos 25 %.
+
+Son reglas de planificación, no óptimos físicos conocidos. Deben registrarse antes de nuevas selecciones; cualquier modificación requiere una nueva versión explícita. No atribuir su cumplimiento retrospectivo a todos los antecedentes.
+
+## Qué decisión representa trails
+
+El ensayo de prompts retuvo trails por su mayor F1 exploratorio, con menor cobertura que paths y sin IC pareado. **No cumplió la meta de aumentar recuperación en 3 pp.** Su uso en E04–E06 es una continuación diagnóstica, no una promoción por haber superado la regla científica. paths permanece como control. [Detalle del contraste](../experimentacion/prompts.qmd).
+
+## Estados de una decisión
+
+| Resultado del análisis | Acción documentada |
+|---|---|
+| Mejora práctica respaldada en desarrollo | Preseleccionar; conservar comparador |
+| Mayor costo sin mejora suficiente | Mantener configuración anterior |
+| Intervalo incluye cero | Declarar diferencia inconclusa bajo el procedimiento |
+| Requiere evidencia humana | Dejar pendiente la promoción científica |
+| Rama condicional no necesaria | Registrar omisión y razón |
+
+No equivale «no concluyente» a equivalencia demostrada. Tampoco excluir cero demuestra relevancia práctica o generalización. Los intervalos actuales describen variación espacial local, sin toda la incertidumbre del GT.
+
+## Dependencias científicas parciales
+
+La congelación y los controles automáticos permiten diagnóstico exploratorio. La revisión de clases, visibilidad, RGB y anotación aún pendiente en E01/E02 limita la conclusión. Haber ejecutado prompts y umbrales no convierte esas tareas parciales en completas.
+
+**Fuente:** [plan](../fuentes/plan.md) y decisiones de [máscara](../fuentes/e04-decision.md), [interacción](../fuentes/e05-decision.md) y [resolución](../fuentes/e06-decision.md).
+
+## Cierre del desarrollo
+
+E07 conserva la limpieza y E12 conserva OR al no observar el margen práctico exigido. E13 no acepta enlaces. E14 exporta redes y E15 fija paths/trails antes de una eventual evaluación local. Una configuración fijada es reproducible y deja de ajustarse para ese contraste; sigue sin promoción científica. E17 es una entrega de desarrollo mientras E16 continúe pendiente.

@@ -1,0 +1,38 @@
+# Imagen Pléiades
+
+La imagen Pléiades es la entrada visual de SAM 3. GNSS y OSM se utilizan como referencia para la evaluación.
+
+## Características
+
+{{< include _ficha-pleiades.qmd >}}
+
+**El tamaño de celda de 0,5 m no demuestra una resolución efectiva de 0,5 m.** Falta documentar cómo se generó el mosaico a partir de sus imágenes de origen.
+
+## Cobertura espacial
+
+![Imagen Pléiades del recorte box-test y límite azul de zona_eval.](../images/materiales/mapas/pleiades.png){fig-alt="Imagen Pléiades del recorte box-test; el contorno azul delimita zona_eval y el gris claro indica ausencia de datos válidos."}
+
+[Ampliar mapa](../images/materiales/mapas/pleiades.png) · [Abrir visor](../images/materiales/mapas/visor.html?material=pleiades).
+
+El contorno azul delimita zona_eval y el gris claro indica ausencia de datos válidos. Los ejes muestran coordenadas UTM 19S en kilómetros; el norte está arriba. El mapa es una vista reducida del raster. La cobertura territorial más amplia se muestra en [Área de estudio](zona.qmd).
+
+## Preparación
+
+Para SAM se generan PNG de 8 bits con contraste global p2–p98 y tiles de 1008 × 1008 px. El manifiesto conserva su posición. El solape solicitado es de 128 px; el efectivo puede ser mayor.
+
+Se utilizan las bandas 1/2/3 como RGB provisional. Falta confirmar su identificación y la fecha efectiva de cada sector del mosaico. Los índices disponibles corresponden a escenas de febrero de 2016 y 2017.
+
+<details>
+<summary>Código del mapa</summary>
+
+Desde la raíz del proyecto:
+
+```bash
+python/.venv/bin/python book-montain/herramientas/mapas_materiales.py --material pleiades
+```
+
+[Código completo](../fuentes/mapas_materiales.py.txt) · [Parámetros del mapa](../datos/mapas-materiales.json).
+
+</details>
+
+**Fuentes:** cabeceras GeoTIFF e índices del proveedor, recogidos en los [metadatos verificados](../datos/auditoria-resolucion.json).

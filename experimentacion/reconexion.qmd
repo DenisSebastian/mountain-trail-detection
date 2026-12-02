@@ -1,0 +1,29 @@
+# Reconexión de ejes
+
+**Registro:** E13 · **Ejecución:** 1 de diciembre de 2026 · **Estado:** diagnóstico evaluado; sin enlaces aceptados.
+
+## Pregunta y método
+
+¿Es posible unir extremos separados mediante reglas geométricas y soporte de imagen? Se tomó el eje trails con fusión OR, cierre 1 y mínimo 20 m. Se cruzaron distancias máximas **5/10/20 m** con ángulos máximos **20/40°**, manteniendo un control sin enlaces.
+
+El soporte procede de una máscara trails 0,10/0,70 ya disponible; **no del GT**. Una unión requiere al menos 80 % de soporte en las celdas muestreadas de su línea. Se rechazan extremos de la misma componente, orientación incompatible, salida del dominio, reutilización de extremos, cruces o contacto con otras ramas. El procedimiento es conservador y no añade ciclos nuevos.
+
+![Flujo de reconexión: proponer pares, aplicar controles y registrar aceptaciones o rechazos.](../images/diagramas/e13-reconexion.svg){fig-alt="Seis configuraciones generan 54 evaluaciones de 20 pares únicos; los filtros rechazan todos los casos y se conserva el eje sin enlaces nuevos."}
+
+[Ampliar diagrama](../images/diagramas/e13-reconexion.html).
+
+## Resultados
+
+{{< include _tablas/e13.qmd >}}
+
+Las seis configuraciones reúnen **54 evaluaciones de pares, correspondientes a 20 pares únicos**. Los estados observados suman 34 rechazos por pertenecer a la misma componente, 11 por orientación y 9 por soporte insuficiente. Esos recuentos incluyen repeticiones entre configuraciones; no son 54 conexiones distintas.
+
+Al no aceptarse enlaces, las seis salidas mantienen cobertura **47,21 %**, concordancia **89,18 %** y F1 **61,74 %**, iguales al control. No son seis réplicas independientes de una mejora. [Tabla](../datos/e13-comparacion.csv) · [Decisión y recuentos](../datos/e13-decision.json).
+
+## Interpretación y decisión
+
+**Conservar el eje sin reconexión.** La prueba documenta que ninguna propuesta superó los controles ensayados. No demuestra que no existan cortes reales: pueden quedar fuera del alcance de 20 m, carecer de soporte o incumplir las restricciones. No se relajaron reglas después de observar el resultado.
+
+La restricción de no crear ciclos se aplica a enlaces nuevos; no elimina los ciclos existentes del eje. Una futura aceptación requerirá revisión de conexiones reales y errores. La [exportación vectorial](red.qmd) conserva el producto seleccionado, sin inventar enlaces.
+
+**Fuente:** [informe del método](../fuentes/e13-cierre.md) y [resultados](../datos/e13-comparacion.json).

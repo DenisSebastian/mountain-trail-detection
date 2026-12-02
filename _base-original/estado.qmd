@@ -1,0 +1,38 @@
+# Estado y próximos pasos
+
+Este capítulo sigue el recorrido de la colaboración, desde el primer encuentro hasta la preselección de ideas. El **último avance documentado es del 23 de noviembre de 2026**; las acciones sin fecha no se consideran realizadas por el solo paso del tiempo.
+
+## Hitos y trayectoria
+
+<ol class="hitos-timeline" aria-label="Línea de tiempo de la colaboración CIT–CEN">
+  <li><time datetime="2026-10-14">14 oct 2026</time><span>Visita al CEN</span></li>
+  <li><time datetime="2026-10-27">27 oct 2026</time><span>Reunión de seguimiento</span></li>
+  <li><time datetime="2026-11-05">5 nov 2026</time><span>Banco de ideas</span></li>
+  <li><time datetime="2026-11-23">23 nov 2026</time><span>Evaluación interna</span></li>
+</ol>
+
+El **14 de octubre de 2026**, una delegación del CIT visitó el CEN en Cerrillos. El equipo conoció las instalaciones y recorrió cuatro áreas: ensamblaje satelital, control de misión, ciencia de datos e innovación. La visita abrió la exploración de posibles aplicaciones territoriales de la información satelital, sin dejar todavía un proyecto conjunto definido.
+
+El **27 de octubre**, una reunión de seguimiento permitió conocer el laboratorio de ideas, el ciclo con que el CEN transforma iniciativas en proyectos y parte de su portafolio. Se planteó entonces que el CIT prepararía tres ideas de posible interés mutuo para presentarlas al laboratorio. También se explicó que, ante una eventual postulación a fondos, el CEN podría actuar como socio estratégico y la universidad como entidad postulante, según las condiciones de una propuesta concreta.
+
+A partir de esa conversación, el CIT reunió el **5 de noviembre** un banco exploratorio de quince ideas agrupadas en cambios del territorio, inventarios y riesgos. La sugerencia inicial para discusión fue A4 (línea de costa), B5 (depósitos mineros) y C5 (riego). Era un punto de partida para comparar opciones, no una selección acordada con el CEN.
+
+El **23 de noviembre**, una evaluación interna comparó las quince opciones con tres puntajes y un filtro de descarte. La revisión dejó una nueva terna para conversación: A2 (bosque nativo), B5 (depósitos mineros) y C2 (inundación). La [evaluación](evaluacion/resultados.qmd) registra los cambios de puntaje y los empates que aún necesitan una explicación escrita.
+
+## Estado actual
+
+Al cierre documentado, la colaboración se encuentra en **preselección interna de ideas**. El CIT dispone de tres candidatas que cubren las temáticas de cambios, inventarios y riesgos, pero todavía debe revisar su justificación y convertirlas en propuestas comparables con usuario, territorio, datos y forma de validación definidos. [Ideas preseleccionadas](seleccionadas/index.qmd).
+
+La terna aún no ha ingresado de manera confirmada al ciclo de evaluación del CEN. **No consta aprobación de ninguna idea, selección de un proyecto conjunto, acceso comprometido a imágenes o infraestructura, ni financiamiento acordado.** Esta distinción permite leer los avances del CIT sin atribuir decisiones a la institución contraparte.
+
+## Trabajos futuros {#trabajos-futuros}
+
+### Antes de una decisión del CEN
+
+Primero corresponde revisar la terna dentro del CIT, documentar los fundamentos de los puntajes y empates, e identificar para cada candidata el problema, la institución usuaria y un territorio piloto. En paralelo, debe confirmarse con Joselyn y Claudia el mecanismo de ingreso al laboratorio de ideas y los posibles cruces con proyectos ya presentes en el portafolio del CEN.
+
+Después habrá que comprobar con Ciencia de Datos del CEN la disponibilidad y condiciones de uso de sensores, imágenes, catálogo, cómputo e IDE. Con esa información podrían prepararse fichas de piloto que incluyan validación, responsables y recursos. Solo si ambas instituciones confirman interés en una propuesta concreta tendría sentido acordar aportes, permisos, calendario y una eventual vía de financiamiento. Estas tareas aún no tienen responsables internos ni fechas límite acordadas.
+
+### Si una iniciativa pasa a proyecto
+
+Una decisión favorable del CEN abriría la **segunda etapa** del [ciclo de vida de sus proyectos](cen/ciclo-proyectos.qmd). Sus seis pasos son priorización (8), ingreso al portafolio (9), planificación (10), ejecución (11), seguimiento y control (12), y transferencia o cierre (13). Si una propuesta CIT–CEN llega a ese punto, habrá que confirmar la decisión de ingreso y acordar responsables, recursos, productos, validación y destinatarios de los resultados. Esta es una agenda **condicional**: ninguna de las ideas del CIT figura todavía como proyecto aprobado o incorporado al portafolio.

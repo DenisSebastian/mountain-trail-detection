@@ -1,0 +1,24 @@
+# De máscara a eje y futura red vectorial
+
+## Conversión vigente para evaluar
+
+La máscara de 0,5 m se agrega por máximo a una grilla de **2 m**. Se aplica umbral raster, cierre opcional y esqueletización; después se filtran componentes aisladas cortas. La base usa cierre de **1 píxel** y mínimo aislado de **20 m**.
+
+Las aristas horizontales, verticales y diagonales del esqueleto aportan pesos de longitud. El resultado utilizado por el evaluador es `eje_predicho.tif`: su longitud es una aproximación raster de un trazado.
+
+## Qué controla cada parámetro
+
+| Parámetro | Efecto | Precaución |
+|---|---|---|
+| Resolución | Detalle de grilla y costo | 0,5 m implica 16 veces más celdas nominales que 2 m |
+| Cierre | Modifica discontinuidades de máscara | Su efecto físico cambia con resolución |
+| Mínimo aislado | Elimina componentes pequeñas | Aproxima longitud como píxeles × resolución |
+| Poda de ramas | No implementada por ese filtro | Requiere algoritmo y revisión propios |
+
+## Producto pendiente
+
+Una red `LineString` exige nodos en extremos/intersecciones, aristas con longitud y procedencia, preservación de ciclos y bifurcaciones, control de cruces aparentes y registro de enlaces añadidos. Tener un esqueleto raster no completa E14.
+
+La continuidad guiada existente recorre soporte detectado; la reconexión geométrica futura propone enlaces entre extremos compatibles. Son métodos distintos y deben compararse separadamente.
+
+**Fuente:** [método de evaluación](../fuentes/evaluacion.md) y [etapas E06, E07, E13 y E14](../fuentes/plan.md).

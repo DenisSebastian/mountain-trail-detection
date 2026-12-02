@@ -1,0 +1,16 @@
+# Evaluación
+
+La evaluación responde tres preguntas diferentes: cuánto GT se recupera, cuánto de lo predicho concuerda con esa referencia y qué falta para valorar calidad real de rutas. La interpretación depende de la cobertura y de la independencia del GT.
+
+| Elemento | Página | Función |
+|---|---|---|
+| Ground truth | [Construcción y versiones](gt.qmd) | Definir qué cuenta como evidencia |
+| Protocolo | [Dominio, particiones e incertidumbre](protocolo.qmd) | Hacer comparaciones consistentes |
+| Métricas | [Definiciones e interpretación](metricas.qmd) | Evitar confundir concordancia con precisión |
+
+::: {.callout-warning}
+## Límite común
+La referencia actual es auxiliar y puede omitir caminos reales. Longitud predicha fuera de su proximidad queda **sin verificar**. No se convierte automáticamente en falso positivo.
+:::
+
+La evaluación de corredores tiene una [página experimental propia](../experimentacion/corredores.qmd): no reemplaza la evaluación lineal.

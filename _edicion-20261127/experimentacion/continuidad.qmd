@@ -1,0 +1,26 @@
+# H05 · Continuidad guiada por semillas
+
+## Pregunta y construcción
+
+¿Una máscara permisiva puede conservarse selectivamente desde detecciones de confianza mayor? El soporte fue 0,20; las semillas fueron 0,35 o 0,50. La propagación recorre ocho vecinos por soporte existente hasta 20/50/100 m o sin límite. Se generaron ocho combinaciones sin nueva inferencia SAM.
+
+Sin límite significa conservar componentes del soporte que contienen una semilla. El método no cruza huecos donde falta soporte y puede conservar manchas conectadas. No usa GT para dibujar la máscara; lo utiliza para evaluar y seleccionar en ajuste.
+
+## Resultado
+
+| Variante | F1 ajuste | Cobertura prueba | Concordancia prueba | F1 prueba | Huecos prueba |
+|---|---:|---:|---:|---:|---:|
+| Base 0,20 | 61,76 % | 29,46 % | 70,09 % | 41,49 % | 25,41 km |
+| Semilla 0,35 sin límite | 71,99 % | 26,37 % | 81,45 % | 39,84 % | 26,55 km |
+
+La candidata se eligió por F1 en ajuste. Frente a la base, su diferencia de F1 de prueba fue **−1,65 pp**, IC espacial 95 % **[−5,04; +1,20] pp**. El intervalo incluye cero y no demuestra mejora bajo este procedimiento.
+
+![Curvas de cobertura de la continuidad y sus referencias.](../images/resultados/continuidad-cobertura.svg){fig-alt="Cobertura GT por tolerancia de variantes de continuidad guiada"}
+
+## Costo y decisión
+
+Generar las ocho máscaras tomó 3,61 s y la evaluación base de once variantes, 6,97 s. Son mediciones únicas de posproceso y evaluación; no son tiempos de inferencia.
+
+Conservar como candidata diagnóstica, sin reemplazar automáticamente 0,20. La continuidad de cobertura no equivale a conectividad correcta de una red navegable. La prueba ya fue consultada en otros ensayos y se interpreta como exploratoria.
+
+**Fuentes:** [método y límites](../fuentes/continuidad.md), [once variantes](../datos/continuidad.csv), [diferencias e IC](../datos/continuidad-diferencias.csv).

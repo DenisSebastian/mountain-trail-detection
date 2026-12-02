@@ -1,0 +1,33 @@
+# Corredores auxiliares
+
+**Registro:** Ensayo auxiliar de área · **Contexto:** zona_eval; corredores de ancho supuesto.
+
+## Pregunta
+
+¿Cómo cambia la concordancia de superficie al convertir ejes GT en corredores de ancho supuesto? Este ensayo es auxiliar y responde una pregunta diferente de la cobertura lineal a 10 m.
+
+## Diseño
+
+Se rasterizaron corredores de **2, 4 y 8 m de ancho total**, mediante buffers de 1, 2 y 4 m por lado, a 0,5 m/píxel. Se compararon las máscaras originales 0,20/0,35/0,50 sin cierre ni esqueletización. El cruce de tres anchos, tres confianzas y tres particiones (ajuste/prueba/total) produce 27 filas.
+
+![Diferencia conceptual entre comparar ejes por tolerancia y superficies por corredor.](../images/diagramas/03-linea-y-corredor.svg){fig-alt="Comparación lineal por distancia y comparación raster por intersección de superficies"}
+
+## Resultados al variar el ancho
+
+La tabla mantiene **confianza 0,20 y partición histórica de prueba**, cambiando sólo el corredor. Es un extracto de la tabla existente, no una evaluación nueva:
+
+| Ancho total supuesto | Cobertura de corredor | Concordancia de área | Dice | IoU |
+|---|---:|---:|---:|---:|
+| 2 m | 20,48 % | 18,25 % | 19,30 % | 10,68 % |
+| 4 m | 18,90 % | 31,53 % | 23,63 % | 13,40 % |
+| 8 m | 15,90 % | 48,75 % | 23,98 % | 13,63 % |
+
+Al ensanchar el corredor aumenta su superficie y cambia el solape aunque la predicción sea la misma. Una concordancia de área mayor no significa que SAM haya detectado mejor ni que ese ancho sea real. Cobertura de corredor y cobertura lineal a 10 m usan objetos y denominadores diferentes. Las nueve combinaciones y sus tres particiones se conservan en el [CSV completo](../datos/corredores.csv).
+
+## Indicadores e interpretación
+
+Cobertura de corredor = intersección / área GT; concordancia de área = intersección / área predicha. Dice e IoU expresan solape con esa superficie artificial. El ancho provisional de 4 m no fue medido y el fondo fuera del corredor no está validado como negativo.
+
+No se calcularon intervalos ni significancia. No seleccionar un ancho por maximizar Dice y no comparar estos porcentajes directamente con los lineales. Anotar polígonos y fondo en subzonas es el siguiente requisito para evaluar segmentación con mayor fundamento.
+
+**Evidencia:** [27 resultados](../datos/corredores.csv) y [método conservado](../fuentes/corredores.md).

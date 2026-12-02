@@ -1,0 +1,82 @@
+# Reproducibilidad
+
+## Organización de carpetas
+
+```text
+book-montain/
+  _quarto.yml             # navegación y salida HTML en docs/
+  index.qmd, intro.qmd, lectura.qmd, estado.qmd
+  materiales/             # una página por insumo y dominio
+  metodos/                # pretratamiento, inferencia y posproceso
+  diseno/                 # comparadores y reglas de decisión
+  experimentacion/        # una página por familia + matriz
+  evaluacion/             # GT, protocolo y métricas
+  resultados/             # interpretación integrada
+  trabajo-futuro/         # dependencias y condiciones de cierre
+  registro/               # cronología
+  reproducibilidad/       # plantilla, mantenimiento y fuentes
+  images/                 # figuras copiadas por tema
+  datos/                  # tablas y registros pequeños
+  fuentes/                # documentos de respaldo al corte
+  plantillas/             # ficha copiable de nuevo experimento
+  style.css               # estilo conservado del libro base
+  bitacora.css            # ajustes de portada y legibilidad
+  _base-original/         # copia del libro de otro proyecto
+```
+
+Se mantiene Quarto Book, tema Cosmo, idioma español, navegación por carpetas y el CSS del libro base. Su contenido del otro proyecto queda respaldado y fuera de renderizado.
+
+## Ediciones del libro
+
+La reorganización del 1 de diciembre conserva la edición anterior en `_edicion-20261127/`, fuera del render. Los capítulos científicos mantienen sus rutas para conservar enlaces; el menú usa títulos descriptivos. Hxx y Cxx dejan de ser nombres editoriales, mientras E00–E17 se conservan como registros de campaña.
+
+La revisión de claridad conserva las 44 páginas previas en `_revision-claridad-20261201/` y añade una guía inicial y un [informe crítico](revision.qmd). Esa copia queda fuera del render.
+
+Los flujos se insertan como imágenes SVG con texto alternativo y versión HTML ampliable. Los ejemplos PNG se generan desde productos conservados o se declaran sintéticos. Los scripts documentales de `herramientas/` no ejecutan SAM ni métricas. El inventario distingue copias, diagramas y láminas derivadas.
+
+## Renderizar y revisar
+
+Desde la raíz del proyecto:
+
+```bash
+python/.venv/bin/python book-montain/herramientas/auditar_resolucion.py --check
+quarto render book-montain
+python3 book-montain/herramientas/verificar_libro.py
+quarto preview book-montain
+```
+
+La versión navegable se genera en `book-montain/docs/index.html`. El render no carga modelos, no usa Python para inferencia y no modifica outputs científicos. Las copias pequeñas permiten consultar tablas y figuras sin depender de rutas externas al libro.
+
+## Paquete de desarrollo
+
+E17 dispone de `outputs/optimizacion/zona_eval_20261126_v1/entrega_desarrollo_v2/`. Incluye redes paths/trails, máscaras seleccionadas, dominio, GT auxiliar, código, registros y un reproductor del producto trails. El paquete preserva el archivo histórico; no transforma sus descripciones antiguas en hechos confirmados.
+
+La comprobación editorial reprodujo el producto trails en una carpeta temporal: diferencias cero en cobertura, concordancia, F1, longitud de referencia y longitud predicha; mismos nodos, aristas, arcos y componentes. **No se reejecutó SAM ni se evaluó reserva.** Esta reproducción cubre el producto seleccionado y su posproceso, no todas las inferencias de la campaña. [Comprobación](../datos/verificacion-avances.json).
+
+<details>
+<summary>Reproducir el paquete desde la raíz del proyecto</summary>
+
+```bash
+python/.venv/bin/python -B outputs/optimizacion/zona_eval_20261126_v1/entrega_desarrollo_v2/reproducir.py --output /ruta/nueva/resultado
+```
+
+La carpeta de salida debe ser nueva. Se necesitan las bibliotecas del entorno registrado en el paquete. El reproductor usa las copias relativas, comprueba integridad, recalcula el producto y exige coincidencia con los resultados conservados.
+
+</details>
+
+La versión 2 corrige el formato MultiPolygon de la guía de anotación; no cambia métricas ni fuentes experimentales. E16 sigue pendiente y la entrega científica final no se declara completada. [Informe del paquete](../fuentes/entrega-desarrollo.md) · [Cambio de versión](../datos/entrega-version.json).
+
+## Incorporar una nueva corrida
+
+1. Copiar la [plantilla](plantilla.qmd) e identificar experimento, variante y padre.
+2. Registrar parámetros, dominio, GT y protocolo antes de ejecutar.
+3. Guardar resultado y decisión con sus rutas y hashes.
+4. Crear página si aparece una familia nueva y añadirla a `_quarto.yml`.
+5. Actualizar estado, cronología y análisis integrado únicamente con evidencia.
+6. Copiar recursos de lectura y actualizar su inventario de procedencia.
+
+## Congelación del experimento y del libro
+
+La instantánea científica está en `outputs/optimizacion/zona_eval_20261126_v1/`; no se reemplaza por la carpeta del libro. `datos/inventario-recursos.json` describe las copias documentales, no certifica una nueva ejecución. Corregir datos o referencia exige una versión científica nueva y reevaluación de base.
+
+[Consultar fuentes y tablas](fuentes.qmd).

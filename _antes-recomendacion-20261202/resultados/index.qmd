@@ -1,0 +1,52 @@
+# Análisis integrado
+
+## Qué se ha aprendido
+
+El flujo ya produce máscaras, ejes raster y **redes vectoriales de desarrollo** con procedencia. Se compararon inferencia y posproceso, se conservaron controles y se fijaron dos configuraciones para validación local. La reproducción comprueba el producto calculado; no demuestra precisión de terreno ni conexiones reales.
+
+## Resultados por contexto
+
+| Contexto | Hallazgo respaldado | Decisión |
+|---|---|---|
+| GNSS histórico del box-test | 756 px aumenta costo sin mejora concluyente frente a 1008 | Mantener 1008 como base práctica |
+| OSM+GNSS histórico de zona_eval | Mayor confianza reduce cobertura y aumenta concordancia | Conservar comparadores históricos |
+| Limpieza y continuidad históricas | Candidatas seleccionadas no demuestran mejora suficiente en prueba | Mantener contexto y límites originales |
+| Corredores auxiliares | El solape depende del ancho supuesto | No interpretar como precisión de superficie |
+| Prompts E03 | trails aumenta F1, con menor cobertura que paths | Retener candidato y control |
+| Máscara e interacción E04/E05 | No justifican reemplazar 0,20/0,50 | Conservar umbrales |
+| Resolución E06 | Afinar ejes no aporta mejora práctica suficiente | Mantener 2 m |
+| Limpieza E07 | Ninguna variante cumple el margen frente a su control | Mantener cierre 1/mínimo 20 m |
+| Fusión E12 | Centro y mayoría reducen cobertura | Mantener OR |
+| Reconexión E13 | Ningún enlace supera los controles | Mantener sin reconexión |
+| Red y ablaciones E14/E15 | Exportación conserva el grafo; cinco filas de ablación son dos salidas | Fijar paths y trails antes de evaluar reserva |
+
+El F1 41,49 % histórico de prueba y el 61,74 % de trails en desarrollo pertenecen a poblaciones distintas. No constituyen una mejora directa de 20,25 pp.
+
+## Cadena de decisiones
+
+**Prompts y umbrales → resolución → limpieza → fusión → reconexión → exportación → cierre de candidatos.** Cada paso conserva entradas y comparador definidos; el siguiente recibe sólo lo seleccionado. Las ramas E08–E11 no se convierten en ejecuciones por estar numeradas antes de E12.
+
+E03 retuvo trails por F1 exploratorio: +7,26 pp frente a paths, con −1,11 pp de cobertura y sin IC pareado del contraste. Esa candidatura no cumplió la meta de aumentar recuperación en 3 pp. E04–E07 y E12 conservaron parámetros; E13 no añadió enlaces. Por ello, las mejoras del cierre no deben atribuirse a nuevos cambios de limpieza, fusión o reconexión.
+
+## Producto disponible
+
+| Configuración fijada | Cobertura a 10 m | Concordancia a 10 m | F1 exploratorio | Red exportada |
+|---|---:|---:|---:|---|
+| Paths, control | 48,32 % | 62,45 % | 54,49 % | 532 nodos; 499 aristas; 67 componentes; 21,388 km |
+| Trails, candidato | 47,21 % | 89,18 % | 61,74 % | 198 nodos; 169 aristas; 33 componentes; 14,402 km |
+
+Ambas usan confianza 0,20, máscara 0,50, OR, eje 2 m, cierre 1/mínimo 20 m y sin reconexión. Menos componentes o longitud no demuestra mejor conectividad: también puede acompañar omisiones. [Redes y controles](../experimentacion/red.qmd).
+
+## Coherencia y límites del avance
+
+Los avances son documentables porque responden preguntas distintas y conservan evidencia verificable. E07 reproduce sus controles, E12 reproduce OR píxel a píxel, E13 registra rechazos sin forzar enlaces, E14 conserva el grafo y E15 distingue equivalencias de cambios efectivos.
+
+E12 no conserva IC pareados de sus diferencias; su decisión es práctica y local. E13 reúne 54 evaluaciones de 20 pares únicos, no 54 conexiones independientes. Las cinco filas de E15 son dos salidas distintas. El diagnóstico próximo a borde sólo contiene 33 muestras; no descarta un efecto general de bordes.
+
+Se comprobaron los 684 archivos incluidos en cuatro manifiestos y se reprodujo el producto trails en una carpeta temporal, con diferencias cero en las cinco métricas verificadas y conservación de nodos, aristas, arcos y componentes. Esto verifica integridad y reproducción de desarrollo, sin inferir SAM ni evaluar reserva. [Registro de comprobación](../datos/verificacion-avances.json).
+
+## Qué falta para la conclusión científica
+
+La causa de una discrepancia requiere revisión: sombra, vegetación, referencia incompleta, desplazamiento o cambio temporal no se adjudican por distancia. El diagnóstico histórico de 38,04 km GT sin correspondencia y 9,23 km predichos sin verificar incluye ajuste y prueba; no representa sólo prueba ni falsos positivos confirmados.
+
+**E16 sigue pendiente.** Falta referencia anotada, clases y fondo revisados, representatividad, justificación de 10 m y acta. La exploración previa limita el alcance a validación local. E17 entrega desarrollo reproducible; no cierra la entrega científica final. [Trabajo futuro](../trabajo-futuro/index.qmd).

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 864" role="img" aria-labelledby="tiles-cobertura-title tiles-cobertura-desc">
+<title id="tiles-cobertura-title">Cobertura de la referencia</title>
+<desc id="tiles-cobertura-desc">Tolerancia en metros y proporción de longitud en porcentaje. Colores: variantes. Línea segmentada: ajuste. Continua: prueba. Línea vertical punteada: tolerancia principal de 10 m. No se muestran intervalos de confianza.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#313135}.title{font-size:32px;font-weight:600}.label{font-size:24px}.small{font-size:22px}</style>
+<rect width="1280" height="864" fill="#fafaf7"/>
+<text x="104" y="48" class="title">Cobertura de la referencia</text>
+<text x="104" y="88" class="small">GNSS histórico · box-test · razones de longitud, no conteos de caminos</text>
+<line x1="112" y1="552.0" x2="1216" y2="552.0" stroke="#d9e1e5"/>
+<text x="96" y="560.0" text-anchor="end" class="small">0</text>
+<line x1="112" y1="452.0" x2="1216" y2="452.0" stroke="#d9e1e5"/>
+<text x="96" y="460.0" text-anchor="end" class="small">25</text>
+<line x1="112" y1="352.0" x2="1216" y2="352.0" stroke="#d9e1e5"/>
+<text x="96" y="360.0" text-anchor="end" class="small">50</text>
+<line x1="112" y1="252.0" x2="1216" y2="252.0" stroke="#d9e1e5"/>
+<text x="96" y="260.0" text-anchor="end" class="small">75</text>
+<line x1="112" y1="152.0" x2="1216" y2="152.0" stroke="#d9e1e5"/>
+<text x="96" y="160.0" text-anchor="end" class="small">100</text>
+<text x="112.0" y="588" text-anchor="middle" class="small">0</text>
+<text x="296.0" y="588" text-anchor="middle" class="small">5</text>
+<text x="480.0" y="588" text-anchor="middle" class="small">10</text>
+<text x="664.0" y="588" text-anchor="middle" class="small">15</text>
+<text x="848.0" y="588" text-anchor="middle" class="small">20</text>
+<text x="1032.0" y="588" text-anchor="middle" class="small">25</text>
+<text x="1216.0" y="588" text-anchor="middle" class="small">30</text>
+<text x="664" y="632" text-anchor="middle" class="label">Tolerancia de correspondencia (m)</text>
+<text x="36" y="352" transform="rotate(-90 36 352)" text-anchor="middle" class="label">Longitud GT recuperada (%)</text>
+<line x1="480.0" y1="152" x2="480.0" y2="552" stroke="#687782" stroke-width="2" stroke-dasharray="2 10"/>
+<text x="492.0" y="136" class="small">10 m · tolerancia principal</text>
+<polyline points="112.00000,552.00000 148.85662,527.84000 185.54338,495.36000 222.40000,469.28000 259.25662,456.48000 295.94338,446.56000 332.80000,440.96000 369.65662,436.48000 406.34338,433.76000 443.20000,431.04000 480.05662,429.12000 516.74338,427.04000 553.60000,425.12000 590.45662,423.52000 627.14338,422.24000 664.00000,420.80000 700.85662,419.68000 737.54338,418.40000 774.40000,417.12000 811.25662,415.84000 847.94338,414.72000 884.80000,413.60000 921.65662,412.64000 958.34338,411.68000 995.20000,410.72000 1032.05662,409.60000 1068.74338,408.64000 1105.60000,407.52000 1142.45662,406.56000 1179.14338,405.44000 1216.00000,404.32000" fill="none" stroke="#36b2a8" stroke-width="3" stroke-dasharray="12 8"/>
+<polyline points="112.00000,552.00000 148.85662,535.20000 185.54338,509.12000 222.40000,485.92000 259.25662,473.12000 295.94338,463.04000 332.80000,457.60000 369.65662,451.68000 406.34338,447.52000 443.20000,443.68000 480.05662,440.80000 516.74338,438.40000 553.60000,436.32000 590.45662,434.08000 627.14338,432.00000 664.00000,429.44000 700.85662,427.52000 737.54338,425.44000 774.40000,423.52000 811.25662,421.60000 847.94338,419.84000 884.80000,417.92000 921.65662,416.16000 958.34338,414.08000 995.20000,412.32000 1032.05662,410.56000 1068.74338,408.96000 1105.60000,406.88000 1142.45662,405.12000 1179.14338,403.04000 1216.00000,401.60000" fill="none" stroke="#36b2a8" stroke-width="3"/>
+<polyline points="112.00000,552.00000 148.85662,529.28000 185.54338,496.32000 222.40000,468.00000 259.25662,454.24000 295.94338,443.20000 332.80000,436.96000 369.65662,431.52000 406.34338,428.16000 443.20000,424.96000 480.05662,422.56000 516.74338,420.32000 553.60000,418.56000 590.45662,416.96000 627.14338,415.52000 664.00000,414.40000 700.85662,413.12000 737.54338,411.84000 774.40000,410.72000 811.25662,409.60000 847.94338,408.64000 884.80000,407.68000 921.65662,406.56000 958.34338,405.28000 995.20000,404.16000 1032.05662,403.04000 1068.74338,401.92000 1105.60000,400.80000 1142.45662,399.84000 1179.14338,398.72000 1216.00000,397.76000" fill="none" stroke="#b23698" stroke-width="3" stroke-dasharray="12 8"/>
+<polyline points="112.00000,552.00000 148.85662,537.76000 185.54338,512.64000 222.40000,490.56000 259.25662,477.92000 295.94338,468.48000 332.80000,463.04000 369.65662,457.60000 406.34338,453.76000 443.20000,450.40000 480.05662,447.52000 516.74338,445.44000 553.60000,443.20000 590.45662,441.12000 627.14338,438.88000 664.00000,436.32000 700.85662,434.56000 737.54338,432.80000 774.40000,431.20000 811.25662,429.60000 847.94338,427.84000 884.80000,426.24000 921.65662,424.96000 958.34338,423.52000 995.20000,421.92000 1032.05662,420.32000 1068.74338,419.04000 1105.60000,417.44000 1142.45662,416.00000 1179.14338,414.24000 1216.00000,412.80000" fill="none" stroke="#b23698" stroke-width="3"/>
+<line x1="104" y1="676" x2="180" y2="676" stroke="#313135" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="196" y="684" class="small">Ajuste · selección exploratoria</text>
+<line x1="680" y1="676" x2="756" y2="676" stroke="#313135" stroke-width="3"/>
+<text x="772" y="684" class="small">Prueba · diagnóstico histórico</text>
+<text x="104" y="724" class="small">Las líneas segmentadas no son límites de incertidumbre. No se dibujan IC.</text>
+<circle cx="112" cy="764" r="7" fill="#36b2a8"/>
+<text x="132" y="772" class="small">Tile 756 px · confianza 0,20</text>
+<circle cx="688" cy="764" r="7" fill="#b23698"/>
+<text x="708" y="772" class="small">Tile 1008 px · confianza 0,20</text>
+<text x="104" y="844" class="small">Más tolerancia permite mayor distancia; una subida hacia la derecha no implica mejorar SAM.</text></svg>

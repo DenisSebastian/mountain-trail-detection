@@ -1,0 +1,29 @@
+# Optimización en desarrollo
+
+## Progresión de la campaña
+
+La campaña `zona_eval_20261126_v1` compara configuraciones sobre GT auxiliar y un dominio de desarrollo separado de la reserva propuesta. Primero estudió inferencia y resolución; después cerró posprocesamiento, exportó redes y fijó candidatos. La predicción principal procede de imagen y texto, sin GNSS/OSM como entrada.
+
+| Pregunta o producto | Registro | Estado y decisión |
+|---|---|---|
+| Congelar entradas y código | E00 | Completado |
+| Revisar referencia y diagnosticar errores | E01/E02 | Parciales; faltan revisión experta y anotación |
+| [Prompts](prompts.qmd) | E03 | Evaluado; paths control, trails candidato |
+| [Máscara](mascaras.qmd) e [interacción](interaccion.qmd) | E04/E05 | Evaluadas; conservar 0,20/0,50 |
+| [Resolución de ejes](resolucion.qmd) | E06 | Evaluada; conservar 2 m |
+| [Limpieza de ejes](limpieza-desarrollo.qmd) | E07 | Evaluada; conservar cierre 1/mínimo 20 m |
+| Contraste, solape, grilla y contexto | E08–E11 | Sin nuevos resultados; pendientes o no activadas |
+| [Fusión](fusion.qmd) | E12 | Evaluada; conservar OR |
+| [Reconexión](reconexion.qmd) | E13 | Diagnóstico evaluado; ningún enlace aceptado |
+| [Red vectorial](red.qmd) | E14 | Exportada; sin revisión experta de conectividad |
+| [Ablaciones y candidatos](ablaciones.qmd) | E15 | Evaluadas; paths y trails fijados |
+| Validación local | E16 | Preparada; sin resultados de reserva |
+| [Paquete reproducible](../reproducibilidad/index.qmd#paquete-de-desarrollo) | E17 | Desarrollo disponible; no entrega científica final |
+
+Los números identifican registros y dependencias, no obligan a ejecutar todas las ramas. E12/E13 se estudiaron con entradas fijas; E08–E11 no se presentan como ejecutadas por aparecer antes en la numeración. [Mapa de parámetros y decisiones condicionales](parametros.qmd).
+
+## Qué aporta el cierre
+
+E07 separa cierre y filtro; E12 cambia sólo la regla de fusión; E13 intenta enlaces con soporte de imagen y controles conservadores; E14 cambia la representación a nodos/aristas; E15 reúne las decisiones. Mantener un control o no aceptar enlaces también es un resultado documentable cuando la pregunta, las reglas y el alcance están definidos.
+
+E07–E15 no completan la revisión de E01/E02. El conjunto de referencia sigue siendo auxiliar, la reserva no se evaluó y las configuraciones fijadas no se declaran científicamente validadas. [Estado actual](../estado.qmd).

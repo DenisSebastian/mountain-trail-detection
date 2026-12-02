@@ -1,0 +1,46 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - images/**
+lang: es
+book:
+  title: "Bitácora de colaboración CIT–CEN"
+  subtitle: "Ideas territoriales, evaluación y avances del trabajo conjunto"
+  author: "Centro de Inteligencia Territorial · Universidad Adolfo Ibáñez"
+  date: "2026-11-24"
+  date-format: "D [de] MMMM [de] YYYY"
+  search: true
+  chapters:
+    - index.qmd
+    - intro.qmd
+    - estado.qmd
+    - part: cen/index.qmd
+      chapters:
+        - cen/mision.qmd
+        - cen/departamentos.qmd
+        - cen/ciclo-proyectos.qmd
+    - part: banco-ideas/index.qmd
+      chapters:
+        - banco-ideas/tematica-a.qmd
+        - banco-ideas/tematica-b.qmd
+        - banco-ideas/tematica-c.qmd
+    - part: evaluacion/index.qmd
+      chapters:
+        - evaluacion/criterios.qmd
+        - evaluacion/matriz.qmd
+        - evaluacion/resultados.qmd
+    - part: seleccionadas/index.qmd
+      chapters:
+        - seleccionadas/idea-1.qmd
+        - seleccionadas/idea-2.qmd
+        - seleccionadas/idea-3.qmd
+    - reuniones.qmd
+    - references.qmd
+format:
+  html:
+    theme: cosmo
+    css: style.css
+    toc: true
+    toc-title: "En esta página"
+    link-external-newwindow: true

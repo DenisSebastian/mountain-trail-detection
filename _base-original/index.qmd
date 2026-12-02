@@ -1,0 +1,15 @@
+# Sobre este libro {.unnumbered}
+
+## Origen
+
+Este libro nace de la visita del **Centro de Inteligencia Territorial (CIT)** de la Universidad Adolfo Ibáñez al **Centro Espacial Nacional (CEN)** en octubre de 2026 y de las conversaciones posteriores sobre una posible colaboración. Reúne los hitos de ese acercamiento, el banco de ideas territoriales y la evaluación interna para seguir la evolución del proyecto.
+
+![Centro de Inteligencia Territorial de la Universidad Adolfo Ibáñez](images/centro-de-inteligencia-territorial-01.jpg){.index-logo alt="Identidad gráfica del Centro de Inteligencia Territorial de la Universidad Adolfo Ibáñez" fig-align="center" width="320"}
+
+## Cómo leerlo
+
+La [Introducción](intro.qmd) plantea el propósito de la colaboración. [Estado y próximos pasos](estado.qmd) muestra el avance documentado, los hitos y los trabajos futuros. Después, [CEN](cen/index.qmd) presenta el contexto institucional y el ciclo de vida de sus proyectos; [Banco de Ideas](banco-ideas/index.qmd) reúne las quince opciones; [Evaluación](evaluacion/index.qmd) explica la comparación; e [Ideas Seleccionadas](seleccionadas/index.qmd) desarrolla la terna preseleccionada internamente. [Reuniones](reuniones.qmd) conserva el detalle de las conversaciones y [Bibliografía](references.qmd) identifica las fuentes.
+
+## Alcance del registro
+
+Esta es una **bitácora de exploración**, no la memoria de un proyecto aprobado. «Registrado» identifica un avance descrito en el libro; «propuesto» señala una idea de trabajo del CIT; y «pendiente» indica datos o acuerdos que requieren confirmación. Las acciones futuras permanecen sin fecha cuando todavía no existe un plazo acordado. La cronología conserva las distintas etapas de la preselección.

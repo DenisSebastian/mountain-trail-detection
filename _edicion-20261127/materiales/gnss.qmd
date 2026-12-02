@@ -1,0 +1,21 @@
+# Trazas GNSS y extracción de ejes
+
+## Qué representan
+
+Las actividades exportadas de Strava contienen recorridos registrados con relojes y teléfonos. Informan uso observado, con sesgo de usuarios y actividades. El inventario regional registra 65.046 actividades y 448 atletas para 2010–2021; estas cantidades no son las de zona_eval.
+
+Las líneas no tienen tiempo por vértice. Por ello se pueden cortar segmentos anormalmente largos, pero no calcular un filtro de velocidad instantánea a partir de ese dato inexistente. Las repeticiones forman haces y no equivalen a caminos distintos.
+
+## Transformación y límites
+
+El preproceso filtra trazas y genera un eje auxiliar del haz. El criterio de atletas distintos evita interpretar muchas pasadas del mismo usuario como evidencia independiente. La documentación histórica identifica predominio de bicicleta, saltos rectos y desplazamientos posicionales.
+
+![Comparación visual conservada del procesamiento GNSS. Es una revisión del eje automático, no una certificación de terreno.](../images/materiales/gnss-comparacion.png){fig-alt="Comparación de trazas GNSS y sus productos derivados"}
+
+![Detalle del eje GNSS generado.](../images/materiales/gnss-ejes.png){fig-alt="Detalle espacial de ejes extraídos del haz de trazas GNSS"}
+
+## Papel en la campaña actual
+
+GNSS integra la referencia auxiliar; no entra en la inferencia principal basada solo en imagen. Una futura rama que use GNSS para filtrar tiles o corregir predicciones debe tener evaluación independiente de ese mismo GNSS.
+
+**Fuentes:** inventario `bitacora/insumos/INS-02 Trazas GNSS.md` y [guía técnica](../fuentes/preparacion.md). Los metadatos de atleta no se incorporan al libro.

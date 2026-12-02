@@ -1,0 +1,7 @@
+| Configuración | Cobertura | Concordancia | F1 | Mismo eje que |
+|---|---|---|---|---|
+| Base: paths | 48,32 % | 62,45 % | 54,49 % | — |
+| Sólo inferencia: trails | 47,21 % | 89,18 % | 61,74 % | — |
+| Sólo conversión | 48,32 % | 62,45 % | 54,49 % | Base |
+| Inferencia + conversión | 47,21 % | 89,18 % | 61,74 % | Sólo inferencia |
+| Inferencia + conversión + fusión | 47,21 % | 89,18 % | 61,74 % | Sólo inferencia |

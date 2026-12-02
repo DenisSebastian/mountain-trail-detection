@@ -1,0 +1,58 @@
+# Análisis integrado
+
+## Qué se ha aprendido
+
+El flujo produce máscaras y ejes georreferenciados, con evaluación reproducible. Los experimentos muestran compromisos entre recuperar referencia, concordar con ella y costo. No demuestran todavía precisión de terreno ni conectividad correcta de una red final.
+
+## Resultados por contexto
+
+| Contexto | Hallazgo respaldado | Decisión |
+|---|---|---|
+| GNSS histórico del box-test | 756 px no mejora concluyentemente frente a 1008 y aumenta costo | Mantener 1008 como base práctica |
+| OSM+GNSS histórico de zona_eval | Mayor confianza reduce cobertura y aumenta concordancia | Mantener comparador 0,20; estudiar omisiones |
+| Limpieza y continuidad históricas | Candidatas seleccionadas no demuestran mejora suficiente frente a base en prueba | Conservar comparadores y revisar causas |
+| Corredores auxiliares | Solape depende del ancho supuesto | No interpretar como precisión real de superficie |
+| Prompts en desarrollo | trails aumenta F1 exploratorio y pierde algo de cobertura frente a paths | Preseleccionar trails y conservar paths |
+| Máscara e interacción en desarrollo | Ninguna alternativa cumple el margen práctico frente a 0,20/0,50 | Conservar configuración |
+| Resolución en desarrollo | Ejes más finos no aportan mejora práctica que compense costo | Mantener 2 m para limpieza |
+
+Los contextos tienen distintos dominios y referencias. El F1 41,49 % histórico de prueba y el 61,74 % de trails en desarrollo no son un antes/después comparable.
+
+## Cadena de decisiones de la campaña
+
+| Ensayo | Comparador | Resultado decisivo | Qué hereda el siguiente |
+|---|---|---|---|
+| Prompts | paths en desarrollo | trails +7,26 pp F1, −1,11 pp cobertura; sin IC pareado del contraste | trails como candidato, paths control |
+| Máscara | trails 0,20/0,50 | 0,30 pierde concordancia; 0,70 no mejora F1 concluyentemente | Máscara 0,50 |
+| Interacción | trails 0,20/0,50 | Seis nuevas variantes con cambio F1 negativo bajo bootstrap local | Confianza 0,20; máscara 0,50 |
+| Resolución | 2 m sin limpieza por prompt | F1 de trails fino inconcluso; costo mayor | Resolución 2 m; limpieza por estudiar |
+
+Un resultado de interacción positivo es una diferencia de diferencias; no implica superar el comparador. Una diferencia con IC que incluye cero no demuestra equivalencia. [Interpretación de interacción](../experimentacion/interaccion.qmd).
+
+## Evidencia visual y causas pendientes
+
+La [comparación visual pareada](../evaluacion/diagnostico.qmd) permite ver cómo cambia la superficie propuesta bajo los mismos datos. Su selección diagnóstica no estima precisión. Las causas —sombra, vegetación, error de referencia o confusión del modelo— requieren revisión experta y no se asignan automáticamente por distancia.
+
+El diagnóstico histórico total incluye ajuste y prueba: aproximadamente 38,04 km GT sin correspondencia y 9,23 km predichos sin verificar a 10 m. No son longitudes exclusivas de prueba ni falsos positivos confirmados.
+
+## Qué permiten afirmar los resultados
+
+| Afirmación | Evidencia y alcance actual |
+|---|---|
+| El flujo genera productos georreferenciados y métricas repetibles | Archivos conservados y reproducción de comparadores |
+| trails es un candidato útil para seguir estudiando | Mayor F1 exploratorio que paths en desarrollo; no mejora de recuperación bajo la regla del plan |
+| 0,20/0,50 se conserva dentro de la grilla ensayada | E04/E05 no justifican reemplazarlo en este dominio |
+| 2 m es una decisión práctica para el siguiente ensayo | E06 no demuestra mejora suficiente de trails al afinar y registra mayor costo |
+| Ya existe una red SAM validada o un modelo generalizable | **No respaldado:** faltan red, revisión de referencia y evaluación final |
+
+La conclusión central es una **configuración provisional para continuar el desarrollo**, con sus comparadores conservados. No es un porcentaje de rutas reales correctamente detectadas. La evidencia actual separa lo medido de las causas pendientes de revisión.
+
+## Qué convertiría estos productos en una entrega
+
+La entrega requiere red vectorial versionada con nodos, aristas y procedencia; controles explícitos de conexiones añadidas; GT revisado; candidatos cerrados antes de la evaluación final; y un paquete que reproduzca resultados, costo y decisiones. Los criterios numéricos y sus incertidumbres deben registrarse antes de evaluar. No se fija un umbral nuevo de aceptación por edición del libro. [Condiciones de avance](../trabajo-futuro/index.qmd).
+
+## Costo y límite científico
+
+Los tiempos de inferencia, caché, mosaico y evaluación tienen alcances diferentes. No sumar ni comparar mediciones como benchmarks equivalentes sin describir qué incluyen. En resolución, 0,5 m fue más costoso sin mejora práctica suficiente; la medición es local y única por variante.
+
+La configuración conservada es una decisión provisional del desarrollo. La salida final exige referencia revisada, anotación independiente, red exportada y conexiones auditadas. [Próximos trabajos](../trabajo-futuro/index.qmd).

@@ -1,0 +1,18 @@
+# Diseño experimental
+
+## Pregunta antes de resultado
+
+Cada ensayo debe indicar qué factor cambia, qué se mantiene fijo y contra qué configuración se compara. Aquí se presenta ese mapa antes de los resultados. Los antecedentes históricos y la campaña de desarrollo mantienen referencias y dominios diferentes.
+
+![Mapa de factores: entrada, inferencia, representación, continuidad y evaluación auxiliar.](../images/diagramas/mapa-experimentos.svg){fig-alt="Mapa de factores: entrada, inferencia, representación, continuidad y evaluación auxiliar."}
+
+[Ampliar diagrama](../images/diagramas/mapa-experimentos.html).
+
+## Cómo seguir una comparación
+
+1. Identificar el [comparador y contexto](comparadores.qmd).
+2. Consultar [parámetros y variantes](../experimentacion/parametros.qmd).
+3. Verificar la [regla de decisión](decisiones.qmd).
+4. Leer el ensayo y su evidencia, con su estado y fecha.
+
+Los códigos E00–E17 identifican tareas de la campaña. Se conservan en las fichas para localizar archivos, sin usarlos como nombres obligatorios de lectura. Los anteriores H01–H06 y C01 eran etiquetas editoriales; se retiran del menú y de los títulos. Las rutas científicas permanecen intactas.

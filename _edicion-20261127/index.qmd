@@ -1,0 +1,36 @@
+# Bitácora de experimentación {.unnumbered}
+
+::: {.book-lead}
+Detección de rutas de montaña con SAM 3 · Estado de avance al **27 de noviembre de 2026**.
+De la imagen satelital a una futura red de ejes: materiales, decisiones, ensayos y evidencia para entender qué se ha hecho y qué falta demostrar.
+:::
+
+::: {.callout-note}
+## Lectura del avance
+La inferencia, la evaluación exploratoria y varios ensayos de parámetros ya tienen productos. La nueva campaña completó la congelación E00; E01 y E02 siguen parciales. [E03 · Prompts](experimentacion/prompts.qmd) está evaluado en desarrollo; [E04 · Máscara](experimentacion/mascaras.qmd) está evaluado y [E05 · Interacción](experimentacion/interaccion.qmd) está evaluado y E06–E17 siguen planificados. La red final `LineString` y la validación local con anotación independiente permanecen pendientes.
+:::
+
+::: {.grid}
+::: {.g-col-12 .g-col-md-4 .book-card}
+### 01 · Comprender
+[Contexto y pregunta](intro.qmd) → [Materiales](materiales/index.qmd) → [Métodos](metodos/index.qmd).
+:::
+::: {.g-col-12 .g-col-md-4 .book-card}
+### 02 · Seguir la evidencia
+[Mapa de experimentos](experimentacion/index.qmd) → [Evaluación](evaluacion/index.qmd) → [Análisis de resultados](resultados/index.qmd).
+:::
+::: {.g-col-12 .g-col-md-4 .book-card}
+### 03 · Continuar
+[Estado actual](estado.qmd) → [Trabajo futuro](trabajo-futuro/index.qmd) → [Registrar una nueva corrida](reproducibilidad/plantilla.qmd).
+:::
+:::
+
+## Cómo está organizado
+
+Cada familia experimental tiene una página y conserva la misma secuencia: **pregunta → diseño → parámetros → resultado → límite → decisión**. Los insumos, el GT y las métricas tienen páginas independientes para no repetir sus definiciones en cada ensayo. La [cronología](registro/cronologia.qmd) permite reconstruir la progresión temporal.
+
+## Alcance científico
+
+Se estudian trazas visibles en una zona piloto mediante un modelo preentrenado, sin ajuste de pesos local (*zero-shot*). Una detección es evidencia cartográfica: no acredita acceso público, autorización ni transitabilidad. Los resultados con referencia auxiliar son exploratorios. El objetivo final es una red de rutas georreferenciada con procedencia por arista.
+
+Las figuras y tablas son copias de productos del proyecto. Este libro no ejecuta inferencia ni recalcula métricas al renderizarse. La [procedencia](reproducibilidad/fuentes.qmd) identifica sus archivos originales.

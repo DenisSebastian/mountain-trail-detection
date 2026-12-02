@@ -1,0 +1,16 @@
+# Materiales
+
+## Dos dominios, dos escalas de lectura
+
+El **box-test** fue el dominio de preparación y de la comparación histórica GNSS. La **zona_eval** delimita el análisis combinado y la campaña actual. Cambiar de dominio modifica la población evaluada: los porcentajes de ambos no se ordenan como si pertenecieran a un mismo experimento.
+
+| Material | Papel | Página |
+|---|---|---|
+| Pléiades | Evidencia visual de entrada | [Imagen y preparación](pleiades.qmd) |
+| Actividades GNSS | Evidencia de uso y referencia auxiliar | [Trazas y ejes](gnss.qmd) |
+| OpenStreetMap | Fuente complementaria del GT | [OSM](osm.qmd) |
+| Polígonos y grillas | Control espacial de comparación | [Área de estudio](zona.qmd) |
+
+![Flujo de datos del proyecto. Diagrama previo copiado como contexto general; sus ramas describen el enfoque, no certifican que todas estén implementadas.](../images/diagramas/flujo-datos.svg){fig-alt="Diagrama de fuentes y productos del proyecto de rutas de montaña"}
+
+El GT tiene su propia [sección](../evaluacion/gt.qmd), porque su construcción y sus limitaciones forman parte del método de evaluación.

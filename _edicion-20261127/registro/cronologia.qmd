@@ -1,0 +1,33 @@
+# Cronología de la experimentación
+
+| Fecha documentada | Hito | Cómo cambia el proyecto |
+|---|---|---|
+| 28 oct. 2026 | Idea inicial y reunión | Se formula la detección y red de montaña |
+| 6 nov. | Cuencas ZPEC candidatas | Se ordena la selección territorial |
+| 11 nov. | Recorte, tiles y prueba SAM | Se dispone de entrada preparada y predicciones |
+| 13 nov. | Bitácora estructurada | Se enlazan insumos, decisiones y pendientes |
+| 16 nov. | Opciones GT, filtrado y eje GNSS | La validación pasa a ser una cuestión central |
+| 17 nov. | Evaluación exploratoria y tamaño de tile | Se introduce comparación cuantitativa e incertidumbre |
+| Al corte del 26 nov. | GT combinado, confianza, limpieza y corredores disponibles | Se documentan familias en zona_eval; sin atribuir fechas exactas no verificadas |
+| 26 nov. | Continuidad guiada | Se comparan ocho máscaras nuevas reutilizando SAM |
+| 26 nov. | Inicio de optimización E00–E02 | Se congela, audita y reproduce; revisión científica parcial |
+
+## Extensión E03 incorporada al corte del 27 de noviembre
+
+Se implementó desarrollo separado de la reserva y se compararon cuatro prompts en 84 tiles. La evaluación v2 corrigió el recorte nativo previo al remuestreo y reprodujo paths exactamente. trails quedó provisional para E04; la reserva no se evaluó. [Ver resultados E03](../experimentacion/prompts.qmd).
+
+## 27 de noviembre · E04 evaluado
+
+Se ejecutaron máscara 0,30 y 0,70 con trails y se reutilizó 0,50 de E03. Los controles confirmaron anidamiento y el análisis pareado sostuvo conservar 0,50 para E05. No se evaluó la reserva. [Resultados E04](../experimentacion/mascaras.qmd).
+
+## 27 de noviembre · E05 evaluado
+
+Se compararon nueve pares confianza × máscara, con seis variantes nuevas y tres reutilizadas. El caché reprodujo 252 máscaras previas y el análisis conservó trails 0,20/0,50. Sigue E06, sin evaluar la reserva. [Resultados y diagramas](../experimentacion/interaccion.qmd).
+
+## Cómo continuar esta cronología
+
+Agregar hitos por fecha efectiva de actividad y enlazar experimento, corrida y decisión. No fechar un resultado por la fecha de modificación de su archivo ni convertir una tarea planificada en un hito ejecutado.
+
+La cronología aporta progresión; las páginas experimentales conservan método y cifras. Un cambio de GT o protocolo debe registrarse como hito explícito porque altera la comparabilidad.
+
+**Fuentes originales:** `bitacora/actividades/`; [nota de tiles](../fuentes/actividad-tiles.md), [continuidad](../fuentes/continuidad.md), [implementación](../fuentes/implementacion.md).

@@ -1,0 +1,48 @@
+# 2 · B5 Depósitos mineros
+
+<figure class="idea-hero">
+  <img src="../images/b5-depositos-mineros.jpeg" alt="Paisaje de faena minera, imagen referencial">
+  <figcaption>Imagen referencial; no constituye evidencia del piloto.</figcaption>
+</figure>
+
+## 1. Resumen ejecutivo
+
+Revisar manualmente grandes superficies mineras dificulta detectar depósitos y expansiones que ameritan inspección. Se propone un inventario satelital **de botaderos de estériles y de lixiviación**, para una contraparte minera o ambiental aún por confirmar. La recomendación preliminar es avanzar con este alcance acotado y evaluar los relaves por separado: son instalaciones de otra clase y requieren referencias propias.
+
+## 2. Problema, objetivo y alcance
+
+La decisión concreta sería **qué polígonos verificar y en qué orden actualizar un inventario territorial**. El territorio, las fechas de comparación y la escala deberán acordarse con el usuario; la unidad de análisis propuesta es cada depósito. La pregunta científica es si un detector entrenado en algunas faenas identifica depósitos en otras con menos omisiones que una clasificación espectral simple. El precedente chileno de [Silva y colaboradores](https://doi.org/10.3390/rs15204949) estudia justamente botaderos de estériles y lixiviación, pero no valida por sí solo un inventario local.
+
+## 3. Requerimientos e insumos
+
+Se necesitan mosaicos [Sentinel-2 L2A](https://documentation.dataspace.copernicus.eu/Data/Sentinel2.html), límites de faenas, imágenes de mayor resolución fechadas para verificar bordes, ejemplos de depósitos y superficies confundibles —suelo desnudo, caminos y áreas industriales—, además de especialistas en minería y teledetección. Los permisos de uso y publicación de imágenes comerciales, si se requieren, deben acordarse antes de etiquetar.
+
+La fuente óptica pública y el precedente científico están confirmados. Faltan usuario, polígono, inventario específico de **esas dos clases**, imágenes de contraste, acceso a terreno y disponibilidad de cómputo. El [catastro público de relaves de SERNAGEOMIN](https://www.sernageomin.cl/catastro-relaves.html) es un insumo institucional para una eventual extensión, pero **no es una verdad terreno equivalente** para botaderos de estériles.
+
+![[Catastro de Depósitos de Relaves 2026](https://www.sernageomin.cl/catastro-relaves.html), SERNAGEOMIN](../images/catastrosDM.png)
+
+## 4. Método y validación
+
+Se fijará una taxonomía y se etiquetarán depósitos y controles negativos. Tras armonizar mosaicos por fecha, se detectarán objetos y se delimitarán sus bordes; las expansiones se estimarán comparando polígonos fechados. La línea base será una clasificación espectral simple con revisión visual. Se reservarán **faenas completas** para prueba, evitando que parches vecinos de la misma instalación aparezcan en entrenamiento y validación.
+
+Intérpretes independientes contrastarán una muestra de detecciones y omisiones con imágenes más finas o terreno. Se reportarán precisión y exhaustividad por objeto, intersección sobre unión de polígonos y error de superficie, también por tipo de depósito y tamaño. Una coincidencia espacial **no prueba estabilidad física, contaminación ni incumplimiento**.
+
+## 5. Resultados esperados
+
+**Entregable:** polígonos fechados, tabla de cambios y reporte de errores con casos dudosos. **Uso:** orientar actualización de inventario y visitas técnicas. **Aporte académico:** evaluar la transferencia del detector entre faenas y el efecto de la resolución en omisiones y área estimada.
+
+## 6. Viabilidad y colaboración
+
+El CIT definiría taxonomía, usuario, datos de contraste y evaluación territorial. El CEN podría aportar imágenes, especialistas y tiempo de procesamiento, sujeto a autorización; no se presupone financiamiento del CEN. La duración depende de la extensión, la calidad de imágenes y el trabajo de verificación. El riesgo principal es confundir depósitos con otras superficies áridas o no disponer de una referencia independiente. No hay antecedentes suficientes para estimar un costo.
+
+## 7. Juicio de evaluación
+
+La [matriz interna](../evaluacion/matriz.qmd) registra **8/9: económica 3, CEN 2, académica 3**. No contiene presupuesto ni fundamentos individuales para validar esos puntajes. El antecedente chileno demuestra factibilidad metodológica para las clases propuestas, pero el aporte académico y el valor de los insumos del CEN dependerán de una prueba independiente entre faenas.
+
+**Recomendación: avanzar con el alcance reformulado.** Exigir usuario, inventario de las clases elegidas, imágenes independientes y criterios de calidad antes de ejecutar. Si la necesidad prioritaria son **relaves**, redactar otro protocolo con su catastro y validación específica. El empate con B2 y B4, también de 8 puntos, sigue requiriendo una justificación de cartera.
+
+## 8. Referencias
+
+- [Silva et al. (2023), *Remote Sensing*](https://doi.org/10.3390/rs15204949): detección de botaderos mineros con Sentinel-2 e inteligencia artificial en Chile.
+- [SERNAGEOMIN, Catastro de Depósitos de Relaves](https://www.sernageomin.cl/catastro-relaves.html): fuente oficial para esa clase distinta de instalación.
+- [Copernicus, Sentinel-2](https://documentation.dataspace.copernicus.eu/Data/Sentinel2.html): especificación de las imágenes propuestas.

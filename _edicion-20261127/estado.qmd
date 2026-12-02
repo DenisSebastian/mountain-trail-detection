@@ -1,0 +1,34 @@
+# Estado de avance
+
+::: {.callout-important}
+## Estado al corte documental
+E00 está completado. Las tareas automáticas de E01 y E02 se ejecutaron, pero faltan sus componentes científicos y de revisión. La campaña `zona_eval_20261126_v1` ya incorpora [E03](experimentacion/prompts.qmd): cuatro prompts inferidos y evaluados en 84 tiles de desarrollo, sin evaluar la reserva.
+:::
+
+| Componente | Estado | Evidencia / condición de cierre |
+|---|---|---|
+| Recorte y teselado | Ejecutado | 361 tiles históricos de 1008 px |
+| SAM 3 y mosaico | Ejecutado | Máscaras, registros y láminas |
+| Referencia GNSS | Construida, auxiliar | Ejes automáticos, revisión exhaustiva pendiente |
+| GT OSM+GNSS en zona_eval | Construido, auxiliar | 512 tramos; 68,184 km |
+| Sensibilidad y posproceso | Evaluados exploratoriamente | Tiles, confianza, limpieza, continuidad y corredores |
+| E00 · Congelación | Completado | Instantánea y SHA-256 |
+| E01 · Referencia y particiones | Parcial | Auditoría y partición geométrica disponibles; revisión y anotación pendientes |
+| E02 · Base y errores | Parcial | Reproducción exacta; causas aún sin adjudicar |
+| E03 · Prompts | Evaluado en desarrollo | paths base; trails candidato provisional |
+| E04 · Máscara | Evaluado en desarrollo | Se conserva trails, confianza 0,20 y máscara 0,50 |
+| E05 · Interacción | Evaluado en desarrollo | Se conserva confianza 0,20 y máscara 0,50; sigue E06 |
+| E06–E17 | Planificado | No confundir la cola de ensayos con resultados |
+| Red final y evaluación independiente | Pendiente | E14–E17 |
+
+## Qué se sabe hoy
+
+La base 0,20 recupera más referencia en prueba que 0,35 y 0,50 dentro de zona_eval. La continuidad guiada no demuestra una mejora concluyente del F1 exploratorio frente a 0,20. La reproducción de la base desde copias dio diferencias de **0 puntos porcentuales** en cobertura, concordancia y F1 tanto en ajuste como en prueba.
+
+## Siguiente condición de avance
+
+Revisar referencia y errores y confirmar RGB. La separación geométrica y el evaluador exclusivo de desarrollo ya están implementados; falta la revisión científica de subzonas. E04 conserva trails, confianza 0,20 y máscara 0,50 como configuración provisional para E05, sin declarar validación final.
+
+[Consultar campaña y dependencias](experimentacion/optimizacion.qmd) · [Ver próximos trabajos](trabajo-futuro/index.qmd).
+
+**Fuentes:** [implementación](fuentes/implementacion.md), [registro de etapas](datos/campana.csv) y [reproducción](datos/reproduccion.json).

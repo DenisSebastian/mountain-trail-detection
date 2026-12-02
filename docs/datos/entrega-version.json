@@ -1,0 +1,7 @@
+{
+  "anterior": "entrega_desarrollo_v1",
+  "version": 2,
+  "motivo": "Declarar MultiPolygon en la capa guía zona_objetivo, coherente con su geometría fuente promovida en el GPKG de subzonas. Se corrige formato; no evidencia científica.",
+  "metricas_y_fuentes_experimentales_modificadas": false,
+  "originales_preservados": true
+}

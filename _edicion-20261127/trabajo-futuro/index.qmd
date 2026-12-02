@@ -1,0 +1,27 @@
+# Trabajo futuro y condiciones de avance
+
+## Prioridad inmediata
+
+| Trabajo | Producto verificable | Habilita |
+|---|---|---|
+| Revisar clases, temporalidad y visibilidad del GT | Referencia versionada y reglas de inclusión | Completar E01 |
+| Confirmar orden RGB | Registro de metadatos del proveedor | Interpretar entrada y contraste |
+| Adjudicar errores diagnósticos | Casos con causa, evidencia y revisión | Completar E02 |
+| Revisar subzonas ya separadas | Representación de clases y anotación independiente | Validación local revisada |
+| Mantener exclusión de reserva | Modo de desarrollo ya implementado; auditar ante nuevos teselados | E04–E15 |
+
+## Secuencia experimental
+
+E03 ya comparó prompts: paths sigue como base y trails como candidato provisional. E04 ya está evaluado y conserva máscara 0,50 con trails y confianza 0,20. E05 ya evaluó la interacción y conserva la misma configuración. El siguiente ensayo es E06: resolución 0,5/1/2 m, sin cierre ni filtro; después sigue limpieza del eje. Activar contraste, solape, grilla, contexto y fusión solo si explican errores relevantes. La reconexión exige evidencia de imagen y control de enlaces falsos. Al cerrar candidatos, hacer ablaciones y medir aportes e interacciones antes de evaluar en reserva.
+
+## Ramas que se mantienen separadas
+
+La incorporación de GNSS como entrada, el entrenamiento supervisado y la comparación con otros modelos constituyen ramas nuevas. Requieren referencias y diseños adecuados para no favorecerlas con información compartida. La campaña actual mantiene inferencia basada solo en imagen y no amplía territorio.
+
+## Criterio de cierre
+
+Entregar red, máscaras, código, configuraciones, hashes, tablas, costo y decisiones reproducibles. Se admite conservar la base si no hay mejora suficiente. La evaluación local no demuestra generalización a otras montañas; esa pregunta necesita otros territorios y queda como ampliación posterior.
+
+No se asignan fechas que no estén acordadas. La cola E00–E17 es un orden de dependencias, no un cronograma comprometido.
+
+**Fuente:** [plan completo de optimización](../fuentes/plan.md) y [registro de etapas](../datos/campana.csv).

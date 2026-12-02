@@ -1,0 +1,31 @@
+# Matriz de parámetros y variantes
+
+## Qué cambia y qué permanece fijo
+
+| Etapa | Factor | Niveles propuestos | Control principal |
+|---|---|---|---|
+| E03 | Prompt | paths / trails / footpath / dirt road | Confianza 0,20; máscara 0,50 |
+| E04 | Umbral máscara | 0,30 / 0,50 / 0,70 | Prompt seleccionado; confianza 0,20 |
+| E05 | Interacción | Confianza 0,10/0,20/0,35 × máscara 0,30/0,50/0,70 | Nueve combinaciones; deduplicar |
+| E06 | Resolución del eje | 0,5 / 1 / 2 m | Sin cierre ni filtro; base y candidato |
+| E07 | Limpieza | Sin cierre / cierre ≈2 m × mínimo 0/20/50 m | Resolución elegida; soporte físico explícito |
+| E08 | Contraste | p2–p98 / p1–p99 | RGB confirmado; límites estimados en desarrollo |
+| E09 | Solape solicitado | 64 / 128 / 256 px | Tile 1008; registrar efectivo |
+| E10 | Grilla | Original / media zancada desplazada | Márgenes completos; sin ensemble |
+| E11 | Contexto | 756 / 1008 / 1512 px | Solape proporcional y reescalado controlados |
+| E12 | Fusión | OR / prioridad al centro | Mismo teselado; cobertura completa |
+| E13 | Reconexión | Sin enlace / distancia 5/10/20 m × ángulo 20/40° | Evidencia visual; control de enlaces falsos |
+
+[E03](prompts.qmd) ya está evaluado y [E04](mascaras.qmd) ya está evaluado con trails; se conserva máscara 0,50. [E05](interaccion.qmd) ya evaluó las nueve combinaciones y conserva confianza 0,20/máscara 0,50. Los niveles de E06 en adelante siguen siendo propuestas del plan; no constituyen un catálogo de corridas terminadas. No se ejecuta el producto cartesiano de todos los factores: cada bloque hereda solo cambios promovidos y conserva alternativas para ablaciones.
+
+## Regla de promoción propuesta
+
+En desarrollo revisado: buscar al menos +3 pp de recuperación, perder como máximo 2 pp de precisión lineal y no aumentar conexiones falsas. Alternativa eficiente: pérdida de F1 lineal ≤1 pp y reducción de tiempo ≥25 %. Antes de disponer de anotación, cobertura/concordancia solo permiten preselección provisional.
+
+Son márgenes operativos que deben fijarse en E01. No se deben presentar como criterios retrospectivamente cumplidos por los ensayos históricos. Un resultado inconcluso puede cerrar una rama conservando la base.
+
+## Identificación
+
+**Experimento** = pregunta; **variante** = combinación de factores; **corrida** = ejecución concreta; **protocolo** = referencia, dominio y método comparables. Registrar además corrida padre y hashes evita confundir repeticiones con nuevas variantes.
+
+**Fuente:** [plan PRY-04](../fuentes/plan.md). [Plantilla para nuevas corridas](../reproducibilidad/plantilla.qmd).

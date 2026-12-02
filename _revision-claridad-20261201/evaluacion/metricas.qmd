@@ -1,0 +1,49 @@
+# Métricas y límites de interpretación
+
+## Comparación lineal por tolerancia
+
+Sean $G$ el eje de referencia, $P$ la predicción y $L$ la longitud ponderada. Para una tolerancia $t$, se compara proximidad en ambos sentidos:
+
+$$C(t)=\frac{L\{g\in G:d(g,P)\leq t\}}{L(G)},\qquad A(t)=\frac{L\{p\in P:d(p,G)\leq t\}}{L(P)}.$$
+
+| Indicador | Qué mide | Qué no acredita |
+|---|---|---|
+| Cobertura $C$ | Fracción de longitud GT recuperada | Todos los caminos existentes |
+| Concordancia $A$ | Fracción predicha próxima al GT | Precisión contra terreno exhaustivo |
+| F1 de concordancia $2CA/(C+A)$ | Compromiso exploratorio para ordenar | F1 de clasificación verificado |
+| Longitud sin verificar | Predicción lejos del GT | Falsos positivos demostrados |
+| Desplazamiento mediano/P95 | Distancia condicionada a detección | Calidad de lo omitido |
+| Huecos ≥10 m | Tramos consecutivos del GT sin cobertura | Conectividad completa de un grafo |
+
+![Distancias en ambos sentidos y sus métricas.](../images/diagramas/02-distancias-metricas.svg){fig-alt="Definiciones de cobertura GT y concordancia predicha por proximidad lineal"}
+
+## Unidades y comparaciones
+
+Los CSV guardan razones entre 0 y 1; las tablas del libro las convierten a porcentajes. Una diferencia de 0,03 equivale a **3 puntos porcentuales**, no a un aumento relativo de 3 %. Mantener visible la partición: ajuste, prueba o total.
+
+## Métricas aún condicionadas a nueva referencia
+
+IoU y Dice de segmentación requieren polígonos de ancho real y fondo revisado. APLS y otros indicadores de red requieren un grafo GT adecuado. El experimento de corredores calcula solape con un ancho supuesto; sus valores no certifican superficie real.
+
+**Fuente:** [método vigente y fórmulas](../fuentes/evaluacion.md).
+
+
+## Cómo interpretar las curvas del libro
+
+| Elemento | Significado | Lectura correcta |
+|---|---|---|
+| Eje horizontal, tolerancia (m) | Distancia máxima para aceptar correspondencia | Un valor alto es una regla más permisiva, no mejor calidad |
+| Eje vertical, cobertura (%) | Longitud GT con predicción cercana / longitud GT | Alto significa más recuperación de la referencia |
+| Eje vertical, concordancia (%) | Longitud predicha cercana al GT / longitud predicha | Alto significa más acuerdo; no demuestra precisión real |
+| Color | Variante de parámetros | Identificar su nombre en la leyenda |
+| Línea segmentada | Resultado en ajuste histórico | No representa incertidumbre |
+| Línea continua | Resultado en prueba histórica | Comparar con otras continuas del mismo contexto |
+| Vertical punteada a 10 m | Tolerancia principal de lectura | No es otra variante ni un límite de confianza |
+
+Los cinco gráficos históricos de curvas no dibujan IC. Los intervalos se consultan en tablas o comparaciones pareadas. La separación entre ajuste y prueba no es el ancho de un intervalo. La prueba histórica ya fue consultada y se interpreta exploratoriamente.
+
+**Ejemplo de denominadores.** Cobertura 30 % significa recuperar aproximadamente 30 de cada 100 m de referencia, no detectar 30 de cada 100 caminos. Concordancia 90 % significa que aproximadamente 90 de cada 100 m predichos están próximos al GT, no que se haya demostrado 90 % de precisión sobre terreno.
+
+**Ejemplo de tolerancia.** Un eje a 12 m del GT no corresponde bajo tolerancia de 10 m, pero sí bajo 15 m. La predicción no cambió: cambió la regla de emparejamiento. Una curva que alcanza valores altos sólo con tolerancias amplias necesita interpretarse con esa menor exigencia espacial.
+
+Para comparar modelos o variantes, fijar tolerancia, dominio, referencia y partición. Leer conjuntamente cobertura y concordancia, después el cambio pareado y su incertidumbre. Una curva alta en una sola métrica no determina por sí sola la decisión.

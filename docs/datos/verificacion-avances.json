@@ -1,0 +1,62 @@
+{
+  "fecha_local": "2026-12-01",
+  "alcance": "Comprobación editorial; no experimento nuevo",
+  "integridad": [
+    {
+      "manifiesto": "outputs/optimizacion/zona_eval_20261126_v1/cierre_v1/integridad.json",
+      "archivos": 152,
+      "sha256": "8c141ea5332b64c33615ed00894f3808eebb8d52c18c0ee16c440d4a340eb945",
+      "errores": []
+    },
+    {
+      "manifiesto": "outputs/optimizacion/zona_eval_20261126_v1/informes_v2/integridad.json",
+      "archivos": 24,
+      "sha256": "b658ead6dba6004cbdc0b2c79967af1d5c161130ce94bb041f8ed888a71873e2",
+      "errores": []
+    },
+    {
+      "manifiesto": "outputs/optimizacion/zona_eval_20261126_v1/entrega_desarrollo_v2/integridad.json",
+      "archivos": 505,
+      "sha256": "2e18c76b63b962cace56dc7ecb863941b134fde451693b803270a4ba049955f7",
+      "errores": []
+    },
+    {
+      "manifiesto": "outputs/optimizacion/zona_eval_20261126_v1/E16_preparacion_v2/integridad.json",
+      "archivos": 3,
+      "sha256": "bbad415431d4e85211f85ee831ce060f1bc6ed940e3abb1134435364fa163818",
+      "errores": []
+    }
+  ],
+  "controles_E07_reproducidos": true,
+  "formulas_y_referencia_coherentes": true,
+  "reproduccion": {
+    "reproducida": true,
+    "delta_metricas": {
+      "cobertura": 0.0,
+      "concordancia": 0.0,
+      "f1_concordancia": 0.0,
+      "referencia_km": 0.0,
+      "prediccion_km": 0.0
+    },
+    "red": {
+      "pixels": 6257,
+      "arcs": 6228,
+      "nodes": 198,
+      "edges": 169,
+      "components": 33,
+      "isolated_pixels": 0,
+      "source_length_m": 14401.975316028802,
+      "vector_length_m": 14401.975316028818,
+      "length_difference_m": 1.6370904631912708e-11
+    },
+    "reserva_evaluada": false,
+    "inferencia_sam": false
+  },
+  "reproductor": "outputs/optimizacion/zona_eval_20261126_v1/entrega_desarrollo_v2/reproducir.py",
+  "reproductor_sha256": "adc83ea658df3d5ef89356372297e54fba36146bd6ee8c8b126018d477e39741",
+  "limites": [
+    "No revisa verdad de terreno ni conexiones reales",
+    "E12 no conserva IC pareados de diferencias",
+    "E16 sigue pendiente; E17 es una entrega de desarrollo"
+  ]
+}

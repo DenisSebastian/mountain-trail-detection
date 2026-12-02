@@ -1,0 +1,133 @@
+project:
+  type: book
+  output-dir: docs
+  render:
+    - index.qmd
+    - intro.qmd
+    - estado.qmd
+    - materiales/index.qmd
+    - materiales/pleiades.qmd
+    - materiales/gnss.qmd
+    - materiales/osm.qmd
+    - materiales/zona.qmd
+    - metodos/index.qmd
+    - metodos/inferencia.qmd
+    - metodos/ejes.qmd
+    - experimentacion/index.qmd
+    - experimentacion/base.qmd
+    - experimentacion/tiles.qmd
+    - experimentacion/confianza.qmd
+    - experimentacion/limpieza.qmd
+    - experimentacion/continuidad.qmd
+    - experimentacion/corredores.qmd
+    - experimentacion/optimizacion.qmd
+    - experimentacion/prompts.qmd
+    - experimentacion/mascaras.qmd
+    - experimentacion/interaccion.qmd
+    - experimentacion/parametros.qmd
+    - evaluacion/index.qmd
+    - evaluacion/gt.qmd
+    - evaluacion/protocolo.qmd
+    - evaluacion/metricas.qmd
+    - resultados/index.qmd
+    - trabajo-futuro/index.qmd
+    - registro/cronologia.qmd
+    - reproducibilidad/index.qmd
+    - reproducibilidad/plantilla.qmd
+    - reproducibilidad/fuentes.qmd
+  resources:
+    - images/**
+    - datos/**
+    - fuentes/**
+    - plantillas/**
+lang: es
+book:
+  title: "Rutas de montaña · Bitácora de experimentación"
+  subtitle: "Materiales, métodos, variantes y evidencia de avance"
+  author: "Centro de Inteligencia Territorial · Universidad Adolfo Ibáñez"
+  date: "2026-11-27"
+  date-format: "D [de] MMMM [de] YYYY"
+  search: true
+  sidebar:
+    title: "Rutas de montaña"
+  chapters:
+    - href: index.qmd
+      text: "Inicio"
+    - href: intro.qmd
+      text: "Contexto"
+    - href: estado.qmd
+      text: "Estado actual"
+    - part: materiales/index.qmd
+      chapters:
+        - href: materiales/pleiades.qmd
+          text: "Imagen Pléiades"
+        - href: materiales/gnss.qmd
+          text: "Trazas GNSS"
+        - href: materiales/osm.qmd
+          text: "OpenStreetMap"
+        - href: materiales/zona.qmd
+          text: "Área de estudio"
+    - part: metodos/index.qmd
+      chapters:
+        - href: metodos/inferencia.qmd
+          text: "Inferencia SAM 3"
+        - href: metodos/ejes.qmd
+          text: "Extracción de ejes"
+    - part: experimentacion/index.qmd
+      chapters:
+        - href: experimentacion/base.qmd
+          text: "H01 · Prueba inicial"
+        - href: experimentacion/tiles.qmd
+          text: "H02 · Tamaño de tile"
+        - href: experimentacion/confianza.qmd
+          text: "H03 · Confianza"
+        - href: experimentacion/limpieza.qmd
+          text: "H04 · Limpieza"
+        - href: experimentacion/continuidad.qmd
+          text: "H05 · Continuidad"
+        - href: experimentacion/corredores.qmd
+          text: "H06 · Corredores GT"
+        - href: experimentacion/optimizacion.qmd
+          text: "C01 · Optimización"
+        - href: experimentacion/prompts.qmd
+          text: "E03 · Prompts"
+        - href: experimentacion/mascaras.qmd
+          text: "E04 · Máscara"
+        - href: experimentacion/interaccion.qmd
+          text: "E05 · Interacción"
+        - href: experimentacion/parametros.qmd
+          text: "Parámetros"
+    - part: evaluacion/index.qmd
+      chapters:
+        - href: evaluacion/gt.qmd
+          text: "Ground truth"
+        - href: evaluacion/protocolo.qmd
+          text: "Protocolo espacial"
+        - href: evaluacion/metricas.qmd
+          text: "Métricas"
+    - href: resultados/index.qmd
+      text: "Resultados"
+    - href: trabajo-futuro/index.qmd
+      text: "Trabajo futuro"
+    - part: reproducibilidad/index.qmd
+      chapters:
+        - href: registro/cronologia.qmd
+          text: "Cronología"
+        - href: reproducibilidad/plantilla.qmd
+          text: "Nuevo experimento"
+        - href: reproducibilidad/fuentes.qmd
+          text: "Fuentes y datos"
+format:
+  html:
+    theme: cosmo
+    css:
+      - style.css
+      - bitacora.css
+    toc: true
+    toc-title: "En esta página"
+    link-external-newwindow: true
+    code-copy: true
+    number-sections: true
+    fig-cap-location: bottom
+execute:
+  enabled: false

@@ -1,0 +1,57 @@
+# OpenStreetMap como referencia complementaria
+
+## Distribución espacial de OpenStreetMap
+
+![Clases highway del extracto local, recortadas para dibujo al marco box-test.](../images/materiales/mapas/osm.png){fig-alt="Clases highway del extracto local, recortadas para dibujo al marco box-test."}
+
+[Ampliar mapa](../images/materiales/mapas/osm.png) · [Abrir visor con este material](../images/materiales/mapas/visor.html?material=osm).
+
+### Cómo interpretarlo
+
+El verde azulado identifica `path` y `footway`; el ocre, `track`; el azul violáceo, calles y servicio (`residential`, `living_street`, `service`); y el rojo, `tertiary`. El contorno oscuro corresponde a zona_eval. Los colores son clases cartográficas: no representan confianza ni una escala de calidad.
+
+El archivo fuente contiene 338 entidades; 337 intersectan el rectángulo del recorte. Esa selección de dibujo no es el recorte al polígono zona_eval usado para construir GT, que genera 363 tramos OSM. Una geometría puede partirse al recortar y estos conteos no representan caminos únicos.
+
+La mezcla de clases permite ver por qué no se debe llamar sendero a toda línea importada. Una ausencia en OSM tampoco demuestra ausencia en terreno. La fecha del extracto sigue pendiente de documentación. Atribución de datos: © OpenStreetMap contributors.
+
+<details>
+<summary>Código y reproducción de este mapa</summary>
+
+Desde la raíz del proyecto, con el entorno existente:
+
+```bash
+python/.venv/bin/python book-montain/herramientas/mapas_materiales.py --material osm
+```
+
+Fragmento de lectura de la fuente:
+
+```python
+from pyogrio.raw import read
+
+meta, _, geometria_wkb, atributos = read(
+    "insumos/shapes/osm_red_vial.gpkg",
+    columns=["highway"], force_2d=True)
+# El generador transforma geometrías desde meta["crs"] a EPSG:32719,
+# recorta sólo para dibujo y conserva clases highway para colorear.
+# No modifica el GeoPackage ni la referencia científica.
+```
+
+[Ver código completo](../fuentes/mapas_materiales.py.txt) · [Parámetros y procedencia](../datos/mapas-materiales.json).
+
+</details>
+
+## Disponibilidad y evolución
+
+La nota INS-04 del 16 de noviembre aún describía la exportación OSM como pendiente. Los productos posteriores ya registran `insumos/shapes/osm_red_vial.gpkg` como entrada del GT combinado. El libro adopta este estado posterior y conserva la nota inicial como antecedente.
+
+## Qué se incorporó
+
+El resumen del GT registra 338 entidades OSM de entrada y **363 tramos recortados**, con **22,630 km** de longitud de salida. Se unen a los ejes GNSS con prioridad GNSS y eliminación de solapes exactos. No se hizo snapping, buffer ni filtrado de clases OSM en esa construcción.
+
+## Qué requiere revisión
+
+Las clases de sendero, camino y vía pavimentada deben distinguirse antes de una evaluación por clase. No asumir que todas las geometrías importadas representan el objeto de interés. También debe documentarse la fecha del extracto y su compatibilidad temporal con la imagen.
+
+OSM puede haberse construido con apoyo de trazas GNSS; ambas fuentes no garantizan independencia entre sí. El estado actual del GT es **auxiliar o plata**, sin revisión exhaustiva.
+
+**Evidencia:** [resumen de construcción del GT](../datos/gt-combinado.json) y [plan vigente](../fuentes/plan.md).

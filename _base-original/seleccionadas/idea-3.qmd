@@ -1,0 +1,46 @@
+# 3 · C2 Inundación
+
+<figure class="idea-hero">
+  <img src="../images/c2-inundacion-e-infraestructura.jpeg" alt="Agua sobre terrenos agrícolas, imagen referencial; no documenta una inundación específica">
+  <figcaption>Imagen referencial; no documenta una inundación específica.</figcaption>
+</figure>
+
+## 1. Resumen ejecutivo
+
+Tras una crecida, saber qué sectores e infraestructura requieren verificación exige unir observaciones del agua con datos territoriales confiables. Se propone un **piloto retrospectivo**, para una entidad de gestión de emergencias aún por identificar, que contraste un mapa SAR de inundación con caminos, edificios y servicios. La recomendación es reformular C2 como prueba de método y utilidad antes de prometer uso operativo.
+
+## 2. Problema, objetivo y alcance
+
+La decisión sería **priorizar sectores para visitas de constatación** después de un evento. El evento, territorio, período y escala se escogerán solo después de comprobar la cobertura SAR y los registros disponibles para validarlo; ninguno está acordado. La pregunta es si el cambio SAR más capas de exposición mejora la priorización frente a usar solo un umbral radar.
+
+## 3. Requerimientos e insumos
+
+Se requieren escenas [Sentinel-1 GRD](https://documentation.dataspace.copernicus.eu/Data/Sentinel1.html) previas y próximas a la crecida, con geometría comparable; modelo de elevación, agua permanente, caminos y edificaciones fechadas. El [Geoportal de Chile](https://c.ide.cl/index.php/productos-y-servicios/herramientas/geoportal-de-chile) permite buscar capas oficiales; registros locales de afectación, imágenes ópticas cercanas o inspecciones serán la referencia independiente. Los caudales de la [DGA](https://dga.mop.gob.cl/estadisticas-estaciones-dga/) ayudan a situar el evento, pero no validan por sí mismos cada píxel inundado.
+
+Está documentada la existencia de archivos satelitales públicos. Faltan escenas adecuadas para un evento por escoger, calidad de capas de infraestructura, referencia de campo, usuario, permisos y acceso a procesamiento del CEN. La cobertura satelital del **máximo de una crecida no está comprobada**.
+
+## 4. Método y validación
+
+Se calibrarán y corregirán geométricamente escenas SAR comparables; se contrastará la retrodispersión antes y durante el evento, con máscaras de agua permanente y de zonas propensas a sombra o confusión. El mapa resultante se cruzará con infraestructura, marcando intersecciones como **exposición potencial**, no daño constatado. La línea base será un umbral aplicado a una sola escena SAR, siguiendo la comparación metodológica de [mapeo de inundaciones](https://www.nature.com/articles/s41598-024-69977-1).
+
+Se medirán precisión, exhaustividad e intersección sobre unión frente a polígonos interpretados independientemente y fechados cerca del paso satelital. Para la decisión, se comparará el orden de sectores propuesto con reportes de afectación o juicio técnico del usuario. Se informarán áreas no observables y desfase entre la imagen y el pico de inundación; el radar puede fallar bajo vegetación, en ciudad y en sombras de relieve.
+
+## 5. Resultados esperados
+
+**Entregable:** mapa fechado de agua detectada, capa de infraestructura potencialmente expuesta e informe de validación. **Uso:** orientar visitas y actualización situacional, sujeto a revisión humana. **Aporte académico:** cuantificar la ganancia del cambio temporal y del cruce territorial frente al umbral simple, incluida la incertidumbre por oportunidad de adquisición.
+
+## 6. Viabilidad y colaboración
+
+El CIT integraría capas territoriales, protocolo con el usuario y evaluación de prioridades. El CEN podría aportar imágenes, especialistas y tiempo de procesamiento; falta comprobar su disponibilidad y el encaje con otras iniciativas de emergencias del portafolio. La duración dependerá del evento y de los datos de referencia. No hay antecedentes suficientes para estimar un costo ni una latencia operativa.
+
+## 7. Juicio de evaluación
+
+La [matriz interna](../evaluacion/matriz.qmd) registra **8/9: económica 3, CEN 3, académica 2**. No documenta presupuesto ni fundamentos individuales para validar esos puntajes. En particular, el valor económico subió de 2 a 3 sin justificación escrita. El método tiene antecedentes científicos, pero su utilidad local y el aporte efectivo del CEN todavía deben probarse.
+
+**Recomendación: reformular como piloto retrospectivo.** Avanzar a ejecución solo si se verifican fechas SAR, referencia independiente, entidad usuaria, criterio de prioridad y complementariedad con el portafolio del CEN. Si no hay imagen cercana al evento elegido, cambiar de caso.
+
+## 8. Referencias
+
+- [*Scientific Reports* (2024)](https://doi.org/10.1038/s41598-024-69977-1): inundación con Sentinel-1/2 y exposición de edificios y población.
+- [Copernicus, Sentinel-1 GRD](https://documentation.dataspace.copernicus.eu/Data/Sentinel1.html): producto y procesamiento SAR.
+- [DGA, estadísticas de estaciones](https://dga.mop.gob.cl/estadisticas-estaciones-dga/) e [IDE Chile, Geoportal](https://c.ide.cl/index.php/productos-y-servicios/herramientas/geoportal-de-chile): fuentes posibles para contextualizar y contrastar un caso por elegir.

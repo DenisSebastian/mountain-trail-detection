@@ -1,0 +1,10 @@
+{
+  "fecha_local": "2026-12-01",
+  "objetivo": "Cerrar desarrollo automático y preparar validación",
+  "E07": "Cierre 0/1 × mínimo 0/20/50, ambos prompts; conservar control salvo margen práctico",
+  "E08": "Pendiente de procedencia radiométrica; no recalibrar ni afirmar RGB",
+  "E09_E11": "Activar sólo si ≥10 % de omisión cerca de borde y cobertura ≥10 pp menor; contexto requiere revisión",
+  "E12": "OR, centro y mayoría sobre exactamente los mismos tiles",
+  "E13": "Propuestas sin GT: distancia 5/10/20 m, ángulo 20/40°, soporte bajo ≥80 %, sin cruces ni ciclos añadidos",
+  "E16": "No evaluar reserva ni declarar validación final sin referencia revisada"
+}

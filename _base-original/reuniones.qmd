@@ -1,0 +1,13 @@
+# Reuniones
+
+## 14 de octubre de 2026 · Visita institucional
+
+El CIT visitó el CEN en Cerrillos, por invitación del centro, de **14:30 a 16:30**. Participaron Denis Berroeta y otros integrantes del CIT; entre los anfitriones estuvieron **Miguel Barría**, **Gabriel Olivares** y **Sebastián Orellana**. Miguel presentó cuatro sistemas estratégicos, una hoja de ruta satelital y la línea SDA. Después se recorrieron ensamblaje, control de misión, ciencia de datos e innovación. Las ideas compartidas durante la primera conversación no quedaron detalladas como acuerdos.
+
+## 27 de octubre de 2026 · Seguimiento del Banco de Ideas
+
+Participaron **Joselyn Robledo, Claudia Ibañez Grass, Marcela Letelier, John Treimun y Denis Berroeta**. Joselyn explicó el ciclo de iniciativas: laboratorio de ideas —desafío, recepción, análisis, maduración, perfil, formulación y evaluación técnica y estratégica— seguido, si pasa a proyecto, por gestión del portafolio. Se mostraron **ocho proyectos** del CEN. El [ciclo de vida](cen/ciclo-proyectos.qmd) desarrolla los pasos posteriores.
+
+El siguiente paso conversado fue que el **CIT prepararía tres ideas** de posible interés para ambas instituciones y coordinaría su presentación al laboratorio. Según lo explicado en la reunión, en una eventual postulación el CEN actuaría como **socio estratégico** y la universidad sería postulante cuando corresponda. Los aportes concretos y el instrumento institucional deben definirse por propuesta; **no se acordó financiamiento**.
+
+El avance posterior, la terna actual y las tareas abiertas se consolidan en [Estado y próximos pasos](estado.qmd). Esta página conserva el detalle de las dos reuniones registradas, sin atribuir a ellas las decisiones documentales tomadas después.

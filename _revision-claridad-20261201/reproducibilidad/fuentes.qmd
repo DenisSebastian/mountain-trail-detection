@@ -1,0 +1,66 @@
+# Fuentes, tablas y procedencia
+
+## Criterio de evidencia
+
+El libro se basa en documentos y productos locales del proyecto, con corte inicial al 26 de noviembre de 2026, resultados hasta el 27 de noviembre y revisión editorial del 1 de diciembre. No añade resultados por inferencia textual ni incorpora una revisión bibliográfica nueva. Cuando hay una nota antigua y un producto posterior, se explica la evolución y se prioriza la evidencia ejecutada.
+
+## Documentos de respaldo
+
+- [Contexto](../fuentes/contexto.md) — `bitacora/proyecto/PRY-01 Contexto y objetivos.md`.
+- [Plan](../fuentes/plan.md) — `bitacora/proyecto/PRY-04 Plan de optimización SAM3 en zona_eval.md`.
+- [Evaluacion](../fuentes/evaluacion.md) — `bitacora/pipelines/evaluacion/README.md`.
+- [Implementacion](../fuentes/implementacion.md) — `python/OPTIMIZACION.md`.
+- [Preparacion](../fuentes/preparacion.md) — `python/README.md`.
+- [Continuidad](../fuentes/continuidad.md) — `outputs/post-procesos/continuidad-guiada/README.md`.
+- [Corredores](../fuentes/corredores.md) — `outputs/evaluacion-mascaras/corredores-gt/README.md`.
+- [Gt estrategia](../fuentes/gt-estrategia.md) — `bitacora/gt/GT-00 Ground truth - estrategia.md`.
+- [Actividad tiles](../fuentes/actividad-tiles.md) — `bitacora/actividades/ACT-2026-11-17 Comparación de tamaño de tiles.md`.
+- [Readme proyecto](../fuentes/readme-proyecto.md) — `README.md`.
+
+## Actualización E03
+
+[Método de desarrollo](../fuentes/desarrollo.md) · [Resultados CSV](../datos/e03-comparacion.csv) · [Resultados JSON](../datos/e03-comparacion.json) · [Control de base](../datos/e03-control-base.json). Las fuentes iniciales conservan su corte histórico; esta actualización documenta el estado posterior de E03 y E04.
+
+## Actualización E04
+
+[Método](../fuentes/e04-mascaras.md) · [Decisión](../fuentes/e04-decision.md) · [Comparación CSV](../datos/e04-comparacion.csv) · [IC pareados](../datos/e04-pareada.json) · [Control de anidamiento](../datos/e04-anidamiento.json). Ejecución del 27 de noviembre; desarrollo únicamente.
+
+## Actualización E05
+
+[Método](../fuentes/e05-interaccion.md) · [Decisión](../fuentes/e05-decision.md) · [Tabla de nueve pares](../datos/e05-comparacion.csv) · [IC pareados](../datos/e05-pareada.json) · [Interacciones](../datos/e05-interacciones.json) · [Controles](../datos/e05-controles.json). Los diagramas explicativos se elaboraron desde estas fuentes, sin nuevas mediciones.
+
+## Resolución y métodos ampliados
+
+[Método de resolución](../fuentes/e06-resolucion.md) · [Decisión](../fuentes/e06-decision.md) · [Tabla](../datos/e06-comparacion.csv) · [IC pareados](../datos/e06-pareada.json). La preparación GNSS se respalda en [filtrado](../fuentes/gnss-filtrado.md) y [eje del haz](../fuentes/gnss-eje.md).
+
+Los ejemplos reales y sintéticos se distinguen en sus pies. [Procedencia de ejemplos](../datos/ejemplos-visuales.json). Los flujos nuevos fueron elaborados desde documentación técnica y código local; no constituyen corridas ni mediciones nuevas. Las copias antiguas conservan su corte y pueden describir estados históricos, no el estado actual del libro.
+
+## Tablas y registros descargables
+
+| Archivo | Contenido y unidad |
+|---|---|
+| [Tiles](../datos/tiles.csv) | Comparación GNSS histórica; razones 0–1 |
+| [Confianza](../datos/confianza.csv) | Cobertura, concordancia, ajuste y prueba |
+| [Confianza pareada](../datos/confianza-pareada.csv) | Diferencias como fracciones; ×100 para pp |
+| [Limpieza](../datos/limpieza.csv) | Nueve combinaciones |
+| [Continuidad](../datos/continuidad.csv) | Ocho combinaciones y tres bases |
+| [Diferencias de continuidad](../datos/continuidad-diferencias.csv) | Efectos y sus intervalos |
+| [Corredores](../datos/corredores.csv) | 27 filas; anchos, particiones y solapes |
+| [Campaña](../datos/campana.csv) | E00–E17, estados y dependencias |
+| [GT combinado](../datos/gt-combinado.json) | Método, conteos, longitudes y entradas |
+| [Auditoría](../datos/auditoria.json) | Controles automáticos y pendientes |
+| [Reproducción](../datos/reproduccion.json) | Comparación con base histórica |
+| [Inventario](../datos/inventario-recursos.json) | Origen y SHA-256 de cada copia |
+
+## Figuras
+
+Las imágenes proceden de `outputs/` y `diagramas/`. Los tres esquemas del evaluador se extrajeron de sus HTML conservando el SVG y sus estilos de texto. Las curvas conservan las series originales; sus copias del libro se reorganizaron para separar rótulos y explicar colores, trazos y ejes, sin recalcular métricas. [Registro de revisión gráfica](../datos/revision-graficos.json). Las láminas son evidencia para inspección y no se presentan como una muestra evaluada exhaustivamente.
+
+## Referencias externas
+
+La bibliografía metodológica utilizada por el proyecto se conserva en los documentos técnicos enlazados. Sus enlaces externos son antecedentes bibliográficos, no evidencia de nuevas verificaciones realizadas para esta edición.
+
+
+## Visualización espacial de materiales
+
+Los mapas de Pléiades, GNSS, OSM y área de estudio se generan con [este código](../fuentes/mapas_materiales.py.txt) y conservan [parámetros y fuentes](../datos/mapas-materiales.json). Las geometrías reales se reproyectan a EPSG:32719. Los mapas y el visor son productos documentales, no nuevas referencias, inferencias o evaluaciones. El visor no incluye identificadores de atletas ni servicios cartográficos externos.

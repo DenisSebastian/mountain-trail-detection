@@ -1,0 +1,209 @@
+{
+  "index.qmd": {
+    "index.html": "4725aa2f"
+  },
+  "intro.qmd": {
+    "intro.html": "7ccec277"
+  },
+  "cen/index.qmd": {
+    "index.html": "1be830f7"
+  },
+  "cen/mision.qmd": {
+    "mision.html": "56faf398"
+  },
+  "cen/departamentos.qmd": {
+    "departamentos.html": "7d504662"
+  },
+  "banco-ideas/index.qmd": {
+    "index.html": "e4358b4b"
+  },
+  "banco-ideas/tematica-a.qmd": {
+    "tematica-a.html": "66c03efd"
+  },
+  "banco-ideas/tematica-b.qmd": {
+    "tematica-b.html": "3ae68754"
+  },
+  "banco-ideas/tematica-c.qmd": {
+    "tematica-c.html": "645e5db3"
+  },
+  "evaluacion/index.qmd": {
+    "index.html": "24cc43d0"
+  },
+  "evaluacion/criterios.qmd": {
+    "criterios.html": "475904fa"
+  },
+  "evaluacion/matriz.qmd": {
+    "matriz.html": "865cbd5d"
+  },
+  "evaluacion/resultados.qmd": {
+    "resultados.html": "ce315369"
+  },
+  "seleccionadas/index.qmd": {
+    "index.html": "d8a59a9d"
+  },
+  "seleccionadas/idea-1.qmd": {
+    "idea-1.html": "c2d3db31"
+  },
+  "seleccionadas/idea-2.qmd": {
+    "idea-2.html": "fa9d83f8"
+  },
+  "seleccionadas/idea-3.qmd": {
+    "idea-3.html": "64aa5a06"
+  },
+  "reuniones.qmd": {
+    "reuniones.html": "6240aaba"
+  },
+  "references.qmd": {
+    "references.html": "5f4e4b95"
+  },
+  "estado.qmd": {
+    "estado.html": "38aadc8d"
+  },
+  "cen/ciclo-proyectos.qmd": {
+    "ciclo-proyectos.html": "a2073fe0"
+  },
+  "materiales/index.qmd": {
+    "index.html": "7d930ed0"
+  },
+  "materiales/pleiades.qmd": {
+    "pleiades.html": "e44346d6"
+  },
+  "materiales/gnss.qmd": {
+    "gnss.html": "ed6c18fa"
+  },
+  "materiales/osm.qmd": {
+    "osm.html": "4a472666"
+  },
+  "materiales/zona.qmd": {
+    "zona.html": "d358477f"
+  },
+  "metodos/index.qmd": {
+    "index.html": "83e861c9"
+  },
+  "metodos/inferencia.qmd": {
+    "inferencia.html": "4e4c8b9a"
+  },
+  "metodos/ejes.qmd": {
+    "ejes.html": "0431fe72"
+  },
+  "experimentacion/index.qmd": {
+    "index.html": "60c5bc58"
+  },
+  "experimentacion/base.qmd": {
+    "base.html": "a2ebab8f"
+  },
+  "experimentacion/tiles.qmd": {
+    "tiles.html": "7655c436"
+  },
+  "experimentacion/confianza.qmd": {
+    "confianza.html": "e7e3595d"
+  },
+  "experimentacion/limpieza.qmd": {
+    "limpieza.html": "3daa0440"
+  },
+  "experimentacion/continuidad.qmd": {
+    "continuidad.html": "87e4789b"
+  },
+  "experimentacion/corredores.qmd": {
+    "corredores.html": "a183eab9"
+  },
+  "experimentacion/optimizacion.qmd": {
+    "optimizacion.html": "52be3bd3"
+  },
+  "experimentacion/parametros.qmd": {
+    "parametros.html": "fc6aeb63"
+  },
+  "evaluacion/gt.qmd": {
+    "gt.html": "05d8475e"
+  },
+  "evaluacion/protocolo.qmd": {
+    "protocolo.html": "ee915dc0"
+  },
+  "evaluacion/metricas.qmd": {
+    "metricas.html": "b58590ed"
+  },
+  "resultados/index.qmd": {
+    "index.html": "a58f88d3"
+  },
+  "trabajo-futuro/index.qmd": {
+    "index.html": "bdf18bf9"
+  },
+  "reproducibilidad/index.qmd": {
+    "index.html": "8ddeae06"
+  },
+  "registro/cronologia.qmd": {
+    "cronologia.html": "7b88d2c5"
+  },
+  "reproducibilidad/plantilla.qmd": {
+    "plantilla.html": "f7f9f64e"
+  },
+  "reproducibilidad/fuentes.qmd": {
+    "fuentes.html": "55d7e6b3"
+  },
+  "experimentacion/prompts.qmd": {
+    "prompts.html": "0498ba66"
+  },
+  "experimentacion/mascaras.qmd": {
+    "mascaras.html": "0045aa58"
+  },
+  "experimentacion/interaccion.qmd": {
+    "interaccion.html": "494a2614"
+  },
+  "metodos/pretratamiento.qmd": {
+    "pretratamiento.html": "ec2a3b57"
+  },
+  "metodos/gnss.qmd": {
+    "gnss.html": "4694fb4a"
+  },
+  "metodos/referencia.qmd": {
+    "referencia.html": "4d6c2670"
+  },
+  "metodos/mosaico.qmd": {
+    "mosaico.html": "867db761"
+  },
+  "metodos/continuidad.qmd": {
+    "continuidad.html": "cdc3a526"
+  },
+  "evaluacion/espacial.qmd": {
+    "espacial.html": "f67c0989"
+  },
+  "evaluacion/diagnostico.qmd": {
+    "diagnostico.html": "8ed7a8f4"
+  },
+  "diseno/index.qmd": {
+    "index.html": "758e291d"
+  },
+  "diseno/comparadores.qmd": {
+    "comparadores.html": "a263fa84"
+  },
+  "diseno/decisiones.qmd": {
+    "decisiones.html": "348fb7c7"
+  },
+  "experimentacion/resolucion.qmd": {
+    "resolucion.html": "2cd0562c"
+  },
+  "lectura.qmd": {
+    "lectura.html": "8bc248dc"
+  },
+  "reproducibilidad/revision.qmd": {
+    "revision.html": "d6757524"
+  },
+  "materiales/resolucion.qmd": {
+    "resolucion.html": "5d4e7f65"
+  },
+  "experimentacion/limpieza-desarrollo.qmd": {
+    "limpieza-desarrollo.html": "1cb59e02"
+  },
+  "experimentacion/fusion.qmd": {
+    "fusion.html": "aa8404ef"
+  },
+  "experimentacion/reconexion.qmd": {
+    "reconexion.html": "b28dafb4"
+  },
+  "experimentacion/red.qmd": {
+    "red.html": "508d8349"
+  },
+  "experimentacion/ablaciones.qmd": {
+    "ablaciones.html": "073e35e1"
+  }
+}

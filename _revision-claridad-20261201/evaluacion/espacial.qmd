@@ -1,0 +1,31 @@
+# Separación espacial
+
+## Dominios que no deben mezclarse
+
+El box-test histórico y zona_eval no contienen la misma población de rutas. Dentro de zona_eval, los ensayos históricos usan ajuste/prueba por bloques; la campaña posterior evalúa sólo desarrollo, separado de la reserva propuesta. Los porcentajes entre estos contextos no forman una serie de mejora directa.
+
+![Mapa real de desarrollo, reserva propuesta y separación, desde las geometrías del paquete desarrollo_v1.](../images/ejemplos/particion-real.png){fig-alt="Mapa real de desarrollo, reserva propuesta y separación, desde las geometrías del paquete desarrollo_v1."}
+
+[Ver imagen completa](../images/ejemplos/particion-real.png).
+
+## Regla de construcción
+
+Se elige el eje de mayor extensión de zona_eval y un corte que reserva 25 % de su área en el extremo de coordenadas mayores. La regla no utiliza el ranking de SAM para escoger sectores. Los tiles que intersectan reserva se asignan a ella; desarrollo admite sólo huellas sin superficie compartida con la unión de huellas reservadas.
+
+| Sector | Área geométrica | Tiles |
+|---|---:|---:|
+| Desarrollo | 11,854 km² | 84 |
+| Reserva propuesta | 4,473 km² | 36 |
+| Separación excluida | 1,564 km² | No se evalúa |
+
+No sumar áreas de ventanas solapadas para obtener área evaluable. Falta revisar representación de clases, sombras y vegetación. Las huellas pueden tocarse en borde; el control actual no permite compartir superficie de píxeles fuente.
+
+## Qué evalúa cada sistema
+
+El evaluador histórico calcula distancias en todo el dominio antes de agregar por ajuste/prueba. No tiene franja de separación entre esas particiones y permite correspondencias próximas a sus fronteras. Su prueba ya fue consultada en la exploración.
+
+La extensión de desarrollo recorta en resolución nativa antes de remuestrear y calcula distancias sólo con referencia y predicciones admitidas. No calcula métricas de reserva. Sin embargo, el territorio fue explorado antes: esta reserva local no es una prueba externa independiente.
+
+Cambiar tamaño de tile, origen o solape requiere repetir la auditoría de huellas. La evaluación final sigue pendiente de anotación y diseño científico revisados.
+
+**Fuente:** [desarrollo](../fuentes/desarrollo.md), `desarrollo_v1/subzonas.gpkg`. La figura representa geometría real sin mapa base ni nuevos datos.

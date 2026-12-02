@@ -1,0 +1,29 @@
+# Bitácora de experimentación {.unnumbered}
+
+::: {.book-lead}
+Detección de rutas de montaña con SAM 3. **Edición documental: 1 de diciembre de 2026**. Resultados incorporados hasta el cierre de desarrollo del 1 de diciembre: posprocesamiento, redes vectoriales y candidatos fijados.
+:::
+
+Este libro explica cómo se preparan los datos, cómo se generan y transforman las predicciones, y qué muestran los experimentos. Ya existen redes vectoriales de desarrollo, junto con máscaras, ejes y evaluaciones exploratorias. La referencia y las conexiones requieren revisión antes de una validación local.
+
+Comenzar por la [Guía de lectura](lectura.qmd): explica los productos, el significado de los sectores de los mapas y cómo leer estados y métricas. La [revisión crítica](reproducibilidad/revision.qmd) registra los vacíos detectados y los cambios aplicados en esta edición.
+
+## Recorrido de lectura
+
+| Para comprender… | Leer |
+|---|---|
+| El problema y los datos | [Contexto](intro.qmd) y [Materiales](materiales/index.qmd) |
+| Cómo se pasa del dato al resultado | [Métodos](metodos/index.qmd) y [Evaluación](evaluacion/index.qmd) |
+| Qué cambia en cada ensayo | [Diseño experimental](diseno/index.qmd) y [Parámetros](experimentacion/parametros.qmd) |
+| Qué se observó | [Exploración inicial](experimentacion/index.qmd) y [Optimización en desarrollo](experimentacion/optimizacion.qmd) |
+| Qué se conserva y qué falta | [Síntesis](resultados/index.qmd), [Estado](estado.qmd) y [Trabajo futuro](trabajo-futuro/index.qmd) |
+
+## Estado en una mirada
+
+La campaña evaluó prompts, umbrales, resolución, limpieza, fusión y reconexión. Se fijó **trails · confianza 0,20 · máscara 0,50 · OR · eje 2 m · cierre 1 · mínimo 20 m · sin reconexión**, con paths como control. Las redes y el paquete reproducible están disponibles en desarrollo. E16 sigue pendiente de referencia revisada y acta; la reserva no tiene métricas de esta campaña.
+
+## Cómo interpretar el libro
+
+Los capítulos usan nombres descriptivos. Los códigos E00–E17 se conservan como identificadores técnicos dentro de las fichas, sin exigir que el lector memorice la numeración. Los antecedentes tienen su propio contexto y no forman una secuencia comparable con la campaña actual.
+
+Las figuras distinguen **diagramas conceptuales**, **ejemplos sintéticos** y **productos reales**. Renderizar este libro no vuelve a ejecutar SAM ni las métricas. Una traza detectada no acredita acceso público, autorización o transitabilidad.

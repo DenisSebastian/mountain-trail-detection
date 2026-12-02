@@ -1,0 +1,34 @@
+# Protocolo espacial e incertidumbre
+
+## Separar los antecedentes
+
+| Protocolo / dominio | Referencia | Uso en el libro |
+|---|---|---|
+| `101bc12e53fa` / box-test | GNSS inicial | Comparación histórica de tiles |
+| `0edfe6e3fc36` / zona_eval | OSM+GNSS | Confianza, limpieza y continuidad |
+| Desarrollo E03 | OSM+GNSS recortado; 84 tiles | Preselección exploratoria de prompts |
+| Reserva local revisada | Reserva geométrica propuesta; anotación pendiente | Evaluación futura E16 |
+
+El ID pertenece a la ejecución documentada. Cambiar rutas o código puede cambiar el identificador incluso con geometrías equivalentes; verificar insumos y método antes de asumir comparabilidad.
+
+## Parámetros vigentes
+
+| Elemento | Valor |
+|---|---|
+| Coordenadas de medición | EPSG:32719, metros |
+| Paso de muestreo GT | 2 m |
+| Conversión base de máscaras | 2 m; umbral 0; cierre 1 px; mínimo aislado 20 m |
+| Tolerancia principal | 10 m |
+| Sensibilidad | 5, 10, 15, 20 y 30 m; curvas hasta 30 m |
+| Partición histórica | Bloques 2000 m; objetivo de prueba 0,50; semilla 42 |
+| Bootstrap | Bloques 500 m; 1000 remuestreos; IC 95 %; semilla 42 |
+
+La proporción objetivo de bloques no asegura la misma proporción de longitud. La tolerancia 10 m no ha sido calibrada con un error GNSS medido para esta zona; requiere justificación con una muestra revisada.
+
+## Selección y lectura de prueba
+
+El ranking usa ajuste. Los informes muestran prueba, que ya fue consultada reiteradamente: sus resultados son exploratorios. Ese comportamiento corresponde al evaluador histórico. La extensión de E03 ya dispone de evaluación exclusiva de desarrollo, con recorte nativo antes de agregar y exclusión antes del cálculo de distancias; no evalúa la reserva.
+
+Los IC pareados remuestrean los mismos bloques en las dos variantes. Describen variación espacial en este dominio, sin capturar todos los errores del GT, anotación o selección territorial. Píxeles y muestras vecinas no son réplicas independientes.
+
+**Fuente:** [guía técnica](../fuentes/evaluacion.md) y [diseño de campaña](../fuentes/plan.md).

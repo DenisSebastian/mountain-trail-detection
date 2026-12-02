@@ -1,0 +1,22 @@
+# H04 · Cierre y filtro de componentes
+
+## Pregunta y diseño
+
+¿La limpieza geométrica del eje mejora la evaluación sin repetir inferencia? Se reutilizó la máscara base y se compararon **nueve combinaciones**: cierre 0/1/2 píxeles × mínimo aislado 0/20/50 m, manteniendo 2 m de resolución y el protocolo vigente.
+
+| Variante | F1 ajuste | F1 prueba | Cobertura prueba | Concordancia prueba |
+|---|---:|---:|---:|---:|
+| Base: cierre 1, mínimo 20 m | 61,76 % | 41,49 % | 29,46 % | 70,09 % |
+| Seleccionada en ajuste: cierre 2, mínimo 50 m | 62,94 % | 40,99 % | 28,60 % | 72,31 % |
+
+![Curvas del barrido de limpieza geométrica.](../images/resultados/limpieza-cobertura.svg){fig-alt="Cobertura según tolerancia y combinación de cierre y mínimo de componente"}
+
+## Interpretación
+
+La variante seleccionada por ajuste no mejoró el F1 de prueba respecto a la base. La tabla completa contiene combinaciones con otros compromisos, pero escogerlas por su prueba sería reutilizar esa partición para ajustar.
+
+## Decisión
+
+Conservar la base y estudiar separadamente resolución y limpieza en E06–E07. El mínimo de componente aislada no poda ramas de un componente grande. El cierre debe documentarse en píxeles y soporte físico; no corresponde llamarlo directamente distancia máxima de reconexión.
+
+**Fuente:** [barrido completo](../datos/limpieza.csv), origen `outputs/evaluacion_gt_lineas_barrido/0edfe6e3fc36/`.

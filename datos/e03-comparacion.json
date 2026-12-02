@@ -1,0 +1,109 @@
+{
+  "ambito": "desarrollo",
+  "reserva_evaluada": false,
+  "seleccion": "provisional_solo_plata",
+  "variantes": [
+    {
+      "prompt": "trails",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 14.401975541710854,
+      "referencia_cubierta_km": 21.997842289563444,
+      "prediccion_concordante_km": 12.844324581623077,
+      "prediccion_no_verificada_km": 1.5576509600877761,
+      "cobertura": 0.4721344618450448,
+      "concordancia": 0.8918446323161344,
+      "f1_concordancia": 0.6174150136618043,
+      "cobertura_ic": [
+        0.35406347980507125,
+        0.5839297170886204
+      ],
+      "concordancia_ic": [
+        0.7959710835380914,
+        0.9706221523164672
+      ],
+      "bloques": 47,
+      "n_huecos": 122,
+      "largo_huecos_km": 24.47209901312878,
+      "mediana_hueco_m": 73.3923612058758,
+      "p95_hueco_m": 830.3192762413371,
+      "max_hueco_m": 1784.2190525385788
+    },
+    {
+      "prompt": "paths",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 21.387730756521226,
+      "referencia_cubierta_km": 22.51456382015942,
+      "prediccion_concordante_km": 13.356699263691903,
+      "prediccion_no_verificada_km": 8.031031492829323,
+      "cobertura": 0.4832247332707757,
+      "concordancia": 0.6245028710967562,
+      "f1_concordancia": 0.5448545872157176,
+      "cobertura_ic": [
+        0.356602942935044,
+        0.5952441885678809
+      ],
+      "concordancia_ic": [
+        0.48682221651211643,
+        0.7623871423438385
+      ],
+      "bloques": 49,
+      "n_huecos": 129,
+      "largo_huecos_km": 23.926673597056563,
+      "mediana_hueco_m": 63.82797489313884,
+      "p95_hueco_m": 791.4696181973303,
+      "max_hueco_m": 1754.2489676695097
+    },
+    {
+      "prompt": "dirt road",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 5.177216960310936,
+      "referencia_cubierta_km": 5.098501191427346,
+      "prediccion_concordante_km": 3.010314119338989,
+      "prediccion_no_verificada_km": 2.1669028409719466,
+      "cobertura": 0.10942791954522378,
+      "concordancia": 0.5814541176111333,
+      "f1_concordancia": 0.1841915435030781,
+      "cobertura_ic": [
+        0.04799065245670091,
+        0.17734743011959128
+      ],
+      "concordancia_ic": [
+        0.3442059518150601,
+        0.8236018147729365
+      ],
+      "bloques": 49,
+      "n_huecos": 247,
+      "largo_huecos_km": 41.329634763889956,
+      "mediana_hueco_m": 63.188674438055656,
+      "p95_hueco_m": 734.7633837051093,
+      "max_hueco_m": 2569.7991589394387
+    },
+    {
+      "prompt": "footpath",
+      "referencia_km": 46.592324999108335,
+      "prediccion_km": 9.257199217319489,
+      "referencia_cubierta_km": 5.658837072706843,
+      "prediccion_concordante_km": 3.093811580181122,
+      "prediccion_no_verificada_km": 6.163387637138367,
+      "cobertura": 0.12145427541585743,
+      "concordancia": 0.334206006325633,
+      "f1_concordancia": 0.17816232822739447,
+      "cobertura_ic": [
+        0.047993673823847914,
+        0.21641423993070272
+      ],
+      "concordancia_ic": [
+        0.17052919332493405,
+        0.5291168040031785
+      ],
+      "bloques": 53,
+      "n_huecos": 246,
+      "largo_huecos_km": 40.75294729048982,
+      "mediana_hueco_m": 63.105136719612005,
+      "p95_hueco_m": 578.6211890929633,
+      "max_hueco_m": 3817.7016298951366
+    }
+  ],
+  "sustituye_comparacion": "/Users/denisberroeta/Documents/Proyectos/acceso-montana/outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_v1/comparacion.json",
+  "correccion": "Recorte nativo antes de agregar por máximo; misma inferencia, sin cambio de pesos ni umbrales"
+}

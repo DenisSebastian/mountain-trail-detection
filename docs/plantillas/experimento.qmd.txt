@@ -1,0 +1,39 @@
+# E__ · Título del experimento
+
+> Estado: planificado · Fecha: pendiente · Campaña: pendiente
+
+## Pregunta e hipótesis
+
+## Materiales y versiones
+
+Dominio, referencia GT, protocolo, código y hashes:
+
+## Método y controles
+
+Base / corrida padre:
+Factor que cambia:
+Factores constantes:
+Criterio de selección fijado antes de ver resultados:
+
+## Variantes y corridas
+
+| Variante | Parámetros y unidades | run_id | Estado | Ruta de evidencia |
+|---|---|---|---|---|
+| Por definir | Por definir | Pendiente | Planificado | Pendiente |
+
+## Resultados
+
+Partición, tolerancia, denominador, IC y tiempos. Pendientes hasta ejecutar.
+
+## Revisión visual y errores
+
+## Límites
+
+## Decisión y justificación
+
+Pendiente: promover / conservar base / descartar / inconcluso.
+
+## Próximo paso
+
+## Procedencia
+

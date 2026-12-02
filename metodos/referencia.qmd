@@ -1,0 +1,31 @@
+# Construcción de referencia
+
+## Del haz a líneas auxiliares
+
+La densidad GNSS ocupa un ancho: hace falta extraer una línea representativa. El proceso sigue la cresta de uso y después incorpora OSM. El producto es una referencia plata, con errores y omisiones posibles.
+
+![Construcción de la referencia combinada. La limpieza de ejes GNSS pertenece a la rama del GT.](../images/diagramas/construccion-referencia.svg){fig-alt="Construcción de la referencia combinada. La limpieza de ejes GNSS pertenece a la rama del GT."}
+
+[Ampliar diagrama](../images/diagramas/construccion-referencia.html).
+
+## Eje del haz GNSS
+
+Se usa un núcleo con al menos tres atletas y densidad suavizada con σ = 3 m. La densidad debe alcanzar 40 % del máximo local en una ventana de 30 m. Se aplica cierre, limpieza y esqueletización; los píxeles vecinos se unen en líneas entre cruces.
+
+Se podan ramas terminales menores de 25 m y líneas aisladas menores de 150 m. Se pueden unir extremos a una línea a no más de 40 m, con orientación compatible dentro de ±60° y soporte de trazas en el puente. Finalmente se suaviza con tres vértices y se simplifica a 1 m.
+
+Estas reglas describen **el eje GNSS**. No prueban que ya exista poda o reconexión equivalente sobre las predicciones SAM.
+
+![Detalle real del eje GNSS sobre su evidencia de origen.](../images/materiales/gnss-ejes.png){fig-alt="Detalle del eje automático GNSS"}
+
+## Unión con OSM
+
+`build_gt_lines.py` recorta ambas fuentes a zona_eval y conserva procedencia. Elimina solapes geométricos exactos con prioridad GNSS, sin desplazar líneas cercanas. No aplica snapping ni filtros de clase OSM. Por ello pueden quedar duplicidades próximas, vías ajenas al objetivo o diferencias temporales.
+
+El resultado contiene 512 tramos y 68,184 km: 149 tramos GNSS y 363 OSM. Se guarda en GeoPackage y Shapefile; la equivalencia entre formatos se auditó. La integridad de exportación no certifica corrección de terreno.
+
+## Qué comprobar antes de validar
+
+Revisar clase, visibilidad en imagen, compatibilidad temporal, desplazamientos y duplicidades. La muestra experta debe tener referencia y fondo comprobados. [Alcance del GT](../evaluacion/gt.qmd).
+
+**Fuentes:** [extracción del eje GNSS](../fuentes/gnss-eje.md), [resumen combinado](../datos/gt-combinado.json) y [plan](../fuentes/plan.md).

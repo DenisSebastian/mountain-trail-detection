@@ -1,0 +1,35 @@
+# Fusión de tiles
+
+**Registro:** E12 · **Ejecución:** 1 de diciembre de 2026 · **Estado:** evaluado en desarrollo.
+
+## Pregunta y diseño
+
+¿Cambiar la regla que une predicciones solapadas mejora el producto? Se reutilizaron exactamente los mismos **84 tiles y máscaras trails 0,20/0,50**. Se mantuvieron dominio, referencia y conversión a 2 m con cierre 1/mínimo 20 m. No se repitió inferencia ni se utilizó GT para construir las fusiones.
+
+![Tres reglas de fusión sobre los mismos tiles: OR, prioridad al centro válido y mayoría estricta.](../images/diagramas/e12-fusion.svg){fig-alt="El mismo conjunto de máscaras se combina con tres reglas; se evalúan bajo controles comunes y se conserva OR."}
+
+[Ampliar diagrama](../images/diagramas/e12-fusion.html).
+
+| Regla | Decisión en un píxel cubierto por varios tiles |
+|---|---|
+| OR | Conservar detección si al menos un tile válido detecta |
+| Centro válido | Usar el tile válido cuyo centro está más cerca; empate por nombre |
+| Mayoría estricta | Detectar sólo si más del 50 % de tiles válidos detectan; empate como ausencia |
+
+La mayoría es una regla de acuerdo entre ventanas, no una votación de observaciones independientes. Las ramas E08–E11 no se ejecutaron: sus condiciones se explican en [Parámetros](parametros.qmd#ramas-no-activadas).
+
+## Resultados a 10 m
+
+{{< include _tablas/e12.qmd >}}
+
+Centro y mayoría dejan menos predicción alejada del GT, pero también recuperan menos referencia. Centro pierde aproximadamente **2,08 pp** de cobertura y mayoría, **4,47 pp**, frente a OR. La mayor concordancia no basta para reemplazar la base bajo la regla fijada.
+
+**No se conservan IC pareados de estas diferencias.** La decisión se apoya en el margen práctico y los valores observados; no se presenta como una prueba de superioridad estadística. [Resultados completos](../datos/e12-comparacion.csv).
+
+## Controles y decisión
+
+La reconstrucción OR coincide píxel a píxel con el mosaico de control: **cero diferencias y cero píxeles de desarrollo sin cobertura de tiles**. Este control verifica la implementación y el dominio; no la verdad de terreno.
+
+**Conservar OR.** Cambiar el acuerdo entre ventanas no aporta mejora suficiente en esta comparación. La siguiente prueba estudia [reconexión](reconexion.qmd), manteniendo máscaras y conversión seleccionadas.
+
+**Fuentes:** [informe](../fuentes/e12-cierre.md), [decisión](../datos/e12-decision.json) y [control de fusión](../datos/e12-control.json).

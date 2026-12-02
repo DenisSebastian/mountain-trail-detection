@@ -1,0 +1,18 @@
+{
+  "paginas_html": 51,
+  "diagramas_html": 21,
+  "enlaces_locales_rotos": [],
+  "recursos_con_hash_incorrecto": [],
+  "recursos_renderizados_incorrectos": [],
+  "paginas_esperadas": 51,
+  "paginas_ausentes": [],
+  "errores_svg": [],
+  "auditoria_resolucion": {
+    "estado": "verificado",
+    "rasters": 9,
+    "indices_proveedor": 6,
+    "pansharpening": "no verificado",
+    "resolucion_efectiva": "no determinada"
+  },
+  "style_css_base_identico": true
+}

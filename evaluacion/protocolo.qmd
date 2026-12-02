@@ -1,0 +1,51 @@
+# Protocolo e incertidumbre
+
+## Elegir primero el contexto
+
+Cada cifra pertenece a un dominio, una referencia y una conversión de predicciones. Se identifica ese conjunto antes de comparar. «Base» significa el comparador declarado en una ficha, no una configuración única para toda la historia del proyecto.
+
+| Contexto | Dominio y referencia | Selección y uso |
+|---|---|---|
+| Histórico de tiles · `101bc12e53fa` | box-test; eje GNSS inicial | Ajuste/prueba históricos; sensibilidad al tamaño de tile |
+| Histórico de zona_eval · `0edfe6e3fc36` | zona_eval; OSM+GNSS | Ranking en ajuste; prueba ya consultada en confianza, limpieza y continuidad |
+| Desarrollo · E03–E05 y cierre E07–E15 | 84 tiles; OSM+GNSS recortados a desarrollo | Comparaciones exploratorias de inferencia y posproceso; sin métricas de reserva |
+| Desarrollo · E06 | Mismo dominio y referencia; máscaras fijas de paths y trails | Aislar resolución, desactivando cierre y filtro |
+| Evaluación final futura · E16 | Referencia revisada y diseño espacial por cerrar | Sin resultados disponibles; la reserva geométrica actual no basta para declararla independiente |
+
+Los identificadores pertenecen a ejecuciones documentadas. Verificar entradas, geometrías, versión del evaluador y parámetros antes de asumir equivalencia entre dos IDs.
+
+## Parámetros comunes de lectura
+
+| Elemento | Valor y alcance |
+|---|---|
+| Coordenadas de medición | EPSG:32719, distancias en metros |
+| Paso de muestreo GT | 2 m; longitud como denominador |
+| Tolerancia principal | 10 m |
+| Sensibilidad | 5, 10, 15, 20 y 30 m; curvas hasta 30 m |
+| Bootstrap cuando se informa | Bloques de 500 m; 1000 remuestreos; IC 95 %; semilla 42 |
+
+La tolerancia de 10 m no se ha calibrado con un error GNSS medido en esta zona. Su interpretación requiere justificarla con una muestra revisada. E03 no incluye IC pareados del contraste entre prompts; no atribuirle los intervalos calculados en ensayos posteriores.
+
+## Conversión: controles por ensayo
+
+| Familia | Resolución del eje | Cierre y filtro |
+|---|---|---|
+| Base histórica de zona_eval y E03–E05 | 2 m | Cierre 1 px; mínimo aislado 20 m |
+| Limpieza histórica | 2 m | Cierre 0/1/2 px × mínimo 0/20/50 m |
+| E06: resolución | 0,5 / 1 / 2 m | Ambos desactivados en todas las variantes |
+| E07: limpieza evaluada | 2 m | Cierre 0/1 iteración × mínimo 0/20/50 m; control 1/20 conservado |
+| E12–E15: producto conservado | 2 m | Cierre 1; mínimo 20 m; OR; sin enlaces nuevos |
+
+La agregación de máscaras binarias usa máximo y el corte de lectura base es mayor que 0. Ese corte no es el umbral 0,50 de la máscara SAM. En desarrollo, el recorte nativo precede a la agregación. El comparador de E06 es **2 m sin limpieza dentro de cada prompt**: comparar su F1 directamente con E03 no aísla el efecto de resolución.
+
+## Separación e incertidumbre
+
+El evaluador histórico usa bloques de 2000 m para asignar ajuste/prueba, con objetivo de prueba 0,50 y semilla 42. La proporción de bloques no garantiza igual proporción de longitud. No existe franja entre ambas particiones: las distancias se calculan en todo el dominio antes de agregar. La consulta repetida de prueba limita su interpretación a exploración.
+
+La evaluación de desarrollo admite sólo sus muestras y predicciones antes de medir distancias; excluye reserva. Su separación de huellas se detalla en [Diseño espacial](espacial.qmd). Los **bloques de 500 m del bootstrap** tienen otro propósito: estimar variación espacial, sin redefinir desarrollo/reserva ni la partición histórica.
+
+Los IC pareados remuestrean los mismos bloques en las variantes comparadas. No capturan todo el error de GT, anotación o selección territorial, ni corrigen automáticamente la búsqueda entre muchas variantes. Un intervalo que incluye cero deja el cambio inconcluso; no demuestra equivalencia. [Reglas de decisión](../diseno/decisiones.qmd).
+
+**Fuentes:** [evaluador](../fuentes/evaluacion.md), [desarrollo](../fuentes/desarrollo.md), [resolución](../fuentes/e06-resolucion.md) y [plan](../fuentes/plan.md).
+
+E07 conserva cambios pareados contra el control propio de cada prompt. E12 conserva intervalos por variante para las métricas indicadas, pero no IC pareados de sus diferencias; no se le atribuye una prueba estadística del contraste. E13 mantiene las métricas del control porque no acepta enlaces. E14 verifica la representación geométrica y E15 identifica equivalencias, sin añadir una evaluación de reserva.

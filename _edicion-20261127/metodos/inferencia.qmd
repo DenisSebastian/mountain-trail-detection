@@ -1,0 +1,29 @@
+# Inferencia SAM 3 y mosaico
+
+## Configuración de referencia
+
+| Factor | Base de la campaña |
+|---|---|
+| Modelo | `facebook/sam3` |
+| Revisión | `3c879f39826c281e95690f02c7821c4de09afae7` |
+| Aprendizaje local | Sin ajuste de pesos, zero-shot |
+| Prompt | `paths` |
+| Confianza de instancia | 0,20 |
+| Umbral de máscara | 0,50 |
+| Dispositivo | CPU, float32, 8 hilos |
+| Tile | 1008 px |
+| Mosaico | Unión OR de detecciones en solapes |
+
+## Operaciones
+
+`run_sam3.py` calcula características visuales por tile y las reutiliza para cada prompt. Conserva instancias que superan confianza, umbraliza sus máscaras y elimina píxeles NoData. Escribe máscara georreferenciada, superposición, detecciones y `run.json`.
+
+`merge_sam3_masks.py` conserva un píxel si al menos una ventana solapada lo detecta. Las instancias sumadas entre tiles incluyen duplicados: no representan un conteo de caminos únicos.
+
+## Tres umbrales que no se deben confundir
+
+La confianza descarta **instancias**. El umbral de máscara decide los **píxeles de cada instancia**. El umbral del evaluador opera sobre el **raster guardado**. Aplicar un umbral nuevo a un mosaico binario no recupera las instancias descartadas ni sus probabilidades originales.
+
+La implementación inicial conserva uniones binarias y tablas de instancias. [E05](../experimentacion/interaccion.qmd) añade un caché crudo float32 verificado para la grilla actual: reproduce 252 máscaras previas y retiene queries con score combinado mayor que 0,10. Para confianza menor a ese límite se requiere otra salida cruda; el caché no recupera las queries descartadas.
+
+**Fuentes:** [documentación de preparación/inferencia](../fuentes/preparacion.md) y [plan](../fuentes/plan.md).

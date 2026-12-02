@@ -1,0 +1,71 @@
+{
+  "ambito": "desarrollo",
+  "bloque_m": 500.0,
+  "base_mascara": 0.5,
+  "reserva_evaluada": false,
+  "variantes": {
+    "0.3": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": 1.0976944352649287,
+          "ic95_pp": [
+            -0.5451397530200037,
+            2.9176914575678596
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": -51.22621098268092,
+          "ic95_pp": [
+            -63.193448457856746,
+            -34.667399086582826
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -19.228011909500815,
+          "ic95_pp": [
+            -27.652829805414108,
+            -9.940168647030633
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "0.7": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": -1.6334058385600425,
+          "ic95_pp": [
+            -3.4411119557713254,
+            -0.3702400286804108
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": 3.519888010652672,
+          "ic95_pp": [
+            0.18600553815942283,
+            7.009298088780215
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -0.6287753189793688,
+          "ic95_pp": [
+            -2.2960622384843714,
+            0.7634865189718054
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    }
+  },
+  "limite": "IC exploratorios espaciales, sin corrección por comparaciones múltiples ni incertidumbre de GT."
+}

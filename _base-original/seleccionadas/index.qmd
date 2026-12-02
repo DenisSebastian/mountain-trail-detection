@@ -1,0 +1,7 @@
+# Ideas Seleccionadas
+
+**«Seleccionadas» es el nombre de esta sección del libro; su estado real es _preseleccionadas internamente para conversación_.** A2, B5 y C2 son las candidatas de la evaluación del 23 de noviembre. No hay registro de selección de proyecto por el CEN.
+
+Las tres fichas siguen una misma secuencia: decisión que se busca apoyar, insumos, prueba comparativa, resultados, colaboración y juicio de evaluación. Territorio, período, usuario, dedicación y duración del piloto siguen **por definir**. Estos elementos deben confirmarse antes de ejecutar cualquier piloto.
+
+No existe un presupuesto que permita estimar costos por idea. El posible aporte del CEN se limita a **insumos, especialistas y tiempo de procesamiento**, sujeto a disponibilidad y autorización; no se considera un aporte monetario. Los puntajes de «viabilidad económica» se conservan únicamente como registro de la [evaluación interna](../evaluacion/matriz.qmd), cuyos fundamentos económicos aún no están documentados.

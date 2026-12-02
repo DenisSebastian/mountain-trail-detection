@@ -1,0 +1,52 @@
+# Reproducibilidad
+
+## Organización de carpetas
+
+```text
+book-montain/
+  _quarto.yml             # navegación y salida HTML en docs/
+  index.qmd, intro.qmd, estado.qmd
+  materiales/             # una página por insumo y dominio
+  metodos/                # inferencia y extracción de ejes
+  experimentacion/        # una página por familia + matriz
+  evaluacion/             # GT, protocolo y métricas
+  resultados/             # interpretación integrada
+  trabajo-futuro/         # dependencias y condiciones de cierre
+  registro/               # cronología
+  reproducibilidad/       # plantilla, mantenimiento y fuentes
+  images/                 # figuras copiadas por tema
+  datos/                  # tablas y registros pequeños
+  fuentes/                # documentos de respaldo al corte
+  plantillas/             # ficha copiable de nuevo experimento
+  style.css               # estilo conservado del libro base
+  bitacora.css            # ajustes de portada y legibilidad
+  _base-original/         # copia del libro de otro proyecto
+```
+
+Se mantiene Quarto Book, tema Cosmo, idioma español, navegación por carpetas y el CSS del libro base. Su contenido del otro proyecto queda respaldado y fuera de renderizado.
+
+## Renderizar y revisar
+
+Desde la raíz del proyecto:
+
+```bash
+quarto render book-montain
+quarto preview book-montain
+```
+
+La versión navegable se genera en `book-montain/docs/index.html`. El render no carga modelos, no usa Python para inferencia y no modifica outputs científicos. Las copias pequeñas permiten consultar tablas y figuras sin depender de rutas externas al libro.
+
+## Incorporar una nueva corrida
+
+1. Copiar la [plantilla](plantilla.qmd) e identificar experimento, variante y padre.
+2. Registrar parámetros, dominio, GT y protocolo antes de ejecutar.
+3. Guardar resultado y decisión con sus rutas y hashes.
+4. Crear página si aparece una familia nueva y añadirla a `_quarto.yml`.
+5. Actualizar estado, cronología y análisis integrado únicamente con evidencia.
+6. Copiar recursos de lectura y actualizar su inventario de procedencia.
+
+## Congelación del experimento y del libro
+
+La instantánea científica está en `outputs/optimizacion/zona_eval_20261126_v1/`; no se reemplaza por la carpeta del libro. `datos/inventario-recursos.json` describe las copias documentales, no certifica una nueva ejecución. Corregir datos o referencia exige una versión científica nueva y reevaluación de base.
+
+[Consultar fuentes y tablas](fuentes.qmd).

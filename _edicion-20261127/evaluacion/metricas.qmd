@@ -1,0 +1,28 @@
+# Métricas y límites de interpretación
+
+## Comparación lineal por tolerancia
+
+Sean $G$ el eje de referencia, $P$ la predicción y $L$ la longitud ponderada. Para una tolerancia $t$, se compara proximidad en ambos sentidos:
+
+$$C(t)=\frac{L\{g\in G:d(g,P)\leq t\}}{L(G)},\qquad A(t)=\frac{L\{p\in P:d(p,G)\leq t\}}{L(P)}.$$
+
+| Indicador | Qué mide | Qué no acredita |
+|---|---|---|
+| Cobertura $C$ | Fracción de longitud GT recuperada | Todos los caminos existentes |
+| Concordancia $A$ | Fracción predicha próxima al GT | Precisión contra terreno exhaustivo |
+| F1 de concordancia $2CA/(C+A)$ | Compromiso exploratorio para ordenar | F1 de clasificación verificado |
+| Longitud sin verificar | Predicción lejos del GT | Falsos positivos demostrados |
+| Desplazamiento mediano/P95 | Distancia condicionada a detección | Calidad de lo omitido |
+| Huecos ≥10 m | Tramos consecutivos del GT sin cobertura | Conectividad completa de un grafo |
+
+![Distancias en ambos sentidos y sus métricas.](../images/diagramas/02-distancias-metricas.svg){fig-alt="Definiciones de cobertura GT y concordancia predicha por proximidad lineal"}
+
+## Unidades y comparaciones
+
+Los CSV guardan razones entre 0 y 1; las tablas del libro las convierten a porcentajes. Una diferencia de 0,03 equivale a **3 puntos porcentuales**, no a un aumento relativo de 3 %. Mantener visible la partición: ajuste, prueba o total.
+
+## Métricas aún condicionadas a nueva referencia
+
+IoU y Dice de segmentación requieren polígonos de ancho real y fondo revisado. APLS y otros indicadores de red requieren un grafo GT adecuado. El experimento de corredores calcula solape con un ancho supuesto; sus valores no certifican superficie real.
+
+**Fuente:** [método vigente y fórmulas](../fuentes/evaluacion.md).

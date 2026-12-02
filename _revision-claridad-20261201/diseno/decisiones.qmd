@@ -1,0 +1,29 @@
+# Reglas de decisión
+
+## Preselección y validación tienen alcances distintos
+
+La referencia plata permite preseleccionar candidatos. La promoción científica requiere precisión revisada, control de conexiones correctas y una evaluación final adecuada. Un mejor F1 exploratorio no completa esas condiciones.
+
+## Márgenes operativos
+
+El plan busca al menos +3 puntos porcentuales de recuperación, con pérdida de precisión lineal no mayor a 2 pp en la muestra revisada y sin aumento de conexiones falsas. Con referencia auxiliar, cobertura y concordancia se utilizan provisionalmente para esa selección. La alternativa eficiente propone pérdida de F1 revisado no mayor a 1 pp y reducción de tiempo de al menos 25 %.
+
+Son reglas de planificación, no óptimos físicos conocidos. Deben registrarse antes de nuevas selecciones; cualquier modificación requiere una nueva versión explícita. No atribuir su cumplimiento retrospectivo a todos los antecedentes.
+
+## Estados de una decisión
+
+| Resultado del análisis | Acción documentada |
+|---|---|
+| Mejora práctica respaldada en desarrollo | Preseleccionar; conservar comparador |
+| Mayor costo sin mejora suficiente | Mantener configuración anterior |
+| Intervalo incluye cero | Declarar diferencia inconclusa bajo el procedimiento |
+| Requiere evidencia humana | Dejar pendiente la promoción científica |
+| Rama condicional no necesaria | Registrar omisión y razón |
+
+No equivale «no concluyente» a equivalencia demostrada. Tampoco excluir cero demuestra relevancia práctica o generalización. Los intervalos actuales describen variación espacial local, sin toda la incertidumbre del GT.
+
+## Dependencias científicas parciales
+
+La congelación y los controles automáticos permiten diagnóstico exploratorio. La revisión de clases, visibilidad, RGB y anotación aún pendiente en E01/E02 limita la conclusión. Haber ejecutado prompts y umbrales no convierte esas tareas parciales en completas.
+
+**Fuente:** [plan](../fuentes/plan.md) y decisiones de [máscara](../fuentes/e04-decision.md), [interacción](../fuentes/e05-decision.md) y [resolución](../fuentes/e06-decision.md).

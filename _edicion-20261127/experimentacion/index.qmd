@@ -1,0 +1,24 @@
+# Experimentación
+
+## Familias y preguntas
+
+| ID del libro | Familia | Factor principal | Estado | Lectura |
+|---|---|---|---|---|
+| H01 | Prueba y corrida inicial | Viabilidad con texto | Ejecutado | [Base](base.qmd) |
+| H02 | Tamaño de tile | 1008 vs. 756 px | Evaluado, GNSS histórico | [Contexto espacial](tiles.qmd) |
+| H03 | Confianza | 0,20 / 0,35 / 0,50 | Evaluado, zona_eval | [Umbrales](confianza.qmd) |
+| H04 | Limpieza de ejes | Cierre × mínimo aislado | Evaluado | [Geometría](limpieza.qmd) |
+| H05 | Continuidad guiada | Semilla × extensión | Evaluado | [Continuidad](continuidad.qmd) |
+| H06 | Corredores GT | Ancho supuesto × confianza | Auxiliar | [Superficie](corredores.qmd) |
+| E03 | Prompts | paths / trails / footpath / dirt road | Evaluado en desarrollo | [Resultados](prompts.qmd) |
+| E04 | Máscara | 0,30 / 0,50 / 0,70 con trails | Evaluado en desarrollo | [Resultados](mascaras.qmd) |
+| E05 | Interacción | Confianza × máscara; nueve pares | Evaluado en desarrollo | [Resultados](interaccion.qmd) |
+| C01 | Optimización E00–E17 | Secuencia controlada | En preparación | [Campaña actual](optimizacion.qmd) |
+
+Los identificadores H01–H06 son una organización editorial de antecedentes: no sustituyen los nombres originales de ejecución. E00–E17 son los identificadores del plan de campaña.
+
+## Regla de interpretación
+
+Cada ensayo conserva su dominio y referencia. No construir un ranking único entre el protocolo GNSS del box-test y OSM+GNSS de zona_eval. Dentro de una familia se selecciona en ajuste; la consulta repetida de prueba convierte el resultado en evidencia exploratoria.
+
+Los ensayos de edificaciones están documentados en el proyecto, pero no evalúan rutas y quedan fuera de la secuencia central de este libro.

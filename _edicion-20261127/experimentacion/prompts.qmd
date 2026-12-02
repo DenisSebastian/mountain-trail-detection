@@ -1,0 +1,57 @@
+# E03 · Comparación de prompts
+
+::: {.callout-note}
+## Estado: evaluado en desarrollo
+Resultados vigentes: `E03_prompts_validacion_v2`. Se conserva **paths como base** y **trails como candidato provisional**. La reserva no fue evaluada; la referencia sigue siendo auxiliar OSM+GNSS.
+:::
+
+## Pregunta y diseño
+
+¿Cambiar el concepto de texto mejora la recuperación y la concordancia sin modificar los demás parámetros? Se compararon `paths`, `trails`, `footpath` y `dirt road`, por separado, sin uniones de prompts ni ajuste de pesos.
+
+| Control | Valor |
+|---|---|
+| Entrada | 84 tiles de desarrollo de 1008 px |
+| Inferencia | Confianza 0,20; máscara 0,50; mismo checkpoint |
+| Mosaico | Unión OR |
+| Extracción | Conversión base a 2 m, cierre 1 px, mínimo aislado 20 m |
+| Referencia evaluable | 46,592 km de OSM+GNSS recortados a desarrollo |
+| Tolerancia principal | 10 m |
+| Selección | Ranking de F1 de concordancia en desarrollo |
+
+## Dominio de desarrollo
+
+Se prepararon **11,854 km² geométricos de desarrollo (84 tiles)**, **4,473 km² de reserva propuesta (36 tiles)** y **1,564 km² de separación excluida**. La asignación geométrica reserva el extremo de coordenadas mayores del eje más extenso. Las huellas de tiles de desarrollo no comparten superficie con las de reserva.
+
+El evaluador carga únicamente referencia y dominio de desarrollo. Excluye píxeles nativos fuera del dominio **antes** del remuestreo máximo y filtra muestras antes de calcular distancias. No calcula métricas de la reserva. La auditoría de huellas cubre el teselado actual; cambiar tamaño, solape u origen exige repetir ese control.
+
+La partición está implementada, pero falta revisar su representación por clases, sombra y vegetación. La exploración previa de la zona impide presentarla como una prueba externa independiente.
+
+## Resultados a 10 m
+
+| Prompt | Cobertura | Concordancia | F1 de concordancia | Longitud predicha | Sin verificar |
+|---|---:|---:|---:|---:|---:|
+| trails | 47,21 % | 89,18 % | 61,74 % | 14,40 km | 1,56 km |
+| paths | 48,32 % | 62,45 % | 54,49 % | 21,39 km | 8,03 km |
+| dirt road | 10,94 % | 58,15 % | 18,42 % | 5,18 km | 2,17 km |
+| footpath | 12,15 % | 33,42 % | 17,82 % | 9,26 km | 6,16 km |
+
+Son métricas de **desarrollo**, con longitudes como denominadores. No compararlas como mejora frente al F1 histórico de 41,49 % en prueba: corresponden a dominios distintos. [Descargar tabla completa](../datos/e03-comparacion.csv).
+
+## Efecto y decisión
+
+Frente a `paths`, `trails` aumenta el F1 exploratorio **7,26 pp** y la concordancia **26,73 pp**, pero reduce la cobertura **1,11 pp**. También disminuye la longitud sin verificar de 8,03 a 1,56 km; esto no demuestra una reducción de falsos positivos, porque el GT no es exhaustivo.
+
+No se calculó un IC pareado de estas diferencias. El ranking no demuestra superioridad estadística ni cumple la meta propuesta de aumentar recuperación en 3 pp. Por ello se conserva `paths` como comparador y `trails` como candidato provisional para sensibilidad de máscara en E04. `dirt road` y `footpath` no se retienen entre esos dos candidatos.
+
+## Integridad, corrección y costo
+
+La inferencia de 84 tiles × 4 prompts registró **391,14 s (6,52 min)**, sin mosaicos ni evaluación posteriores. Las 84 máscaras `paths` coinciden píxel a píxel con las congeladas. Bajo el mismo recorte, cobertura, concordancia y F1 reproducen exactamente la base de desarrollo: diferencias cero.
+
+La primera comparación `E03_prompts_v1` recortaba después del remuestreo máximo y registraba una diferencia de −0,020 pp de concordancia en `paths`. La evaluación **v2** corrige el orden del recorte sin repetir inferencia ni cambiar pesos o umbrales. Las cifras de esta página proceden exclusivamente de v2.
+
+## Siguiente paso
+
+[E04](mascaras.qmd) ya ejecutó y evaluó máscara 0,30/0,50/0,70 con `trails` y confianza 0,20, reutilizando 0,50 de E03. Se conserva 0,50 como configuración provisional para E05. Continúan pendientes la confirmación RGB, revisión humana del GT y anotación independiente. E01/E02 no se dan por completados por disponer de este ranking.
+
+**Fuentes:** [método y resultados vigentes](../fuentes/desarrollo.md), [comparación JSON](../datos/e03-comparacion.json), [control de base](../datos/e03-control-base.json) y [registro de etapas](../datos/campana.csv).

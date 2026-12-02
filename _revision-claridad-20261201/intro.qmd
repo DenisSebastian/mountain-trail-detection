@@ -1,0 +1,23 @@
+# Contexto, objetivos y preguntas
+
+## Problema de investigación
+
+Parte de las rutas utilizadas en montaña no está cartografiada o carece de una clasificación homogénea. La imagen satelital aporta evidencia de trazas físicas; las actividades GNSS aportan evidencia de uso. Ninguna fuente por sí sola determina todas las rutas existentes ni su condición de acceso.
+
+El proyecto explora métodos transferibles a otros territorios y una posible publicación científica. En esta etapa se busca demostrar y evaluar un flujo que transforme imágenes de alta resolución en una red de ejes `LineString`, con atributos de evidencia y confianza.
+
+## Preguntas que ordenan la experimentación
+
+| Pregunta | Evidencia actual | Desarrollo siguiente |
+|---|---|---|
+| ¿SAM 3 recupera trazas visibles con texto? | Prueba de tres tiles y corrida completa | Revisar omisiones por condición |
+| ¿Qué parámetros cambian recuperación y acuerdo espacial? | Antecedentes, prompts, máscara, interacción y resolución evaluados | Limpieza a resolución fija y diagnóstico de errores |
+| ¿La referencia permite evaluar rutas reales? | GNSS y GT combinado disponibles | Anotación independiente y auditoría de clases |
+| ¿Podemos entregar una red conectada? | Esqueletos raster y diagnóstico de huecos | Vectorización de red, nodificación y enlaces revisados |
+| ¿Hay mejora reproducible frente a la base? | Reproducción histórica exacta | Candidatos cerrados y evaluación local reservada |
+
+## Producto y alcance
+
+Los productos existentes son máscaras, mosaicos, ejes raster de evaluación, tablas y diagnósticos. El producto final esperado añade red vectorial, nodos, aristas y procedencia. YOLO-seg y U-Net son alternativas futuras; no se presentan como modelos ya comparados.
+
+**Fuente:** [contexto documentado](fuentes/contexto.md) y [plan de optimización](fuentes/plan.md).

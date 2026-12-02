@@ -1,0 +1,260 @@
+{
+  "base": [
+    0.2,
+    0.5
+  ],
+  "ambito": "desarrollo",
+  "reserva_evaluada": false,
+  "bloque_m": 500.0,
+  "variantes": {
+    "c020_m070": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": -1.6334058385600425,
+          "ic95_pp": [
+            -3.4411119557713254,
+            -0.3702400286804108
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": 3.519888010652672,
+          "ic95_pp": [
+            0.18600553815942283,
+            7.009298088780215
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -0.6287753189793688,
+          "ic95_pp": [
+            -2.2960622384843714,
+            0.7634865189718054
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c035_m050": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": -8.576909190070042,
+          "ic95_pp": [
+            -13.695600454427012,
+            -4.16756824159621
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": 7.027208988655998,
+          "ic95_pp": [
+            1.8684072799781328,
+            12.034270251516196
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -6.608610025870276,
+          "ic95_pp": [
+            -12.197531170377143,
+            -2.242897804721425
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c035_m070": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": -8.815959492407204,
+          "ic95_pp": [
+            -14.001960716375677,
+            -4.345826676356592
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": 8.198254097693503,
+          "ic95_pp": [
+            2.5462324604762645,
+            14.214571961585337
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -6.6634932037698995,
+          "ic95_pp": [
+            -12.268467240642304,
+            -2.259979044249953
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c035_m030": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": -8.056299123462225,
+          "ic95_pp": [
+            -13.243264752487658,
+            -3.6011156664631145
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": 3.5821290591596666,
+          "ic95_pp": [
+            -3.3283092800509775,
+            9.461848685597895
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -6.672184584696006,
+          "ic95_pp": [
+            -12.285826139019743,
+            -2.279069978963338
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c010_m070": {
+      "bloques": 50,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": 2.5630518962609594,
+          "ic95_pp": [
+            0.3063266771470011,
+            5.162176286591804
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": -34.16144017665953,
+          "ic95_pp": [
+            -48.4696692176545,
+            -21.622955682238523
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -9.473067850231342,
+          "ic95_pp": [
+            -15.383370040150673,
+            -3.8379234336222487
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c020_m030": {
+      "bloques": 47,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": 1.0976944352649287,
+          "ic95_pp": [
+            -0.5451397530200037,
+            2.9176914575678596
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": -51.22621098268092,
+          "ic95_pp": [
+            -63.193448457856746,
+            -34.667399086582826
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -19.228011909500815,
+          "ic95_pp": [
+            -27.652829805414108,
+            -9.940168647030633
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c010_m050": {
+      "bloques": 52,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": 6.6322192407273715,
+          "ic95_pp": [
+            3.6419775649192716,
+            9.50698191121822
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": -71.337422078541,
+          "ic95_pp": [
+            -80.35580471094461,
+            -61.00669865369831
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -34.93303359801012,
+          "ic95_pp": [
+            -44.35429269159643,
+            -24.59973784992288
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    },
+    "c010_m030": {
+      "bloques": 52,
+      "remuestreos": 1000,
+      "semilla": 42,
+      "cambios": {
+        "cobertura": {
+          "delta_pp": -5.3334674470257415,
+          "ic95_pp": [
+            -12.366490118790576,
+            1.302647683429054
+          ],
+          "remuestreos_validos": 1000
+        },
+        "concordancia": {
+          "delta_pp": -69.54789001936341,
+          "ic95_pp": [
+            -77.72708643241867,
+            -61.515601955788036
+          ],
+          "remuestreos_validos": 1000
+        },
+        "f1_concordancia": {
+          "delta_pp": -35.00465599558744,
+          "ic95_pp": [
+            -43.6797929515577,
+            -26.302237762631286
+          ],
+          "remuestreos_validos": 1000
+        }
+      }
+    }
+  },
+  "limite": "IC exploratorios; sin corrección múltiple ni error de GT."
+}

@@ -1,0 +1,25 @@
+# Prueba inicial
+
+**Registro:** Antecedente inicial · **Contexto:** box-test; revisión visual.
+
+## Pregunta
+
+¿Un modelo preentrenado puede proponer trazas visibles en Pléiades mediante frases de texto, sin entrenamiento local?
+
+## Diseño y parámetros
+
+La prueba inicial usó tres tiles y tres prompts, con revisión de originales y superposiciones. La ampliación procesó los 361 tiles del box-test usando `paths`. Se conservaron máscaras, detecciones, láminas y mosaico.
+
+![Lámina original de la prueba inicial. Las detecciones requieren inspección: los conteos son propuestas del modelo.](../images/experimentos/sam-prueba.png){fig-alt="Prueba de SAM 3 en tres tiles con distintos prompts y superposiciones"}
+
+## Resultado documentado
+
+La corrida completa tardó aproximadamente **20 minutos en CPU**. Produjo detecciones en **135 tiles**, **1.646 instancias sumadas entre ventanas** y un mosaico con **2,57 %** de los píxeles válidos marcados. Se generaron 361 máscaras y 31 láminas.
+
+En la prueba inicial, `paths` produjo 26 instancias en un tile con trazas visibles. Otro tile no produjo detecciones y `dirt paths` generó una propuesta dudosa en un tercero. Son observaciones visuales, no una medición de exactitud.
+
+## Interpretación y decisión
+
+El ensayo estableció viabilidad operativa y una base reutilizable. El número de instancias y la fracción de área marcada no miden calidad cartográfica. La evaluación posterior usa ejes y referencia auxiliar.
+
+**Fuente:** [README del proyecto al corte](../fuentes/readme-proyecto.md). Productos originales: `outputs/sam3_paths_trial/` y `outputs/sam3_paths_full/`.

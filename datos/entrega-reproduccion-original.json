@@ -1,0 +1,23 @@
+{
+  "reproducida": true,
+  "delta_metricas": {
+    "cobertura": 0.0,
+    "concordancia": 0.0,
+    "f1_concordancia": 0.0,
+    "referencia_km": 0.0,
+    "prediccion_km": 0.0
+  },
+  "red": {
+    "pixels": 6257,
+    "arcs": 6228,
+    "nodes": 198,
+    "edges": 169,
+    "components": 33,
+    "isolated_pixels": 0,
+    "source_length_m": 14401.975316028802,
+    "vector_length_m": 14401.975316028818,
+    "length_difference_m": 1.6370904631912708e-11
+  },
+  "reserva_evaluada": false,
+  "inferencia_sam": false
+}

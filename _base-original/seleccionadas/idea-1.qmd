@@ -1,0 +1,46 @@
+# 1 · A2 Bosque nativo
+
+<figure class="idea-hero">
+  <img src="../images/a2-bosque-nativo.jpeg" alt="Vista aérea de bosque nativo, imagen referencial">
+  <figcaption>Imagen referencial; no constituye evidencia del piloto.</figcaption>
+</figure>
+
+## 1. Resumen ejecutivo
+
+La sustitución y fragmentación del bosque nativo pueden quedar ocultas en mapas que solo distinguen «bosque» de «no bosque». Se propone un piloto para una contraparte ambiental aún por identificar: cartografiar transiciones entre bosque nativo, plantaciones y otros usos, con incertidumbre explícita. La recomendación es **avanzar a prefactibilidad**, antes de comprometer un proyecto conjunto.
+
+## 2. Problema, objetivo y alcance
+
+La decisión a apoyar sería **dónde verificar pérdidas persistentes y priorizar restauración o conservación**. El territorio, las fechas y la escala deben definirse con una institución usuaria; todavía no hay un área piloto acordada. La pregunta científica es si una serie estacional óptica, complementada por radar, distingue mejor las transiciones bosque nativo–plantación que dos imágenes ópticas aisladas. El estudio regional de [Flores-Ferrer y colaboradores](https://doi.org/10.3390/land15010188) muestra que área y fragmentación pueden seguir trayectorias distintas.
+
+## 3. Requerimientos e insumos
+
+Se necesitan imágenes [Sentinel-2 de reflectancia superficial](https://documentation.dataspace.copernicus.eu/Data/Sentinel2.html), una serie [Landsat](https://www.usgs.gov/landsat-missions/landsat-surface-reflectance) para continuidad temporal, y Sentinel-1 si aporta información en períodos nublados. El [catastro de CONAF](https://sit.conaf.cl/?pid=222) sirve para estratificar y contextualizar; parcelas o interpretación de imágenes de mayor resolución, fechadas y **reservadas fuera del entrenamiento**, deben sustentar la validación.
+
+La existencia de esas fuentes públicas está documentada. Siguen pendientes el polígono y usuario piloto, cobertura útil por año, acceso a referencias independientes, permisos de terreno, condiciones de publicación y dedicación de especialistas y cómputo del CEN.
+
+## 4. Método y validación
+
+Se definirán clases estables, se armonizarán fechas y estaciones, y se clasificará una serie temporal para obtener transiciones y métricas de fragmentación. El método se comparará con una línea base de clasificación óptica de dos fechas; una prueba separada medirá si añadir SAR mejora el resultado. Se excluirán del conjunto de prueba los sitios usados para entrenar.
+
+Una muestra probabilística estratificada por transición permitirá informar errores de omisión y comisión, superficie corregida e intervalos de confianza, conforme a las [buenas prácticas de Olofsson y colaboradores](https://doi.org/10.1016/j.rse.2014.02.015). «Recuperación» significará cambio de cobertura observado, no restauración ecológica demostrada.
+
+## 5. Resultados esperados
+
+**Entregable:** mapa y base de transiciones, métricas de fragmentación e informe de exactitud. **Uso:** focalizar revisión en terreno y discutir prioridades de conservación con la institución usuaria. **Aporte académico:** medir cuánto mejora la detección de transiciones al incorporar serie temporal y SAR, y cuánta incertidumbre conserva la estimación de superficie.
+
+## 6. Viabilidad y colaboración
+
+El CIT definiría clases, diseño muestral, análisis territorial y vínculo con el usuario. El CEN podría aportar imágenes, especialistas y tiempo de procesamiento; **ningún acceso ni dedicación está comprometido**. La duración depende del área, la serie útil y la validación disponible. Riesgos principales: nubosidad, diferencias entre sensores y escasez de referencias fechadas. No hay antecedentes suficientes para estimar un costo.
+
+## 7. Juicio de evaluación
+
+La [matriz interna](../evaluacion/matriz.qmd) registra **7/9: económica 2, CEN 2, académica 3**. No documenta presupuesto ni fundamentos individuales que permitan validar esos valores. La literatura respalda una pregunta investigable sobre transiciones y fragmentación; el valor adicional de los insumos del CEN y la mejora frente a la línea base deben probarse.
+
+**Recomendación: avanzar a prefactibilidad.** Condiciones: usuario y área acotados, referencias independientes, umbrales de calidad acordados antes de la prueba y aporte específico del CEN. La preferencia por A2 frente a A5, que también obtuvo 7, y frente a candidatas de 8 puntos sigue siendo una decisión de cartera que debe explicitar el CIT; estos antecedentes no demuestran que A2 sea superior.
+
+## 8. Referencias
+
+- [Flores-Ferrer et al. (2026), *Land*](https://doi.org/10.3390/land15010188): cambios de bosque nativo y plantaciones en el sur de Chile.
+- [Olofsson et al. (2014), *Remote Sensing of Environment*](https://doi.org/10.1016/j.rse.2014.02.015): muestreo, exactitud e incertidumbre de mapas de cambio.
+- [CONAF, catastro regional](https://sit.conaf.cl/?pid=222); [USGS, Landsat Surface Reflectance](https://www.usgs.gov/landsat-missions/landsat-surface-reflectance); [Copernicus, Sentinel-2](https://documentation.dataspace.copernicus.eu/Data/Sentinel2.html): datos de referencia e imágenes.

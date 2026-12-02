@@ -1,0 +1,52 @@
+# Guía de lectura
+
+## Qué cuenta esta bitácora
+
+La pregunta actual es cuánto recupera SAM 3 de una referencia de rutas y cómo cambian los resultados al modificar parámetros. El modelo recibe imagen y texto. Sus pesos permanecen fijos: **desarrollar la configuración significa comparar opciones, no entrenar el modelo**.
+
+El recorrido es **materiales → métodos → evaluación → diseño de variantes → experimentos → decisiones → próximos trabajos**. El diseño aparece antes de los resultados para mostrar qué cambia y qué se conserva. La [cronología](registro/cronologia.qmd) permite reconstruir el orden de ejecución sin confundirlo con el orden de lectura.
+
+## Qué objeto tenemos en cada etapa
+
+![Esquema conceptual de los productos: tiles, máscara, eje raster y red vectorial pendiente. Los dibujos ilustran representaciones y no son mediciones.](images/diagramas/productos-proceso.svg){fig-alt="La imagen se divide en tiles, SAM genera máscaras, el posproceso obtiene ejes raster y la red vectorial final sigue pendiente."}
+
+[Ampliar figura](images/diagramas/productos-proceso.html).
+
+Una **máscara** indica píxeles propuestos como ruta. El **mosaico** reúne máscaras en coordenadas comunes. El **eje raster** reduce esa superficie a un trazado de un píxel de ancho. La **red vectorial** añade líneas, nodos, aristas y conexiones revisadas. Tener un eje no demuestra que dos ramales estén conectados correctamente.
+
+GNSS y OSM siguen otra rama: construyen una referencia para comparar, sin incorporarse a la entrada de SAM en esta campaña. [Ver ambas ramas](metodos/index.qmd).
+
+## Qué significan los sectores de los mapas
+
+| Rótulo | Para qué sirve | Estado al corte |
+|---|---|---|
+| **Desarrollo** | Comparar variantes y decidir qué parámetros continuar estudiando | 84 tiles; usado en E03–E06 |
+| **Reserva propuesta** | Apartar un sector de estas comparaciones para una evaluación posterior | 36 tiles; sin métricas de esta campaña ni anotación experta completa |
+| **Separación excluida** | Evitar superficie compartida entre huellas de tiles de desarrollo y reserva | Fuera de la evaluación |
+
+Estos nombres expresan **funciones en el experimento**, no tipos de terreno ni áreas de conservación. La zona ya fue explorada antes de separar los sectores: la reserva local no constituye por sí sola una prueba externa independiente. [Mapa y regla espacial](evaluacion/espacial.qmd).
+
+## Vocabulario mínimo
+
+| Término | Significado en este libro |
+|---|---|
+| GT o referencia auxiliar | Referencia usada para medir proximidad; en la campaña actual combina GNSS+OSM y sigue incompleta, sin revisión exhaustiva. También se denominan referencia «plata» en el plan |
+| Prompt | Texto entregado al modelo, por ejemplo `paths` o `trails`; no es una clase de terreno verificada |
+| Confianza | Umbral para admitir una instancia propuesta por SAM; no es una probabilidad de corrección calibrada localmente |
+| Umbral de máscara | Corte aplicado a la salida de píxeles de una instancia admitida |
+| Variante | Una combinación concreta de parámetros |
+| Corrida | Una ejecución registrada de una variante; repetirla genera otra corrida |
+| Comparador | Configuración contra la que se mide un cambio; debe compartir dominio, GT y evaluación |
+| Cobertura / concordancia | Cuánta referencia se recupera / cuánto de lo predicho está cerca de ella |
+| pp / IC | Puntos porcentuales / intervalo de confianza del procedimiento indicado |
+| E03, E04… | Identificadores del registro técnico; el nombre descriptivo explica la pregunta |
+
+Los antiguos Hxx y Cxx, cuando aparecen en fuentes históricas, no son nuevas etapas de la campaña. Para orientarse se usa el nombre del ensayo y su contexto; los códigos E enlazan el [registro](datos/campana.csv).
+
+## Cómo leer estados y resultados
+
+**Planificado** significa que existe una propuesta. **Ejecutado o completado** indica que se generaron los productos previstos. **Evaluado en desarrollo** añade métricas y análisis local. **Candidato provisional** identifica una opción retenida para continuar; **validado científicamente** exigiría la referencia y la evaluación final aún pendientes. Los estados operativos de archivos no sustituyen esa validación.
+
+En cada ficha, leer primero pregunta, contexto y comparador. Después, controles, resultados, incertidumbre y decisión. Los porcentajes de box-test, prueba histórica y desarrollo tienen poblaciones distintas: no forman una curva común de progreso. [Guía de métricas](evaluacion/metricas.qmd) · [Comparadores](diseno/comparadores.qmd).
+
+Las figuras dicen si son datos reales, ejemplos sintéticos o esquemas conceptuales. Un ejemplo seleccionado para mostrar un problema no representa la frecuencia de ese problema. Las causas todavía no comprobadas se mantienen como hipótesis.

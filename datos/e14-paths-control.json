@@ -1,0 +1,14 @@
+{
+  "pixels": 9297,
+  "arcs": 9264,
+  "nodes": 532,
+  "edges": 499,
+  "components": 67,
+  "isolated_pixels": 0,
+  "source_length_m": 21387.73043462385,
+  "vector_length_m": 21387.730434623867,
+  "length_difference_m": 1.8189894035458565e-11,
+  "metodo": "Contracción de grado 2 del grafo de píxeles, con regla diagonal del evaluador",
+  "alcance": "Conectividad geométrica 2D del esqueleto, no conectividad real revisada ni transitabilidad",
+  "nota_aislados": "Los píxeles aislados se exportan como nodos de grado 0; no se inventa una línea"
+}
