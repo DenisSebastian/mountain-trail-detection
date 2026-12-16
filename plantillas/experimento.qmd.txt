@@ -2,6 +2,10 @@
 
 > Estado: planificado · Fecha: pendiente · Campaña: pendiente
 
+## Objetivo específico
+
+Indica el número y el enunciado del objetivo de «Contexto» y qué decisión depende del resultado.
+
 ## Pregunta e hipótesis
 
 ## Materiales y versiones

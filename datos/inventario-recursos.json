@@ -1,6 +1,6 @@
 {
-  "corte": "2026-12-02",
-  "criterio": "Copias documentales y figuras explicativas; reproducción de desarrollo comprobada en carpeta temporal, sin nueva inferencia SAM ni evaluación de reserva",
+  "corte": "2026-12-16",
+  "criterio": "Copias documentales y figuras explicativas; reproducción de desarrollo comprobada en carpeta temporal, sin nueva inferencia SAM ni evaluación de reserva; cruce ráster de desarrollo v1 con Jaccard sobre máscaras ya existentes. Jaccard compuesto v1 sobre máscaras existentes de desarrollo y plantilla global de anotación E01 v1.2.",
   "recursos": [
     {
       "origen": "outputs/sam3_paths_trial/review.png",
@@ -942,6 +942,132 @@
       "copia": "fuentes/indice-optimizacion-20261202.md",
       "sha256": "e4243a7ee105cf214494d48b39bf86e39569f4aeb5cececa1c0fbd3ecf6d361b",
       "tipo": "referencia documental de la recomendación D-26; sin nueva ejecución experimental"
+    },
+    {
+      "origen": "outputs/interseccion_desarrollo_v1/global.csv",
+      "copia": "datos/interseccion-v1/global.csv",
+      "sha256": "dc5cb9f008ab5fe2378de82da3cbdeb75aaab1b36624e797df59868f49363d10",
+      "tipo": "evaluación exploratoria de desarrollo v1, sin inferencia ni reserva"
+    },
+    {
+      "origen": "outputs/interseccion_desarrollo_v1/protocolo.json",
+      "copia": "datos/interseccion-v1/protocolo.json",
+      "sha256": "cdf9ff6f35151101b5785e60282ec9eb449531f86e994775033504e118539547",
+      "tipo": "evaluación exploratoria de desarrollo v1, sin inferencia ni reserva"
+    },
+    {
+      "origen": "outputs/interseccion_desarrollo_v1/corredor_4m.tif",
+      "copia": "datos/interseccion-v1/corredor_4m.tif",
+      "sha256": "094243716af095f74a70dcddc4abe5b69374cc2424adbc9dca6ce38992ff2ca8",
+      "tipo": "evaluación exploratoria de desarrollo v1, sin inferencia ni reserva"
+    },
+    {
+      "origen": "outputs/interseccion_desarrollo_v1/cruce_trails.tif",
+      "copia": "datos/interseccion-v1/cruce_trails.tif",
+      "sha256": "1500a3d0f762a40dffad4dd9837693507d53d856a796554067d5ed43fd571ef2",
+      "tipo": "evaluación exploratoria de desarrollo v1, sin inferencia ni reserva"
+    },
+    {
+      "origen": "outputs/interseccion_desarrollo_v1/cruce_paths.tif",
+      "copia": "datos/interseccion-v1/cruce_paths.tif",
+      "sha256": "953799e877989b3924f8ea35a52f49e3b0a09ebcbb16858104f0d5d0a4c35ab7",
+      "tipo": "evaluación exploratoria de desarrollo v1, sin inferencia ni reserva"
+    },
+    {
+      "origen": "book-montain/herramientas/figuras_interseccion.py desde outputs/interseccion_desarrollo_v1",
+      "copia": "images/resultados/jaccard-union.png",
+      "sha256": "ecd9cffa8e1338d51239f3d03c5d3278094afaa37d73a22f302c69ae478189d8",
+      "tipo": "visualización de recuentos o celdas reales de desarrollo, ancho supuesto 4 m"
+    },
+    {
+      "origen": "book-montain/herramientas/figuras_interseccion.py desde outputs/interseccion_desarrollo_v1",
+      "copia": "images/resultados/jaccard-detalle.png",
+      "sha256": "ec98b41d7b0f9fac53b50cbce5f49a6a9ea213243c8cb8ee2d4014a353c8b17d",
+      "tipo": "visualización de recuentos o celdas reales de desarrollo, ancho supuesto 4 m"
+    },
+    {
+      "origen": "outputs/interseccion_desarrollo_v1/interseccion_desarrollo.py",
+      "copia": "fuentes/interseccion_desarrollo.py.txt",
+      "sha256": "2bbd2bc6b06f98e597bfd0ed1afa80df8f342c0cd039aa28f9fd2eb66cbd1a94",
+      "tipo": "código de evaluación de máscaras v1"
+    },
+    {
+      "origen": "book-montain/herramientas/figuras_interseccion.py",
+      "copia": "fuentes/figuras_interseccion.py.txt",
+      "sha256": "a666d0a8e90df5bd4b58eb837cf172a7d39efa8d10f3d9ab8a736ac6464425f3",
+      "tipo": "código de los gráficos v1"
+    },
+    {
+      "origen": "outputs/escena_box_test_20261202_v1/informe.md",
+      "copia": "fuentes/piloto-box-test-20261202.md",
+      "sha256": "ca132af1f4a36f1d6d3bbb997a710f82cca5b0a5b9ca2db9ff92374012fef3be",
+      "tipo": "informe original del piloto sin evaluación independiente"
+    },
+    {
+      "origen": "book-montain/herramientas/plantilla_referencia.py",
+      "copia": "fuentes/plantilla_referencia.py.txt",
+      "sha256": "7c2c0133ee5f4840f97800b7ab4cbf25df0fcaf73caeee2c2f7a1a8227bc596e",
+      "tipo": "código del esquema de anotación"
+    },
+    {
+      "origen": "book-montain/herramientas/plantilla_referencia.py",
+      "copia": "plantillas/referencia-e01-v1.gpkg",
+      "sha256": "3ed8fb4f5a4fe6a27207e19961807037891692455d5709afe51fa1b2f3975ace",
+      "tipo": "plantilla vacía para la referencia manual E01 v1, sin anotaciones"
+    },
+    {
+      "origen": "outputs/jaccard_compuesto_v1/global.csv",
+      "copia": "datos/jaccard-compuesto-v1/global.csv",
+      "sha256": "15877fd22bd92a86fe23ea87dee6da4774d1b6d548b053cdd805a84637a97996",
+      "tipo": "Jaccard compuesto global v1"
+    },
+    {
+      "origen": "outputs/jaccard_compuesto_v1/protocolo.json",
+      "copia": "datos/jaccard-compuesto-v1/protocolo.json",
+      "sha256": "7cc9a94cbd6bc26675584ad8fee5c944935f794b96fe98710fb9763f4c7b8634",
+      "tipo": "Jaccard compuesto global v1"
+    },
+    {
+      "origen": "outputs/jaccard_compuesto_v1/trails_paths_AND.tif",
+      "copia": "datos/jaccard-compuesto-v1/trails_paths_AND.tif",
+      "sha256": "369073bd038778fe400aa8c74fe67406450210b9f877a07a4e10cc5d98e61402",
+      "tipo": "Jaccard compuesto global v1"
+    },
+    {
+      "origen": "outputs/jaccard_compuesto_v1/trails_paths_OR.tif",
+      "copia": "datos/jaccard-compuesto-v1/trails_paths_OR.tif",
+      "sha256": "4ac747ff87d4c2a1eae2cb20e6f207b0faaef89e5a2a03516b53195bf8e54853",
+      "tipo": "Jaccard compuesto global v1"
+    },
+    {
+      "origen": "outputs/jaccard_compuesto_v1/jaccard_compuesto.py",
+      "copia": "fuentes/jaccard_compuesto.py.txt",
+      "sha256": "3c205a817ce10616130881e7c7f13bd605fde6e56bb7440789e1c3b3d0651144",
+      "tipo": "Código del ensayo global"
+    },
+    {
+      "origen": "book-montain/herramientas/grafico_jaccard_global.py",
+      "copia": "fuentes/grafico_jaccard_global.py.txt",
+      "sha256": "85bd96e04b024d9a10aae837e6bfcb9a1484a795ba81718e16852ff69a226265",
+      "tipo": "Código de reproducción"
+    },
+    {
+      "origen": "book-montain/herramientas/plantilla_global.py",
+      "copia": "fuentes/plantilla_global.py.txt",
+      "sha256": "fa14a80bf474226a5987a934629df7797eed3f10a97d7f466f9899cd8b471357",
+      "tipo": "Código de reproducción"
+    },
+    {
+      "origen": "book-montain/herramientas/grafico_jaccard_global.py",
+      "copia": "images/resultados/jaccard-global.svg",
+      "sha256": "dd97415a8a100df6959366f6ddcc13b79af4d876dd1354f0e8422e09c47f5124",
+      "tipo": "Gráfico de outputs/jaccard_compuesto_v1/global.csv"
+    },
+    {
+      "origen": "book-montain/herramientas/plantilla_global.py",
+      "copia": "plantillas/referencia-global-v1.gpkg",
+      "sha256": "52970735ab7d5bacec084556b13baf2e345ffc03943b49bb0fd5abc53a6746de",
+      "tipo": "E01 v1.2 · dominio completo sin anotaciones"
     }
   ]
 }

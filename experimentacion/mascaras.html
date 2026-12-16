@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>30&nbsp; Umbral de máscara – Rutas de montaña · Bitácora de experimentación</title>
+<title>39&nbsp; Umbral de máscara – Rutas de montaña · Bitácora de experimentación</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../experimentacion/optimizacion.html">Optimización en desarrollo</a></li><li class="breadcrumb-item"><a href="../experimentacion/mascaras.html"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Umbral de máscara</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../legacy/index.html">Documentación técnica</a></li><li class="breadcrumb-item"><a href="../experimentacion/mascaras.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Umbral de máscara</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
@@ -121,334 +121,328 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../intro.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Contexto</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Objetivos y método</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../lectura.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Guía de lectura</span></span></a>
+  <a href="../evaluacion/gt.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Rutas y referencia</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evaluacion/interseccion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Resultados del piloto</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../estado.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Estado actual</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Estado actual</span></span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a href="../materiales/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Materiales</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar sección">
+            <a href="../legacy/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Documentación técnica</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar sección">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../lectura.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Guía y vocabulario</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../materiales/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Materiales y visor</span></span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../materiales/pleiades.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Imagen Pléiades</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Imagen Pléiades</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../materiales/gnss.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Trazas GNSS</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Trazas GNSS</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../materiales/osm.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">OpenStreetMap</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">OpenStreetMap</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../materiales/zona.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Área de estudio</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Área de estudio</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../metodos/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Métodos</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../metodos/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Flujo de procesamiento</span></span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../metodos/pretratamiento.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Preparar imagen</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Preparar imagen</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../metodos/gnss.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Preparar GNSS</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Preparar GNSS</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../metodos/referencia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Construir referencia</span></span></a>
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Construir referencia</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../metodos/inferencia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Inferencia SAM</span></span></a>
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Inferencia SAM</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../metodos/mosaico.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Mosaico y solapes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Mosaico y solapes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../metodos/ejes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Máscara a eje</span></span></a>
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Máscara a eje</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../metodos/continuidad.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Continuidad y red</span></span></a>
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Continuidad y red</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../evaluacion/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Evaluación</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../evaluacion/gt.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Referencia y límites</span></span></a>
+  <a href="../evaluacion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Evaluación de ejes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evaluacion/manual.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Guía de anotación</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../evaluacion/interseccion-detalle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Jaccard y variantes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../evaluacion/espacial.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Separación espacial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Separación espacial</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../evaluacion/protocolo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Protocolo</span></span></a>
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Protocolo</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../evaluacion/metricas.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Métricas</span></span></a>
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Métricas</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../evaluacion/diagnostico.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Diagnóstico visual</span></span></a>
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Diagnóstico visual</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../diseno/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Diseño experimental</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../diseno/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Diseño experimental</span></span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../diseno/comparadores.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Comparadores</span></span></a>
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Comparadores</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/parametros.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Parámetros y variantes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Parámetros y variantes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../diseno/decisiones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Reglas de decisión</span></span></a>
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Reglas de decisión</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../experimentacion/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Exploración inicial</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../experimentacion/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Ensayos históricos</span></span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/base.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Prueba inicial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Prueba inicial</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/tiles.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Tamaño de tile</span></span></a>
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Tamaño de tile</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/confianza.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Confianza</span></span></a>
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Confianza</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/limpieza.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Limpieza histórica</span></span></a>
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Limpieza histórica</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/continuidad.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Continuidad guiada</span></span></a>
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Continuidad guiada</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/corredores.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Corredores auxiliares</span></span></a>
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Corredores auxiliares</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../experimentacion/optimizacion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Optimización en desarrollo</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../experimentacion/optimizacion.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Campaña de desarrollo</span></span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/prompts.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Prompts</span></span></a>
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Prompts</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/mascaras.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Umbral de máscara</span></span></a>
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Umbral de máscara</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/interaccion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Interacción</span></span></a>
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Interacción</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/resolucion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Resolución de ejes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Resolución de ejes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/limpieza-desarrollo.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Limpieza de ejes</span></span></a>
+ <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Limpieza de ejes</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/fusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Fusión de tiles</span></span></a>
+ <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Fusión de tiles</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/reconexion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Reconexión</span></span></a>
+ <span class="menu-text"><span class="chapter-number">44</span>&nbsp; <span class="chapter-title">Reconexión</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/red.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Red vectorial</span></span></a>
+ <span class="menu-text"><span class="chapter-number">45</span>&nbsp; <span class="chapter-title">Red vectorial</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../experimentacion/ablaciones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Ablaciones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">46</span>&nbsp; <span class="chapter-title">Ablaciones</span></span></a>
   </div>
 </li>
-      </ul>
-  </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../resultados/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Análisis integrado</span></span></a>
+ <span class="menu-text"><span class="chapter-number">47</span>&nbsp; <span class="chapter-title">Selección original</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item">
+          <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../trabajo-futuro/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Trabajo futuro</span></span></a>
+ <span class="menu-text"><span class="chapter-number">48</span>&nbsp; <span class="chapter-title">Requisitos de validación</span></span></a>
   </div>
 </li>
-        <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <a href="../reproducibilidad/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Reproducibilidad</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar sección">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
-      </div>
-      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../reproducibilidad/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">49</span>&nbsp; <span class="chapter-title">Reproducción del libro</span></span></a>
+  </div>
+</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../registro/cronologia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Cronología</span></span></a>
+ <span class="menu-text"><span class="chapter-number">50</span>&nbsp; <span class="chapter-title">Cronología</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reproducibilidad/plantilla.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">41</span>&nbsp; <span class="chapter-title">Nuevo experimento</span></span></a>
+ <span class="menu-text"><span class="chapter-number">51</span>&nbsp; <span class="chapter-title">Nuevo experimento</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reproducibilidad/fuentes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">42</span>&nbsp; <span class="chapter-title">Fuentes y datos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">52</span>&nbsp; <span class="chapter-title">Fuentes y datos</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../reproducibilidad/revision.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">43</span>&nbsp; <span class="chapter-title">Revisión del libro</span></span></a>
+ <span class="menu-text"><span class="chapter-number">53</span>&nbsp; <span class="chapter-title">Revisión del libro</span></span></a>
   </div>
 </li>
       </ul>
@@ -463,23 +457,23 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">En esta página</h2>
    
   <ul>
-  <li><a href="#pregunta-y-diseño" id="toc-pregunta-y-diseño" class="nav-link active" data-scroll-target="#pregunta-y-diseño"><span class="header-section-number">30.1</span> Pregunta y diseño</a></li>
-  <li><a href="#cómo-se-hizo-e04" id="toc-cómo-se-hizo-e04" class="nav-link" data-scroll-target="#cómo-se-hizo-e04"><span class="header-section-number">30.2</span> Cómo se hizo E04</a></li>
-  <li><a href="#qué-significa-cambiar-el-umbral" id="toc-qué-significa-cambiar-el-umbral" class="nav-link" data-scroll-target="#qué-significa-cambiar-el-umbral"><span class="header-section-number">30.3</span> Qué significa cambiar el umbral</a></li>
-  <li><a href="#ejemplo-visual-pareado" id="toc-ejemplo-visual-pareado" class="nav-link" data-scroll-target="#ejemplo-visual-pareado"><span class="header-section-number">30.4</span> Ejemplo visual pareado</a></li>
-  <li><a href="#resultados-a-10-m" id="toc-resultados-a-10-m" class="nav-link" data-scroll-target="#resultados-a-10-m"><span class="header-section-number">30.5</span> Resultados a 10 m</a></li>
-  <li><a href="#diferencias-pareadas-frente-a-050" id="toc-diferencias-pareadas-frente-a-050" class="nav-link" data-scroll-target="#diferencias-pareadas-frente-a-050"><span class="header-section-number">30.6</span> Diferencias pareadas frente a 0,50</a></li>
-  <li><a href="#controles-y-costo" id="toc-controles-y-costo" class="nav-link" data-scroll-target="#controles-y-costo"><span class="header-section-number">30.7</span> Controles y costo</a></li>
-  <li><a href="#decisión-y-siguiente-experimento" id="toc-decisión-y-siguiente-experimento" class="nav-link" data-scroll-target="#decisión-y-siguiente-experimento"><span class="header-section-number">30.8</span> Decisión y siguiente experimento</a></li>
+  <li><a href="#pregunta-y-diseño" id="toc-pregunta-y-diseño" class="nav-link active" data-scroll-target="#pregunta-y-diseño"><span class="header-section-number">39.1</span> Pregunta y diseño</a></li>
+  <li><a href="#cómo-se-hizo-e04" id="toc-cómo-se-hizo-e04" class="nav-link" data-scroll-target="#cómo-se-hizo-e04"><span class="header-section-number">39.2</span> Cómo se hizo E04</a></li>
+  <li><a href="#qué-significa-cambiar-el-umbral" id="toc-qué-significa-cambiar-el-umbral" class="nav-link" data-scroll-target="#qué-significa-cambiar-el-umbral"><span class="header-section-number">39.3</span> Qué significa cambiar el umbral</a></li>
+  <li><a href="#ejemplo-visual-pareado" id="toc-ejemplo-visual-pareado" class="nav-link" data-scroll-target="#ejemplo-visual-pareado"><span class="header-section-number">39.4</span> Ejemplo visual pareado</a></li>
+  <li><a href="#resultados-a-10-m" id="toc-resultados-a-10-m" class="nav-link" data-scroll-target="#resultados-a-10-m"><span class="header-section-number">39.5</span> Resultados a 10 m</a></li>
+  <li><a href="#diferencias-pareadas-frente-a-050" id="toc-diferencias-pareadas-frente-a-050" class="nav-link" data-scroll-target="#diferencias-pareadas-frente-a-050"><span class="header-section-number">39.6</span> Diferencias pareadas frente a 0,50</a></li>
+  <li><a href="#controles-y-costo" id="toc-controles-y-costo" class="nav-link" data-scroll-target="#controles-y-costo"><span class="header-section-number">39.7</span> Controles y costo</a></li>
+  <li><a href="#decisión-y-siguiente-experimento" id="toc-decisión-y-siguiente-experimento" class="nav-link" data-scroll-target="#decisión-y-siguiente-experimento"><span class="header-section-number">39.8</span> Decisión y siguiente experimento</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../experimentacion/optimizacion.html">Optimización en desarrollo</a></li><li class="breadcrumb-item"><a href="../experimentacion/mascaras.html"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Umbral de máscara</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../legacy/index.html">Documentación técnica</a></li><li class="breadcrumb-item"><a href="../experimentacion/mascaras.html"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Umbral de máscara</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Umbral de máscara</span></h1>
+<h1 class="title"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Umbral de máscara</span></h1>
 </div>
 
 
@@ -510,8 +504,8 @@ Estado: ejecutado y evaluado en desarrollo
 <p>Ejecución del <strong>27 de noviembre de 2026</strong>. Se conserva <strong>trails, confianza 0,20 y máscara 0,50</strong> como decisión de E04, posteriormente conservada en E05. No se promueve un cambio de máscara ni se evalúa la reserva propuesta. <code>paths</code> se mantiene como comparador histórico.</p>
 </div>
 </div>
-<section id="pregunta-y-diseño" class="level2" data-number="30.1">
-<h2 data-number="30.1" class="anchored" data-anchor-id="pregunta-y-diseño"><span class="header-section-number">30.1</span> Pregunta y diseño</h2>
+<section id="pregunta-y-diseño" class="level2" data-number="39.1">
+<h2 data-number="39.1" class="anchored" data-anchor-id="pregunta-y-diseño"><span class="header-section-number">39.1</span> Pregunta y diseño</h2>
 <p>¿El umbral de máscara mejora la recuperación sin deteriorar el acuerdo espacial? Se compararon <strong>0,30 / 0,50 / 0,70</strong>, manteniendo el prompt <code>trails</code> preseleccionado en <a href="../experimentacion/prompts.html">E03</a>, confianza de instancia 0,20 y los mismos 84 tiles de desarrollo. Cambia la decisión sobre píxeles de máscara, no el umbral de confianza de las instancias.</p>
 <table class="caption-top table">
 <thead>
@@ -553,8 +547,8 @@ Estado: ejecutado y evaluado en desarrollo
 </table>
 <p>Se ejecutaron inferencias nuevas para 0,30 y 0,70; no se entrenaron pesos. El evaluador recorta en resolución nativa antes de agregar por máximo y calcula distancias exclusivamente con muestras de desarrollo.</p>
 </section>
-<section id="cómo-se-hizo-e04" class="level2" data-number="30.2">
-<h2 data-number="30.2" class="anchored" data-anchor-id="cómo-se-hizo-e04"><span class="header-section-number">30.2</span> Cómo se hizo E04</h2>
+<section id="cómo-se-hizo-e04" class="level2" data-number="39.2">
+<h2 data-number="39.2" class="anchored" data-anchor-id="cómo-se-hizo-e04"><span class="header-section-number">39.2</span> Cómo se hizo E04</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="../images/diagramas/e04-flujo.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Comparación de tres máscaras con los mismos 84 tiles y controles: se generan 0,30 y 0,70, se reutiliza 0,50 y se evalúan sólo en desarrollo."><img src="../images/diagramas/e04-flujo.svg" class="img-fluid figure-img" alt="Comparación de tres máscaras con los mismos 84 tiles y controles: se generan 0,30 y 0,70, se reutiliza 0,50 y se evalúan sólo en desarrollo."></a></p>
@@ -563,8 +557,8 @@ Estado: ejecutado y evaluado en desarrollo
 </div>
 <p><em>Flujo del experimento: las tres variantes reciben la misma evaluación. Sólo 0,30 y 0,70 requieren inferencias nuevas; 0,50 proviene de E03.</em> <a href="../images/diagramas/e04-flujo.html">Ampliar diagrama</a>.</p>
 </section>
-<section id="qué-significa-cambiar-el-umbral" class="level2" data-number="30.3">
-<h2 data-number="30.3" class="anchored" data-anchor-id="qué-significa-cambiar-el-umbral"><span class="header-section-number">30.3</span> Qué significa cambiar el umbral</h2>
+<section id="qué-significa-cambiar-el-umbral" class="level2" data-number="39.3">
+<h2 data-number="39.3" class="anchored" data-anchor-id="qué-significa-cambiar-el-umbral"><span class="header-section-number">39.3</span> Qué significa cambiar el umbral</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="../images/diagramas/e04-umbrales.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Anidamiento conceptual de píxeles: subir el umbral de máscara reduce la superficie conservada, sin representar áreas medidas."><img src="../images/diagramas/e04-umbrales.svg" class="img-fluid figure-img" alt="Anidamiento conceptual de píxeles: subir el umbral de máscara reduce la superficie conservada, sin representar áreas medidas."></a></p>
@@ -574,8 +568,8 @@ Estado: ejecutado y evaluado en desarrollo
 <p><em>Anidamiento conceptual confirmado en las máscaras nativas. Las superficies del dibujo no están a escala ni representan áreas medidas.</em> <a href="../images/diagramas/e04-umbrales.html">Ampliar diagrama</a>.</p>
 <p>El umbral se aplica a la salida de máscara de cada instancia que superó confianza 0,20. Al subirlo se conservan menos píxeles. Después, la unión de instancias y el posproceso producen los ejes utilizados para medir cobertura y concordancia.</p>
 </section>
-<section id="ejemplo-visual-pareado" class="level2" data-number="30.4">
-<h2 data-number="30.4" class="anchored" data-anchor-id="ejemplo-visual-pareado"><span class="header-section-number">30.4</span> Ejemplo visual pareado</h2>
+<section id="ejemplo-visual-pareado" class="level2" data-number="39.4">
+<h2 data-number="39.4" class="anchored" data-anchor-id="ejemplo-visual-pareado"><span class="header-section-number">39.4</span> Ejemplo visual pareado</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="../images/ejemplos/mascaras-pareadas.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Ejemplo real pareado de máscara 0,30/0,50/0,70. Selección diagnóstica por diferencia, no muestra representativa."><img src="../images/ejemplos/mascaras-pareadas.png" class="img-fluid figure-img" alt="Ejemplo real pareado de máscara 0,30/0,50/0,70. Selección diagnóstica por diferencia, no muestra representativa."></a></p>
@@ -584,8 +578,8 @@ Estado: ejecutado y evaluado en desarrollo
 </div>
 <p><a href="../images/ejemplos/mascaras-pareadas.png">Ampliar imagen</a> · <a href="../datos/ejemplos-visuales.json">Procedencia</a>.</p>
 </section>
-<section id="resultados-a-10-m" class="level2" data-number="30.5">
-<h2 data-number="30.5" class="anchored" data-anchor-id="resultados-a-10-m"><span class="header-section-number">30.5</span> Resultados a 10 m</h2>
+<section id="resultados-a-10-m" class="level2" data-number="39.5">
+<h2 data-number="39.5" class="anchored" data-anchor-id="resultados-a-10-m"><span class="header-section-number">39.5</span> Resultados a 10 m</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 13%">
@@ -634,8 +628,8 @@ Estado: ejecutado y evaluado en desarrollo
 </table>
 <p>Los porcentajes corresponden a longitudes, no a caminos contados ni a exactitud por píxel. La referencia es auxiliar e incompleta: longitud sin verificar no significa falsos positivos demostrados. <a href="../datos/e04-comparacion.csv">Tabla completa</a>.</p>
 </section>
-<section id="diferencias-pareadas-frente-a-050" class="level2" data-number="30.6">
-<h2 data-number="30.6" class="anchored" data-anchor-id="diferencias-pareadas-frente-a-050"><span class="header-section-number">30.6</span> Diferencias pareadas frente a 0,50</h2>
+<section id="diferencias-pareadas-frente-a-050" class="level2" data-number="39.6">
+<h2 data-number="39.6" class="anchored" data-anchor-id="diferencias-pareadas-frente-a-050"><span class="header-section-number">39.6</span> Diferencias pareadas frente a 0,50</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -669,8 +663,8 @@ Estado: ejecutado y evaluado en desarrollo
 <p>Se remuestrearon los mismos <strong>47 bloques de 500 m</strong>, 1000 veces, con semilla 42. Estos intervalos son exploratorios y condicionales al dominio y GT actuales; no incorporan incertidumbre de anotación ni corrigen comparaciones múltiples.</p>
 <p>Con 0,30, el pequeño aumento de recuperación no alcanza el margen práctico de +3 pp y está acompañado por una pérdida amplia de concordancia. Con 0,70 se gana concordancia a costa de recuperación; su IC de cambio de F1 incluye cero y no demuestra mejora bajo este procedimiento.</p>
 </section>
-<section id="controles-y-costo" class="level2" data-number="30.7">
-<h2 data-number="30.7" class="anchored" data-anchor-id="controles-y-costo"><span class="header-section-number">30.7</span> Controles y costo</h2>
+<section id="controles-y-costo" class="level2" data-number="39.7">
+<h2 data-number="39.7" class="anchored" data-anchor-id="controles-y-costo"><span class="header-section-number">39.7</span> Controles y costo</h2>
 <p>El control nativo encontró <strong>cero violaciones de anidamiento en los 84 tiles</strong>: 0,70 está contenida en 0,50, y 0,50 en 0,30, con grilla y NoData idénticos. El control precede al cierre y la esqueletización; no implica anidamiento de los ejes procesados.</p>
 <table class="caption-top table">
 <thead>
@@ -704,8 +698,8 @@ Estado: ejecutado y evaluado en desarrollo
 </table>
 <p>Son mediciones únicas por configuración; no incluyen el resto de evaluación y análisis. El tiempo de E03 comprendía cuatro prompts y no es un benchmark equivalente. El área propuesta cambia fuertemente, pero no representa superficie real de caminos validada ni un aumento proporcional de rutas recuperadas.</p>
 </section>
-<section id="decisión-y-siguiente-experimento" class="level2" data-number="30.8">
-<h2 data-number="30.8" class="anchored" data-anchor-id="decisión-y-siguiente-experimento"><span class="header-section-number">30.8</span> Decisión y siguiente experimento</h2>
+<section id="decisión-y-siguiente-experimento" class="level2" data-number="39.8">
+<h2 data-number="39.8" class="anchored" data-anchor-id="decisión-y-siguiente-experimento"><span class="header-section-number">39.8</span> Decisión y siguiente experimento</h2>
 <p><strong>Conservar máscara 0,50</strong> con <code>trails</code> y confianza 0,20. Se descarta 0,30 como reemplazo bajo la configuración probada. El nivel 0,70 se conserva para estudiar interacciones en E05, sin reemplazar la base provisional. La promoción científica continúa condicionada a precisión revisada y control de conexiones correctas.</p>
 <p>La continuación, <a href="../experimentacion/interaccion.html">E05: confianza × máscara</a>, ya está evaluada y conserva la misma configuración. <a href="../experimentacion/resolucion.html">E06: resolución de ejes</a> también está evaluado; mantiene 2 m. E07 ya evaluó limpieza a resolución fija y conservó cierre 1/mínimo 20 m. La revisión experta de clases, visibilidad, RGB y referencia sigue pendiente; E04 no completa E01/E02 ni constituye validación final independiente.</p>
 <p><strong>Fuentes:</strong> <a href="../fuentes/e04-mascaras.md">método E04</a>, <a href="../fuentes/e04-decision.md">decisión registrada</a>, <a href="../datos/e04-comparacion.json">resultados JSON</a>, <a href="../datos/e04-pareada.json">IC pareados</a> y <a href="../datos/e04-anidamiento.json">anidamiento</a>. Originales: <code>E04_mascaras_v1</code>, <code>E04_analisis_v1</code> y <code>E04_decision_v1</code> de la campaña <code>zona_eval_20261126_v1</code>.</p>
@@ -714,6 +708,46 @@ Estado: ejecutado y evaluado en desarrollo
 </section>
 
 </main> <!-- /main -->
+<script>
+// Quarto admite un solo nivel de partes. Agrupar sus enlaces sin duplicarlos.
+(() => {
+  const link = document.querySelector('#quarto-sidebar a.sidebar-link[href$="legacy/index.html"]');
+  const list = link?.closest("li")?.querySelector("ul.sidebar-section");
+  if (!list) return;
+  const starts = {
+    "materiales/index.html": "Datos y territorio",
+    "metodos/index.html": "Métodos",
+    "evaluacion/index.html": "Referencia y evaluación",
+    "diseno/index.html": "Diseño",
+    "experimentacion/index.html": "Exploración inicial",
+    "experimentacion/optimizacion.html": "Optimización",
+    "resultados/index.html": "Decisiones y pendientes",
+    "reproducibilidad/index.html": "Registro y fuentes"
+  };
+  let group;
+  for (const item of Array.from(list.children)) {
+    const anchor = item.querySelector("a.sidebar-link");
+    if (!anchor) continue;
+    const path = new URL(anchor.href).pathname.split("/").slice(-2).join("/");
+    if (starts[path]) {
+      const wrapper = document.createElement("li");
+      wrapper.className = "archivo-grupo";
+      const panel = document.createElement("details");
+      const label = document.createElement("summary");
+      label.textContent = starts[path];
+      group = document.createElement("ul");
+      group.className = "list-unstyled";
+      panel.append(label, group);
+      wrapper.append(panel);
+      list.insertBefore(wrapper, item);
+    }
+    if (group) {
+      group.append(item);
+      if (anchor.classList.contains("active")) group.parentElement.open = true;
+    }
+  }
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1121,12 +1155,12 @@ Estado: ejecutado y evaluado en desarrollo
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../experimentacion/prompts.html" class="pagination-link" aria-label="Prompts">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Prompts</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Prompts</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="../experimentacion/interaccion.html" class="pagination-link" aria-label="Interacción">
-        <span class="nav-page-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Interacción</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Interacción</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

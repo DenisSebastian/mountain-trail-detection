@@ -28,3 +28,19 @@ figure img { object-fit: contain; }
 .figure-caption { line-height: 1.5; color: #465660; }
 .table { line-height: 1.45; }
 .table caption { text-align: left; }
+
+/* Navegación temática de la documentación técnica. */
+#quarto-sidebar .archivo-grupo summary {
+  color: var(--cen-azul);
+  font-size: 14px;
+  font-weight: 600;
+  padding: .38rem 0;
+  cursor: pointer;
+}
+#quarto-sidebar .archivo-grupo summary:hover { text-decoration: underline; }
+#quarto-sidebar .archivo-grupo ul {
+  border-left: 1px solid #bcd2da;
+  margin: 0 0 .45rem .2rem;
+  padding-left: .65rem;
+}
+#quarto-sidebar .sidebar-section .chapter-number { display: none; }

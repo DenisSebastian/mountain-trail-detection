@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 280" role="img" aria-labelledby="title desc">
+<title id="title">Jaccard global de las máscaras de trails y paths</title>
+<desc id="desc">Las dos máscaras coincidentes tienen el mayor porcentaje, muy cerca de trails.</desc>
+<rect width="820" height="280" fill="white"/>
+<g font-family="Arial, sans-serif" font-size="17" fill="#143b62">
+<text x="12" y="25" font-weight="bold">Máscara</text>
+<text x="177" y="25" font-weight="bold">Jaccard global · corredor supuesto de 4 m</text>
+<path d="M177 41V239" stroke="#d6e3e9"/><text x="177" y="263" text-anchor="middle" fill="#465660">0 %</text>
+<path d="M277 41V239" stroke="#d6e3e9"/><text x="277" y="263" text-anchor="middle" fill="#465660">5 %</text>
+<path d="M377 41V239" stroke="#d6e3e9"/><text x="377" y="263" text-anchor="middle" fill="#465660">10 %</text>
+<path d="M477 41V239" stroke="#d6e3e9"/><text x="477" y="263" text-anchor="middle" fill="#465660">15 %</text>
+<path d="M577 41V239" stroke="#d6e3e9"/><text x="577" y="263" text-anchor="middle" fill="#465660">20 %</text>
+<path d="M677 41V239" stroke="#d6e3e9"/><text x="677" y="263" text-anchor="middle" fill="#465660">25 %</text>
+<text x="12" y="70">Ambos (AND)</text><rect x="177" y="52" width="451.491" height="24" fill="#007970"/>
+<text x="792" y="70" text-anchor="end" font-weight="bold">22,57 %</text>
+<text x="12" y="120">trails</text><rect x="177" y="102" width="447.914" height="24" fill="#28577c"/>
+<text x="792" y="120" text-anchor="end" font-weight="bold">22,40 %</text>
+<text x="12" y="170">paths</text><rect x="177" y="152" width="343.417" height="24" fill="#537694"/>
+<text x="792" y="170" text-anchor="end" font-weight="bold">17,17 %</text>
+<text x="12" y="220">Cualquiera (OR)</text><rect x="177" y="202" width="342.398" height="24" fill="#537694"/>
+<text x="792" y="220" text-anchor="end" font-weight="bold">17,12 %</text>
+</g></svg>

@@ -1,0 +1,160 @@
+"""Solape de máscaras de desarrollo v1. No lee reserva ni vuelve a inferir."""
+from pathlib import Path
+import argparse
+import csv
+import hashlib
+import json
+import shutil
+
+import numpy as np
+import rasterio
+from rasterio.features import rasterize
+import shapely
+import pyogrio
+from pyogrio.raw import read
+
+ROOT = Path(__file__).resolve().parents[1]
+CAMPAIGN = ROOT / 'outputs/optimizacion/zona_eval_20261126_v1'
+DEV = CAMPAIGN / 'desarrollo_v1'
+PRIMARY = ('trails', 'paths')
+WIDTHS = (4, 2, 8)
+SEED = 20261215
+
+
+def variants():
+    for prompt in (*PRIMARY, 'dirt_road', 'footpath'):
+        yield prompt, 20, 50, 'OR', CAMPAIGN / 'E03_prompts_validacion_v2' / prompt / 'mascara_desarrollo.tif'
+    for mask in (30, 70):
+        yield 'trails', 20, mask, 'OR', CAMPAIGN / f'E04_mascaras_v1/evaluacion_{mask:03d}/mascara_desarrollo.tif'
+    for conf in (10, 35):
+        for mask in (30, 50, 70):
+            yield 'trails', conf, mask, 'OR', CAMPAIGN / f'E05_interaccion_v1/evaluacion/c{conf:03d}_m{mask:03d}/mascara_desarrollo.tif'
+    for rule in ('centro', 'mayoria'):
+        yield 'trails', 20, 50, rule, CAMPAIGN / f'cierre_v1/E12/mascaras/{rule}.tif'
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def check_source(path):
+    expected = json.loads((path.parent / 'integridad.json').read_text())[path.name]
+    if sha(path) != expected:
+        raise ValueError(f'Cambió la fuente {path}')
+    return expected
+
+
+def read_mask(path, grid, valid):
+    with rasterio.open(path) as src:
+        if (src.shape, src.transform, src.crs, src.count, src.nodata) != grid:
+            raise ValueError(f'Grilla incompatible en {path}')
+        raw = src.read(1)
+        if not np.array_equal(src.read_masks(1) > 0, valid) or not np.array_equal(raw != 255, valid):
+            raise ValueError(f'Dominio distinto en {path}')
+        if raw.dtype != np.uint8 or np.any((raw > 1) & valid):
+            raise ValueError(f'Máscara no binaria en {path}')
+        return raw == 1
+
+
+def counts(p, r):
+    pred, ref = int(p.sum()), int(r.sum())
+    cross = int(np.count_nonzero(p & r))
+    union = pred + ref - cross
+    if not union:
+        raise ValueError('Unión vacía')
+    return dict(pred_px=pred, ref_px=ref, interseccion_px=cross, union_px=union,
+                solo_pred_px=pred-cross, solo_ref_px=ref-cross, jaccard=cross/union,
+                dice=2*cross/(ref+pred))
+
+
+def paired(layers, valid):
+    # Bloques de 500 m desde la esquina NO de la grilla. Mismo muestreo en ambos.
+    blocks = []
+    for i in range(0, valid.shape[0], 1000):
+        for j in range(0, valid.shape[1], 1000):
+            w = np.s_[i:i+1000, j:j+1000]
+            if valid[w].any():
+                blocks.append([(np.sum(a[w] == 3), np.sum((a[w] > 0) & valid[w])) for a in layers])
+    totals = np.array(blocks, dtype=np.int64)
+    idx = np.random.default_rng(SEED).integers(len(blocks), size=(5000, len(blocks)))
+    b = totals[idx].sum(axis=1)
+    b = b[(b[:, :, 1] > 0).all(axis=1)]
+    score = b[:, :, 0] / b[:, :, 1]
+    return dict(bloques_validos=len(blocks), lado_m=500, origen='NO de dominio.tif',
+                semilla=SEED, replicas=5000, replicas_con_union=len(b),
+                percentiles_2_5_97_5_trails_menos_paths_pp=np.percentile(
+                    100*(score[:, 0]-score[:, 1]), [2.5, 97.5]).tolist())
+
+
+def run(out):
+    inputs = [DEV / 'dominio.tif', DEV / 'base_mosaic.tif',
+              CAMPAIGN / 'cierre_v1/E12/mascaras/OR.tif',
+              *(DEV / f'referencia.{s}' for s in ('shp', 'shx', 'dbf', 'prj')),
+              *(v[-1] for v in variants())]
+    hashes = {str(p.relative_to(CAMPAIGN)): check_source(p) for p in inputs}
+    with rasterio.open(inputs[0]) as d:
+        grid = d.shape, d.transform, d.crs, d.count, d.nodata
+        if d.crs.to_epsg() != 32719 or tuple(d.transform)[:2] != (.5, 0) or tuple(d.transform)[3:5] != (0, -.5) or d.nodata != 255:
+            raise ValueError('Dominio de desarrollo inesperado')
+        valid = d.read_masks(1) > 0
+        profile = d.profile.copy()
+    meta, _, geom, _ = read(DEV / 'referencia.shp')
+    if meta['crs'] != grid[2].to_string():
+        raise ValueError('CRS de la referencia')
+    lines = shapely.from_wkb(geom)
+    if not shapely.is_valid(lines).all():
+        raise ValueError('Geometría inválida')
+    out.mkdir(parents=True, exist_ok=False)
+    refs, layers, rows = {}, [], []
+    for width in WIDTHS:
+        buffers = shapely.buffer(lines, width / 2, quad_segs=16, cap_style='round', join_style='round')
+        ref = rasterize([(g, 1) for g in buffers], out_shape=grid[0], transform=grid[1],
+                        all_touched=False, dtype='uint8').astype(bool) & valid
+        refs[width] = ref
+        with rasterio.open(out / f'corredor_{width}m.tif', 'w', **profile) as dst:
+            dst.write(np.where(valid, ref, 255).astype('uint8'), 1)
+    if (refs[2] & ~refs[4]).any() or (refs[4] & ~refs[8]).any():
+        raise ValueError('Corredores no anidados')
+    n_valid = int(valid.sum())
+    for k, (prompt, conf, mask, rule, path) in enumerate(variants()):
+        pred = read_mask(path, grid, valid)
+        if k < 2:
+            if not np.array_equal(pred, read_mask(inputs[2-k], grid, valid)):
+                raise ValueError(f'Diferencia con el candidato fijado {prompt}')
+            layer = refs[4].astype('uint8') + 2*pred.astype('uint8')
+            layer[~valid] = 255
+            layers.append(layer)
+            with rasterio.open(out / f'cruce_{prompt}.tif', 'w', **profile) as dst:
+                dst.write(layer, 1)
+        for width, ref in refs.items():
+            rows.append(dict(prompt=prompt.replace('_', ' '), confianza=conf/100, mascara=mask/100,
+                             fusion=rule, ancho_m=width, fijada=int(k < 2), validos_px=n_valid,
+                             **counts(pred, ref), origen=str(path.relative_to(CAMPAIGN))))
+    with (out / 'global.csv').open('w', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    info = dict(version='interseccion_desarrollo_v1', fecha='2026-12-15',
+                origen=str(CAMPAIGN.relative_to(ROOT)), reserva_evaluada=False,
+                referencia='Ejes GNSS y OSM de desarrollo, sin revisión exhaustiva',
+                decision='Máximo Jaccard global entre las dos configuraciones fijadas en E15. Descriptivo.',
+                anchos_totales_m=list(WIDTHS), principal_m=4, rasterizacion='Centro de celda, extremos redondos',
+                clases={'0':'ninguno','1':'solo corredor','2':'solo SAM','3':'ambos','255':'excluido'},
+                crs=grid[2].to_string(), forma=list(grid[0]), transformacion=list(grid[1])[:6],
+                celdas_validas=n_valid, area_valida_m2=n_valid*.25,
+                bootstrap_pareado_4m=paired(layers, valid), sha256_entradas=hashes,
+                entorno={m.__name__: m.__version__ for m in (np, rasterio, shapely, pyogrio)},
+                gdal=rasterio.__gdal_version__, sha256_codigo=sha(Path(__file__)),
+                sha256_salidas={f.name:sha(f) for f in sorted(out.iterdir()) if f.is_file()})
+    (out / 'protocolo.json').write_text(json.dumps(info, ensure_ascii=False, indent=2)+'\n')
+    shutil.copyfile(__file__, out / 'interseccion_desarrollo.py')
+    print(info['bootstrap_pareado_4m'])
+    for row in sorted(rows, key=lambda r: -r['jaccard']):
+        if row['ancho_m'] == 4 or row['fijada']:
+            print(*list(row.values())[:6], round(row['jaccard']*100, 4))
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--salida', type=Path, default=ROOT / 'outputs/interseccion_desarrollo_v1')
+    run(parser.parse_args().salida)

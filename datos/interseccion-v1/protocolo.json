@@ -1,0 +1,88 @@
+{
+  "version": "interseccion_desarrollo_v1",
+  "fecha": "2026-12-15",
+  "origen": "outputs/optimizacion/zona_eval_20261126_v1",
+  "reserva_evaluada": false,
+  "referencia": "Ejes GNSS y OSM de desarrollo, sin revisión exhaustiva",
+  "decision": "Máximo Jaccard global entre las dos configuraciones fijadas en E15. Descriptivo.",
+  "anchos_totales_m": [
+    4,
+    2,
+    8
+  ],
+  "principal_m": 4,
+  "rasterizacion": "Centro de celda, extremos redondos",
+  "clases": {
+    "0": "ninguno",
+    "1": "solo corredor",
+    "2": "solo SAM",
+    "3": "ambos",
+    "255": "excluido"
+  },
+  "crs": "EPSG:32719",
+  "forma": [
+    8769,
+    7332
+  ],
+  "transformacion": [
+    0.5,
+    0.0,
+    360645.0,
+    0.0,
+    -0.5,
+    6315879.5
+  ],
+  "celdas_validas": 47417600,
+  "area_valida_m2": 11854400.0,
+  "bootstrap_pareado_4m": {
+    "bloques_validos": 62,
+    "lado_m": 500,
+    "origen": "NO de dominio.tif",
+    "semilla": 20261215,
+    "replicas": 5000,
+    "replicas_con_union": 5000,
+    "percentiles_2_5_97_5_trails_menos_paths_pp": [
+      2.023437909847345,
+      8.833239948281348
+    ]
+  },
+  "sha256_entradas": {
+    "desarrollo_v1/dominio.tif": "cfc41fd15ddf9550c89fd5debc771014c55e7f3aaab88a1158b3b557af92d5e1",
+    "desarrollo_v1/base_mosaic.tif": "b5c6f2d1678b428897a1681aaeaf0bc2cc390c9471b75e9e86bd1c2d14fd2484",
+    "cierre_v1/E12/mascaras/OR.tif": "9e721d9554933ef7af1dfc9ba5f973759588290c4de75c44fe6f7b5c8951538c",
+    "desarrollo_v1/referencia.shp": "ab0ce1382b6c7a04ad29e1e3896a45b161c8d2a8284f5041c730e0e4a7a9a0c0",
+    "desarrollo_v1/referencia.shx": "9dc2eeefe92bc33a60a09b2dd4617f99efcda9cfdd1cd12b8df1843f27f5b77e",
+    "desarrollo_v1/referencia.dbf": "0a16dd89f083e2720ca3f50e2b8063e6f5602f3edf3d1899bcfee0cfe111188c",
+    "desarrollo_v1/referencia.prj": "f483310289839d4ac0abcdc3a974d7c1c374e072433ea1f3aca6617282250c04",
+    "E03_prompts_validacion_v2/trails/mascara_desarrollo.tif": "9e721d9554933ef7af1dfc9ba5f973759588290c4de75c44fe6f7b5c8951538c",
+    "E03_prompts_validacion_v2/paths/mascara_desarrollo.tif": "9a96750f01af5d0d441fa43e30de30c27316a13cf04c24a905d03575d91c8f19",
+    "E03_prompts_validacion_v2/dirt_road/mascara_desarrollo.tif": "c3538c37a4bd98d566464dc8fb093fadda38482d1da12704aea5aed21afba70f",
+    "E03_prompts_validacion_v2/footpath/mascara_desarrollo.tif": "a1e115c8d7f856e444b820ece09ad3ff1188ff6afba5d06a5b955275abc78070",
+    "E04_mascaras_v1/evaluacion_030/mascara_desarrollo.tif": "c0d40a0ef4cef8a75f2f259021c294034d444a2ff48eb347c9fb4bc1abec5f54",
+    "E04_mascaras_v1/evaluacion_070/mascara_desarrollo.tif": "a8f05d3280184c3b3681d9ef8a5d8136b2012a8ec39bc5140ccf7b78f27d28d2",
+    "E05_interaccion_v1/evaluacion/c010_m030/mascara_desarrollo.tif": "416f72bfd58c12b150bbb309280c762ab43e301d4416196e66a1cc6529b53dfc",
+    "E05_interaccion_v1/evaluacion/c010_m050/mascara_desarrollo.tif": "3a253a4ef83a60031d5334c3ff99c3ee23e29ede56acebe4da321088b991f1cd",
+    "E05_interaccion_v1/evaluacion/c010_m070/mascara_desarrollo.tif": "fd9566f051bf058fb2d3027045073e79f9ede3e6351a17e77dff44fecceadafb",
+    "E05_interaccion_v1/evaluacion/c035_m030/mascara_desarrollo.tif": "a3e4d3e387dd8a61ed840df1afb7aade9f5da2bb31f9bb5a8d19a20af3747e3f",
+    "E05_interaccion_v1/evaluacion/c035_m050/mascara_desarrollo.tif": "6253d7c33d4638050405b7bca4e10829b99dae2cc63d500947b6ac5aedb24cf0",
+    "E05_interaccion_v1/evaluacion/c035_m070/mascara_desarrollo.tif": "f1850035491bd077d276f6e25fad446f84d7f5b432cd198c9e905f154b78fadd",
+    "cierre_v1/E12/mascaras/centro.tif": "f283363dc6f05d3f30ceccd4ed99eb5c5ec4a77c149cb25010019b9839fe0770",
+    "cierre_v1/E12/mascaras/mayoria.tif": "63916f08dedc4671b57f1a2a8d370be112590e37a3e27a5b4bc76b40d635d5c0"
+  },
+  "entorno": {
+    "numpy": "2.5.4",
+    "rasterio": "1.5.2",
+    "shapely": "2.2.0",
+    "pyogrio": "0.13.0"
+  },
+  "gdal": "3.12.2",
+  "sha256_codigo": "2bbd2bc6b06f98e597bfd0ed1afa80df8f342c0cd039aa28f9fd2eb66cbd1a94",
+  "sha256_salidas": {
+    "corredor_2m.tif": "9a949c6c4ea1c4525b6bae952615c354de8af5b16074f2c89be9461c40cad1c5",
+    "corredor_4m.tif": "094243716af095f74a70dcddc4abe5b69374cc2424adbc9dca6ce38992ff2ca8",
+    "corredor_8m.tif": "ab2651849e7fbb7c9c35dcb3034180cc98f33dc8c1294eae02a269310e62ba40",
+    "cruce_paths.tif": "953799e877989b3924f8ea35a52f49e3b0a09ebcbb16858104f0d5d0a4c35ab7",
+    "cruce_trails.tif": "1500a3d0f762a40dffad4dd9837693507d53d856a796554067d5ed43fd571ef2",
+    "global.csv": "dc5cb9f008ab5fe2378de82da3cbdeb75aaab1b36624e797df59868f49363d10"
+  }
+}
