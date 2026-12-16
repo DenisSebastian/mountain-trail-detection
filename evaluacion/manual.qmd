@@ -1,0 +1,66 @@
+# Guía de anotación y versiones de la referencia
+
+**Protocolo E01 · Versión 1.2 · 16 de diciembre de 2026.** Aplicar las [cuatro clases de ruta](gt.qmd#clases) antes de comparar las predicciones. La referencia auxiliar anterior se documenta al final de esta página.
+
+[Descargar plantilla global para QGIS](../plantillas/referencia-global-v1.gpkg) · [Volver a Estado actual](../estado.qmd)
+
+## Cómo construir la referencia {#anotacion}
+
+1. **Conservar el límite de desarrollo** incluido en la plantilla. Abarca 11,8544 km² y coincide celda por celda con el dominio del [ensayo global](interseccion-detalle.qmd#compuesto). La reserva queda fuera.
+2. **Digitalizar desde cero sobre la imagen.** Mantener ocultos SAM, GNSS y OpenStreetMap. Dibujar el eje central y el polígono hasta los bordes observables. Dividir los tramos cuando cambie su clase o visibilidad. Revisar también el fondo y guardar esta primera versión.
+3. **Contrastar con GNSS y cartografía.** Registrar fuente, fecha, coincidencias y discrepancias en una copia nueva. Un registro de uso bajo el bosque puede aportar evidencia de una ruta oculta. No prolongar por él el polígono visible.
+4. **Cerrar la revisión antes de comparar.** Documentar quién revisó, qué cambió y por qué. Conservar las dos versiones. Fijar superficies, fondo, exclusiones y candidatos antes de consultar las predicciones.
+
+## Qué entra en Jaccard {#superficies}
+
+| Situación | Tratamiento |
+|---|---|
+| Ruta de cualquiera de las cuatro clases con bordes visibles | Dibujar polígono y eje. La superficie observada es la referencia positiva. |
+| Eje visible con bordes inciertos | Conservar el eje y excluir del cruce la zona de ancho dudoso. |
+| Tramo oculto, ambiguo o de fecha incompatible | Registrar la evidencia por separado y excluir su área incierta de ambos rásteres. |
+| Fondo revisado sin rutas objetivo | Mantenerlo en la evaluación. Si SAM marca una ruta, esa superficie aumenta la unión. |
+| Sin datos o sin revisar | Excluir del cálculo y documentar la superficie excluida. |
+
+**Jaccard global.** Rasterizar los polígonos en la grilla de desarrollo de 0,5 × 0,5 m. Usar el centro de cada celda para asignar la superficie y aplicar las mismas exclusiones a la referencia y a las predicciones. Dividir el total de celdas de la intersección por el de la unión para cada máscara (`trails`, `paths`, AND y OR). Si la unión queda vacía, el resultado es indeterminado. Informar el área evaluable y el área excluida.
+
+**¿Detecta `trails` los accesos pavimentados?** Es una hipótesis pendiente. Una vez cerrada la referencia, revisar qué partes de esos polígonos cubren `trails` y `paths`. Mantener Jaccard global como indicador principal. La respuesta de SAM no determina qué vías entran en la referencia.
+
+La [comparación de desarrollo](interseccion-detalle.qmd) usó un corredor supuesto de 4 m. La nueva validación requiere polígonos observados y aún no tiene resultados. Las [métricas de ejes](metricas.qmd) y la revisión de conectividad se mantienen aparte.
+
+## Cómo llenar la plantilla en QGIS
+
+Trabajar en una copia. Las cuatro capas espaciales usan EPSG:32719, con coordenadas en metros. Completar `autor`, `fecha`, `version` y `notas` en cada registro. Usar identificadores estables de tramo.
+
+| Capa o tabla | Qué registrar |
+|---|---|
+| `dominio` | Límite precargado de desarrollo. Conservar `dominio_id`, `fuente` y `area_m2`. Cambiar `revision_fondo` de `pendiente` a `completa` tras la revisión. |
+| `ejes` | Una línea por `tramo_id`, con clase, visibilidad y posibilidad de delimitar el ancho. Para la cuarta clase, escribir `camino_pavimentado_acceso` en `clase` y el destino en `notas`. |
+| `superficies` | Polígonos de ancho observado enlazados con el eje por `tramo_id`. |
+| `exclusiones` | Polígonos que se omiten en ambos mapas y motivo de cada exclusión. |
+| `evidencias` | Una fila por fuente y tramo. Registrar la referencia original, fecha, compatibilidad temporal y decisión. Una evidencia sin geometría fiable puede conservarse aquí sin inventar un eje. |
+
+Al completar la revisión, el fondo es el área restante del dominio tras retirar exclusiones y superficies positivas. La plantilla contiene solo el límite. Las anotaciones y evidencias están vacías. [Código de creación](../fuentes/plantilla_global.py.txt).
+
+## Alcance de la revisión
+
+La comparación manual servirá para elegir entre las máscaras de desarrollo. Habrá que verificar el procedimiento de rasterización y exclusión antes de puntuar. El [evaluador lineal E16](../trabajo-futuro/index.qmd) tiene su propia plantilla y requiere revisar toda la [reserva](espacial.qmd) en una etapa posterior.
+
+**Origen del protocolo.** E01 v1.2 conserva los acuerdos 1C ampliado, 2C, 3C, 4C y 5C. La evaluación global de desarrollo reemplaza la opción 6B de la [versión anterior](../registro/cronologia.qmd#global-e01).
+
+## Evolución de la referencia
+
+| Versión / estrategia | Estado | Uso legítimo |
+|---|---|---|
+| Eje GNSS inicial | Construido automáticamente | Diagnóstico histórico del box-test |
+| GT combinado OSM+GNSS | Construido en zona_eval | Seguimiento y ajuste exploratorios |
+| Anotación experta de desarrollo | Pendiente | Comparación global de máscaras con el mismo fondo revisado |
+| GT de polígonos y fondo | Pendiente | Segmentación de superficie |
+| Grafo GT revisado y nodificado | Pendiente | Topología y rutas conectadas |
+
+## Construcción combinada disponible
+
+El archivo `outputs/gt_lineas/gt_lineas.gpkg`, capa `gt_lineas`, contiene **512 tramos y 68,184 km** en EPSG:32719. GNSS aporta 149 tramos y 45,554 km; OSM, 363 tramos y 22,630 km. Se recortó al polígono, se priorizó GNSS y se eliminaron solapes exactos. No hubo snapping, buffers ni filtro de clases OSM.
+
+La auditoría de campaña comprobó equivalencia geométrica y de atributos entre GPKG y Shapefile. Que dos formatos sean equivalentes verifica integridad de exportación; no demuestra corrección de terreno.
+
+**Fuentes del antecedente auxiliar.** [Resumen efectivo](../datos/gt-combinado.json) · [Estrategia inicial](../fuentes/gt-estrategia.md) · [Plan de desarrollo](../fuentes/plan-transferencia-20261202.md).

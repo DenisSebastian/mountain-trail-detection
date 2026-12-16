@@ -1,6 +1,8 @@
 # Evaluación
 
-## Qué se compara
+Para escoger una máscara, consultar la [intersección ráster con Jaccard](interseccion.qmd). Para estudiar omisiones, distancias y continuidad, seguir el análisis de ejes que se describe a continuación.
+
+## Cómo se comparan los ejes
 
 Se compara longitud de una referencia auxiliar con longitud de ejes predichos dentro de un dominio común. La calidad medida corresponde a la combinación de inferencia y posprocesamiento declarados, no únicamente al checkpoint de SAM.
 
@@ -12,7 +14,7 @@ Se compara longitud de una referencia auxiliar con longitud de ejes predichos de
 
 | Página | Pregunta |
 |---|---|
-| [Referencia y límites](gt.qmd) | ¿Qué representa el GT y qué puede omitir? |
+| [Referencia y validación](gt.qmd) | ¿Qué rutas incluimos y cómo anotamos el dominio completo? |
 | [Separación espacial](espacial.qmd) | ¿Qué territorio participa y qué se reserva? |
 | [Protocolo](protocolo.qmd) | ¿Qué se mantiene común entre variantes? |
 | [Métricas](metricas.qmd) | ¿Qué denominador usa cada indicador? |

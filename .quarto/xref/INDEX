@@ -205,5 +205,17 @@
   },
   "experimentacion/ablaciones.qmd": {
     "ablaciones.html": "073e35e1"
+  },
+  "evaluacion/interseccion.qmd": {
+    "interseccion.html": "2b319226"
+  },
+  "legacy/index.qmd": {
+    "index.html": "5d8ad80c"
+  },
+  "evaluacion/manual.qmd": {
+    "manual.html": "d1f334a4"
+  },
+  "evaluacion/interseccion-detalle.qmd": {
+    "interseccion-detalle.html": "26b8b7f6"
   }
 }

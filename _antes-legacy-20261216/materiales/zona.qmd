@@ -1,0 +1,66 @@
+# Área de estudio y unidades espaciales
+
+Las unidades espaciales cumplen funciones distintas: las cuencas son candidatas territoriales, box-test es el recorte de trabajo y zona_eval delimita la comparación. Dentro de esta última se separan los sectores de desarrollo, reserva y exclusión.
+
+## Relación espacial entre coberturas
+
+![Cuencas candidatas ZPEC, rectángulo del raster fuente, box-test y zona_eval en geometrías reales.](../images/materiales/mapas/zona.png){fig-alt="Cuencas candidatas ZPEC, rectángulo del raster fuente, box-test y zona_eval en geometrías reales."}
+
+[Ampliar mapa](../images/materiales/mapas/zona.png) · [Abrir visor con este material](../images/materiales/mapas/visor.html?material=zona).
+
+### Cómo interpretarlo
+
+Este mapa usa una escala territorial más amplia que los de imagen, GNSS y OSM. La barra representa 10 km; los ejes siguen en kilómetros UTM 19S. Los colores de cuenca distinguen categorías ZPEC, no un orden de preferencia o calidad.
+
+El marco gris es la extensión rectangular del raster original. Su interior no garantiza cobertura de píxeles válidos. El contorno negro muestra box-test y el azul, zona_eval. Esta relación ayuda a separar áreas candidatas, cobertura de insumos y dominio efectivamente estudiado.
+
+El visor interactivo comienza en box-test para superponer los materiales y permite activar desarrollo, reserva propuesta y separación. El [mapa de particiones](../evaluacion/espacial.qmd) explica su detalle y sus limitaciones; no confundir una reserva geométrica con validación experta completada.
+
+<details>
+<summary>Código y reproducción de este mapa</summary>
+
+Desde la raíz del proyecto, con el entorno existente:
+
+```bash
+python/.venv/bin/python book-montain/herramientas/mapas_materiales.py --material zona
+```
+
+Fragmento de lectura de la fuente:
+
+```python
+from pyogrio.raw import read
+
+cuencas = read("insumos/cuencas/cuencas_zpec.gpkg",
+               layer="cuencas", columns=["ZPEC"], force_2d=True)
+zona = read("insumos/shapes/zona_eval.shp", columns=[], force_2d=True)
+# El generador reproyecta zona_eval desde EPSG:4326 a EPSG:32719.
+# La extensión de Pléiades se lee del raster original, no se estima a ojo.
+```
+
+[Ver código completo](../fuentes/mapas_materiales.py.txt) · [Parámetros y procedencia](../datos/mapas-materiales.json).
+
+</details>
+
+| Unidad | Función | Magnitud documentada |
+|---|---|---|
+| Cuencas ZPEC | Candidatas para selección territorial | Cinco clases preparadas mediante `R/get_cuencas.R` |
+| box-test | Recorte y experimentos históricos | Aproximadamente 10 × 8 km de extensión rectangular |
+| zona_eval | Comparación actual OSM+GNSS | Aproximadamente 17,89 km² geométricos |
+| Tile de 1008 px | Unidad de inferencia | 504 m de lado en la grilla de 0,5 m del archivo |
+| Selección zona_eval | Ventanas que aportan predicción | 130 tiles; se solapan |
+| Bloque histórico | Asignación ajuste/prueba | 2000 m; semilla fija |
+| Bloque bootstrap | Incertidumbre espacial | 500 m |
+
+La zona original está en EPSG:4326 y el ejecutor la transforma en memoria a EPSG:32719 para medir e intersectar. Área geométrica, área válida raster y suma de áreas de tiles son magnitudes diferentes. Las ventanas solapadas no son réplicas espaciales independientes.
+
+
+## Desarrollo y reserva
+
+::: {.callout-note}
+## Desarrollo, reserva y separación
+**Desarrollo:** sector usado para comparar parámetros (84 tiles). **Reserva propuesta:** sector apartado de esas comparaciones para una evaluación posterior (36 tiles); aún requiere anotación y revisión. **Separación:** superficie excluida para evitar que las huellas de ambos grupos compartan área. Son funciones experimentales, no clases de terreno ni áreas protegidas. La reserva local tiene exploración previa y no equivale a una prueba externa independiente. [Regla y mapa](../evaluacion/espacial.qmd).
+:::
+
+La partición geométrica ya separa 11,854 km² de desarrollo (84 tiles), 4,473 km² de reserva propuesta (36 tiles) y 1,564 km² excluidos. Las huellas actuales no comparten superficie; un nuevo teselado exige otra auditoría. Falta revisar representación y anotación. La campaña de prompts, umbrales y resolución se evaluó únicamente en desarrollo. [Diseño espacial y mapa](../evaluacion/espacial.qmd).
+
+**Fuentes:** [auditoría](../datos/auditoria.json), [implementación](../fuentes/implementacion.md) y [plan](../fuentes/plan.md).

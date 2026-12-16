@@ -1,0 +1,159 @@
+"""Jaccard global por concepto, unión o coincidencia de máscaras E03 de desarrollo."""
+import argparse
+import csv
+import hashlib
+from itertools import combinations
+import json
+from pathlib import Path
+import shutil
+
+import numpy as np
+import rasterio
+
+ROOT = Path(__file__).resolve().parents[1]
+PREV = ROOT / 'outputs/interseccion_desarrollo_v1'
+BOOK = ROOT / 'book-montain'
+PROMPTS = ('trails', 'paths', 'footpath', 'dirt road')
+WIDTHS = (4, 2, 8)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def checked(path, expected, log):
+    if sha(path) != expected:
+        raise ValueError(f'Cambió el insumo {path}')
+    log[str(path.relative_to(ROOT))] = expected
+    return path
+
+
+def variants(expand):
+    for i in range(4 if expand else 2):
+        yield 'individual', (i,)
+    for size in range(2, 5 if expand else 3):
+        for ids in combinations(range(4 if expand else 2), size):
+            for op in ('OR', 'AND'):
+                yield op, ids
+
+
+def select(code, ids, op):
+    subset = sum(1 << i for i in ids)
+    return (code & subset) == subset if op == 'AND' else (code & subset) != 0
+
+
+def measure(hist, ids, op):
+    take = select(np.arange(len(hist)), ids, op)
+    inside = int(hist[take, 1].sum())
+    outside = int(hist[take, 0].sum())
+    ref = int(hist[:, 1].sum())
+    union = ref + outside
+    if not union:
+        raise ValueError('Unión vacía')
+    return dict(ref_px=ref, pred_px=inside+outside, interseccion_px=inside,
+                solo_pred_px=outside, solo_ref_px=ref-inside, union_px=union,
+                jaccard=inside/union)
+
+
+def run(out):
+    inputs = {}
+    protocol = PREV / 'protocolo.json'
+    inventory = json.loads((BOOK/'datos/inventario-recursos.json').read_text())
+    digest = next(a['sha256'] for a in inventory['recursos']
+                  if a['copia']=='datos/interseccion-v1/protocolo.json')
+    info = json.loads(checked(protocol, digest, inputs).read_text())
+    campaign = ROOT / info['origen']
+    if info['reserva_evaluada'] or info['principal_m'] != WIDTHS[0]:
+        raise ValueError('Revisar ámbito o ancho del antecedente')
+    source = lambda rel: checked(campaign/rel, info['sha256_entradas'][rel], inputs)
+    previous = lambda name: checked(PREV/name, info['sha256_salidas'][name], inputs)
+    with rasterio.open(source('desarrollo_v1/dominio.tif')) as ds:
+        valid = ds.read_masks(1)>0
+        profile = ds.profile
+        grid = ds.shape, ds.transform, ds.crs
+        if (int(valid.sum())!=info['celdas_validas'] or list(ds.shape)!=info['forma']
+                or ds.crs.to_string()!=info['crs'] or list(ds.transform)[:6]!=info['transformacion']):
+            raise ValueError('Dominio de desarrollo distinto del anterior')
+
+    def binary(path):
+        with rasterio.open(path) as src:
+            if (src.shape,src.transform,src.crs)!=grid or src.count!=1 or src.nodata!=255:
+                raise ValueError(f'Grilla distinta en {path}')
+            raw=src.read(1)
+            if (not np.array_equal(src.read_masks(1)>0,valid) or
+                    not np.array_equal(raw!=255,valid) or np.any(valid & (raw!=0) & (raw!=1))):
+                raise ValueError(f'Dominio o valores incompatibles en {path}')
+            return raw==1
+
+    with previous('global.csv').open() as f:
+        old = {(r['prompt'],int(r['ancho_m'])):r for r in csv.DictReader(f)
+               if r['confianza']=='0.2' and r['mascara']=='0.5' and r['fusion']=='OR'}
+    # Cada bit representa un concepto. Los recuentos son globales, sin particiones.
+    code = np.zeros(valid.shape, dtype='uint8')
+    def add_prompt(i):
+        rel = old[PROMPTS[i],4]['origen']
+        if not rel.startswith('E03_prompts_validacion_v2/'):
+            raise ValueError('Máscara ajena al ensayo de conceptos')
+        code[:] |= binary(source(rel)).astype('uint8') << i
+    add_prompt(0)
+    add_prompt(1)
+    refs = {w:binary(previous(f'corredor_{w}m.tif')) for w in WIDTHS}
+
+    def histogram(ref):
+        return np.bincount(((code << 1) | ref)[valid], minlength=32).reshape(16, 2)
+
+    main = histogram(refs[4])
+    baseline = max(measure(main,(i,),'individual')['jaccard'] for i in (0,1))
+    expand = any(measure(main,(0,1),op)['jaccard'] > baseline for op in ('OR','AND'))
+    if expand:
+        add_prompt(2)
+        add_prompt(3)
+
+    rows = []
+    for width, ref in refs.items():
+        hist = histogram(ref)
+        for op, ids in variants(expand):
+            counts = measure(hist, ids, op)
+            if op=='individual':
+                original = old[PROMPTS[ids[0]],width]
+                if any(counts[k]!=int(original[k]) for k in counts if k!='jaccard'):
+                    raise ValueError('No se reproducen los recuentos individuales')
+            rows.append(dict(ancho_total_m=width, operacion=op,
+                             conceptos=' + '.join(PROMPTS[i] for i in ids),
+                             validos_px=int(hist.sum()), **counts,
+                             diferencia_vs_trails_pp=100*(counts['jaccard']-float(old['trails',width]['jaccard']))))
+    out.mkdir(parents=True, exist_ok=False)
+    with (out/'global.csv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=rows[0],lineterminator='\n')
+        writer.writeheader()
+        writer.writerows(rows)
+    for op in ('OR','AND'):
+        data=select(code,(0,1),op).astype('uint8')
+        data[~valid]=255
+        with rasterio.open(out/f'trails_paths_{op}.tif','w',**profile) as dst:
+            dst.write(data,1)
+    shutil.copyfile(__file__,out/'jaccard_compuesto.py')
+    report=dict(version='jaccard_compuesto_v1',fecha='2026-12-16',
+                dominio='Desarrollo completo, 84 ventanas, sin desglose espacial',reserva_evaluada=False,
+                celdas_validas=int(valid.sum()),area_m2=int(valid.sum())*abs(grid[1].determinant),
+                crs=grid[2].to_string(),transformacion=list(grid[1])[:6],forma=list(grid[0]),
+                referencia='Corredor provisional GNSS y OpenStreetMap de desarrollo',
+                principal_m=4,sensibilidad_m=[2,8],confianza=0.20,mascara=0.50,fusion_ventanas='OR',
+                operacion={'OR':'Al menos un concepto','AND':'Todos los conceptos seleccionados'},
+                regla='Calcular Jaccard después de combinar las máscaras. Ampliar si OR o AND supera al mejor individual del par inicial a 4 m.',
+                ampliacion_exploratoria=expand,conceptos=PROMPTS if expand else PROMPTS[:2],
+                etiqueta_tif={'0':'fondo','1':'predicción','255':'fuera de dominio'},
+                nueva_inferencia=False, numpy=np.__version__,rasterio=rasterio.__version__,
+                sha256_entradas=inputs,sha256_salidas={p.name:sha(p) for p in sorted(out.iterdir())})
+    (out/'protocolo.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
+    for width in WIDTHS:
+        scores=[r for r in rows if r['ancho_total_m']==width]
+        print(width,'m',len(scores),'variantes')
+        for r in sorted(scores,key=lambda a:-a['jaccard'])[:8]:
+            print(r['operacion'], r['conceptos'], round(100*r['jaccard'],5))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--salida',type=Path,default=ROOT/'outputs/jaccard_compuesto_v1')
+    run(parser.parse_args().salida)

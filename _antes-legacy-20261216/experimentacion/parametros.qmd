@@ -1,0 +1,39 @@
+# Parámetros y variantes
+
+## Mapa antes de los resultados
+
+Una variante expresa qué cambia en el sistema. La tabla distingue antecedentes, ensayos de campaña evaluados y propuestas futuras. No se ordenan todas sus métricas en un ranking común.
+
+| Ensayo | Bloque | Factor y niveles | Qué se mantiene / compara | Contexto y estado |
+|---|---|---|---|---|
+| [Tamaño de tile](tiles.qmd) | Entrada | 1008 / 756 px | Modelo, prompt y umbrales | GNSS histórico; evaluado |
+| [Confianza](confianza.qmd) | Inferencia | 0,20 / 0,35 / 0,50 | paths, máscara 0,50, conversión base | zona_eval histórico; evaluado |
+| [Limpieza](limpieza.qmd) | Posproceso | Cierre 0/1/2 px × mínimo 0/20/50 m | Máscara y resolución 2 m | zona_eval histórico; evaluado |
+| [Continuidad](continuidad.qmd) | Posproceso | Semilla 0,35/0,50 × extensión 20/50/100 m/sin límite | Soporte 0,20; conversión fija | zona_eval histórico; evaluado |
+| [Corredores](corredores.qmd) | Referencia auxiliar | Ancho 2/4/8 m × confianza | Máscaras originales; sin eje | zona_eval; auxiliar |
+| [Prompts](prompts.qmd), E03 | Inferencia | paths/trails/footpath/dirt road | Confianza 0,20; máscara 0,50 | Desarrollo; evaluado |
+| [Máscara](mascaras.qmd), E04 | Inferencia | 0,30 / 0,50 / 0,70 | trails; confianza 0,20 | Desarrollo; evaluado |
+| [Interacción](interaccion.qmd), E05 | Inferencia | Confianza 0,10/0,20/0,35 × máscara 0,30/0,50/0,70 | trails y conversión histórica | Desarrollo; evaluado |
+| [Resolución](resolucion.qmd), E06 | Posproceso | 0,5 / 1 / 2 m | paths y trails; sin cierre ni filtro | Desarrollo; evaluado |
+| [Limpieza](limpieza-desarrollo.qmd), E07 | Posproceso | Cierre 0/1 iteración × mínimo 0/20/50 m, paths/trails | Grilla 2 m; control cierre 1/mínimo 20 | Desarrollo; evaluado |
+| [Fusión](fusion.qmd), E12 | Mosaico | OR / centro válido / mayoría estricta | Mismos 84 tiles trails; conversión fija | Desarrollo; evaluado |
+| [Reconexión](reconexion.qmd), E13 | Posproceso | Distancia 5/10/20 m × ángulo 20/40° | Soporte de imagen ≥80 %; sin GT para proponer | Diagnóstico; cero enlaces aceptados |
+| [Red](red.qmd), E14 | Representación | Nodos/aristas de paths y trails | Grafo y longitudes conservados | Exportado en desarrollo |
+| [Ablaciones](ablaciones.qmd), E15 | Cierre | Base / inferencia / conversión / fusión | Cinco filas; dos salidas distintas | Candidatos fijados |
+
+## Ramas no activadas
+
+| Registro | Factor propuesto | Estado y razón |
+|---|---|---|
+| E08 | Contraste p2–p98 / p1–p99 | Pendiente de evidencia de procedencia y orden de bandas |
+| E09 | Solape 64/128/256 px | No activado por el diagnóstico de bordes |
+| E10 | Grilla original / desplazada | No activada; depende de E09 y de nueva auditoría de huellas |
+| E11 | Contexto 756/1008/1512 px | No activado; faltan causas revisadas que justifiquen el cambio |
+
+La regla previa para E09/E10 exigía al menos 10 % de la omisión próxima a borde y cobertura cercana al menos 10 pp menor que en interior. «Próximo» se define con la mayor distancia a borde disponible entre tiles que cubren una muestra, hasta 32 m. Sólo 33 muestras, 65,88 m de referencia, quedaron en ese grupo; no hubo omisión. El interior reúne 46,526 km. **El grupo cercano es pequeño: no demuestra ausencia general de efectos de borde.** [Diagnóstico](../datos/bordes-diagnostico.json) · [Denominadores](../datos/bordes-denominadores.json).
+
+No activar una rama es una decisión condicionada a la evidencia disponible, no un experimento con resultado nulo. Cambiar grilla, tamaño o solape exige revisar cobertura y huellas. E12 se estudió con el teselado fijo y E13 con soporte de imagen ya disponible. [Informe de condiciones](../fuentes/ramas-cierre.md).
+
+## Lectura de una ficha
+
+Primero identificar pregunta y comparador; luego factor, niveles y controles; finalmente resultado, incertidumbre, costo y decisión. [Definiciones de variante y corrida](../diseno/comparadores.qmd) · [Reglas de decisión](../diseno/decisiones.qmd) · [Cola técnica](../datos/campana.csv).

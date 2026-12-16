@@ -1,0 +1,84 @@
+# Referencia y validación por subzonas
+
+::: {.book-lead}
+**Protocolo E01 · Versión 1.1 · 16 de diciembre de 2026.** Registramos senderos, huellas vehiculares, caminos no pavimentados y caminos pavimentados de acceso a la montaña. Para evaluar la segmentación usamos la superficie visible que se pueda delimitar. Los tramos ocultos se estudian por separado.
+:::
+
+[Descargar plantilla vacía para QGIS](../plantillas/referencia-e01-v1.gpkg) · [Ver avance por objetivo](../estado.qmd#por-objetivo)
+
+## Qué cuenta como ruta {#clases}
+
+Una traza visible, un recorrido GNSS o una vía cartografiada permiten registrar un tramo en el inventario. Guardamos cada fuente por separado y revisamos las discrepancias. La inclusión en el inventario no acredita acceso público ni transitabilidad.
+
+| Clase acordada | Criterio propuesto para la primera revisión |
+|---|---|
+| **Sendero** | Senda de apariencia peatonal sin rodadas distinguibles. |
+| **Huella vehicular** | Rodadas de vehículo reconocibles, a menudo separadas por una franja central. |
+| **Camino no pavimentado** | Plataforma continua de tierra o grava con bordes reconocibles. |
+| **Camino pavimentado de acceso** | Tramo pavimentado que conduce a un acceso de montaña, por ejemplo, al inicio de un sendero o a un camino que continúa hacia la montaña. |
+
+Para incluir un tramo pavimentado, documentar a qué acceso conduce y la evidencia de esa conexión. Una calle cercana sin relación con el acceso queda fuera del objetivo. Si la conexión o el tipo de superficie son dudosos, registrar la incertidumbre hasta revisarlos.
+
+## Cómo construir la referencia {#anotacion}
+
+1. **Seleccionar varias subzonas** antes de ver predicciones. Buscar contrastes de vegetación, pendiente, sombra y tipo de ruta. Incluir accesos pavimentados y áreas sin rutas visibles. Documentar el criterio, los límites y las condiciones que queden sin representar. La cantidad y ubicación siguen pendientes.
+2. **Digitalizar desde cero sobre la imagen.** Mantener ocultos SAM, GNSS y OpenStreetMap. Dibujar el eje central y el polígono hasta los bordes observables. Dividir los tramos cuando cambie su clase o visibilidad. Revisar también el fondo y guardar esta primera versión.
+3. **Contrastar con GNSS y cartografía.** Registrar fuente, fecha, coincidencias y discrepancias en una copia nueva. Un registro de uso bajo el bosque puede aportar evidencia de una ruta oculta. No prolongar por él el polígono visible.
+4. **Cerrar la revisión antes de comparar.** Documentar quién revisó, qué cambió y por qué. Conservar las dos versiones. Fijar superficies, fondo, exclusiones y candidatos antes de consultar las predicciones.
+
+## Qué entra en Jaccard {#superficies}
+
+| Situación | Tratamiento |
+|---|---|
+| Ruta de cualquiera de las cuatro clases con bordes visibles | Dibujar polígono y eje. La superficie observada es la referencia positiva. |
+| Eje visible con bordes inciertos | Conservar el eje y excluir del cruce la zona de ancho dudoso. |
+| Tramo oculto, ambiguo o de fecha incompatible | Registrar la evidencia por separado y excluir su área incierta de ambos rásteres. |
+| Fondo revisado sin rutas objetivo | Mantenerlo en la evaluación. Si SAM marca una ruta, esa superficie aumenta la unión. |
+| Sin datos o sin revisar | Excluir del cálculo y documentar la superficie excluida. |
+
+**Jaccard global** se calcula dividiendo la suma de las intersecciones por la suma de las uniones de las subzonas, sin contar dos veces las celdas compartidas. Se emplea la misma grilla y el mismo dominio válido para `trails` y `paths`. Si la unión queda vacía, el resultado es indeterminado. Informar también los resultados por subzona y la superficie evaluable.
+
+**¿Detecta `trails` los accesos pavimentados?** Es una hipótesis pendiente. Una vez cerrada la referencia, revisar qué partes de esos polígonos cubren `trails` y `paths`. Mantener Jaccard global como indicador principal. La respuesta de SAM no determina qué vías entran en la referencia.
+
+La [comparación de desarrollo](interseccion.qmd) usó un corredor supuesto de 4 m. La nueva validación requiere polígonos observados y aún no tiene resultados. Las [métricas de ejes](metricas.qmd) y la revisión de conectividad se mantienen aparte.
+
+<details>
+<summary>Cómo llenar la plantilla en QGIS</summary>
+
+Trabajar en una copia. Las cuatro capas espaciales usan EPSG:32719, con coordenadas en metros. Completar `autor`, `fecha`, `version` y `notas` en cada registro. Usar identificadores estables de zona y tramo.
+
+| Capa o tabla | Qué registrar |
+|---|---|
+| `subzonas` | Un polígono por `zona_id`. Indicar desarrollo o reserva, condiciones del terreno, motivo de selección y si la revisión del fondo está pendiente o completa. |
+| `ejes` | Una línea por `tramo_id`, con clase, visibilidad y posibilidad de delimitar el ancho. Para la cuarta clase, escribir `camino_pavimentado_acceso` en `clase` y el destino en `notas`. |
+| `superficies` | Polígonos de ancho observado enlazados con el eje por `zona_id` y `tramo_id`. |
+| `exclusiones` | Polígonos que se omiten en ambos mapas y motivo de cada exclusión. |
+| `evidencias` | Una fila por fuente y tramo. Registrar la referencia original, fecha, compatibilidad temporal y decisión. Una evidencia sin geometría fiable puede conservarse aquí sin inventar un eje. |
+
+Solo en una subzona con revisión completa, el área válida restante después de retirar exclusiones y superficies positivas se considera fondo revisado. La plantilla está vacía y no sustituye al acta ni a las capas exigidas por E16. [Código de creación](../fuentes/plantilla_referencia.py.txt).
+
+</details>
+
+## Alcance de la validación local
+
+La selección de subzonas permite estudiar condiciones contrastantes. Documentar qué parte de la [reserva](espacial.qmd) cubren y limitar las conclusiones a la muestra revisada. El [evaluador E16 actual](../trabajo-futuro/index.qmd) exige cobertura de toda la reserva para la comparación lineal. Una muestra parcial no cumple ese requisito. El cálculo con polígonos y exclusiones requiere un procedimiento específico antes de evaluar.
+
+**Origen del protocolo.** Decisiones del proyecto del 16 de diciembre de 2026 · 1C ampliada a los accesos pavimentados, 2C, 3C, 4C, 5C y 6B. Los criterios visuales y el formato de captura son propuestas operativas para comprobar en la primera revisión.
+
+## Evolución de la referencia
+
+| Versión / estrategia | Estado | Uso legítimo |
+|---|---|---|
+| Eje GNSS inicial | Construido automáticamente | Diagnóstico histórico del box-test |
+| GT combinado OSM+GNSS | Construido en zona_eval | Seguimiento y ajuste exploratorios |
+| Anotación experta por subzonas | Pendiente | Evaluación local independiente de candidatos |
+| GT de polígonos y fondo | Pendiente | Segmentación de superficie |
+| Grafo GT revisado y nodificado | Pendiente | Topología y rutas conectadas |
+
+## Construcción combinada disponible
+
+El archivo `outputs/gt_lineas/gt_lineas.gpkg`, capa `gt_lineas`, contiene **512 tramos y 68,184 km** en EPSG:32719. GNSS aporta 149 tramos y 45,554 km; OSM, 363 tramos y 22,630 km. Se recortó al polígono, se priorizó GNSS y se eliminaron solapes exactos. No hubo snapping, buffers ni filtro de clases OSM.
+
+La auditoría de campaña comprobó equivalencia geométrica y de atributos entre GPKG y Shapefile. Que dos formatos sean equivalentes verifica integridad de exportación; no demuestra corrección de terreno.
+
+**Fuentes del antecedente auxiliar.** [Resumen efectivo](../datos/gt-combinado.json) · [Estrategia inicial](../fuentes/gt-estrategia.md) · [Plan de desarrollo](../fuentes/plan-transferencia-20261202.md).

@@ -2,6 +2,8 @@
 
 **Registro:** Ensayo auxiliar de área · **Contexto:** zona_eval; corredores de ancho supuesto.
 
+Para comparar `trails` y `paths`, ver el [cruce de máscaras en desarrollo](../evaluacion/interseccion.qmd). Este capítulo conserva el ensayo histórico de anchos y confianzas en otra partición.
+
 ## Pregunta
 
 ¿Cómo cambia la concordancia de superficie al convertir ejes GT en corredores de ancho supuesto? Este ensayo es auxiliar y responde una pregunta diferente de la cobertura lineal a 10 m.
@@ -28,6 +30,6 @@ Al ensanchar el corredor aumenta su superficie y cambia el solape aunque la pred
 
 Cobertura de corredor = intersección / área GT; concordancia de área = intersección / área predicha. Dice e IoU expresan solape con esa superficie artificial. El ancho provisional de 4 m no fue medido y el fondo fuera del corredor no está validado como negativo.
 
-No se calcularon intervalos ni significancia. No seleccionar un ancho por maximizar Dice y no comparar estos porcentajes directamente con los lineales. Anotar polígonos y fondo en subzonas es el siguiente requisito para evaluar segmentación con mayor fundamento.
+No se calcularon intervalos ni significancia. No seleccionar un ancho por maximizar Dice y no comparar estos porcentajes directamente con los lineales. Anotar polígonos y fondo en todo el dominio de desarrollo es el siguiente requisito para evaluar segmentación con mayor fundamento.
 
 **Evidencia:** [27 resultados](../datos/corredores.csv) y [método conservado](../fuentes/corredores.md).

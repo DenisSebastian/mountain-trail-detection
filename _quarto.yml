@@ -4,8 +4,11 @@ project:
   render:
     - index.qmd
     - intro.qmd
-    - lectura.qmd
+    - evaluacion/gt.qmd
+    - evaluacion/interseccion.qmd
     - estado.qmd
+    - legacy/index.qmd
+    - lectura.qmd
     - materiales/index.qmd
     - materiales/pleiades.qmd
     - materiales/gnss.qmd
@@ -20,7 +23,8 @@ project:
     - metodos/ejes.qmd
     - metodos/continuidad.qmd
     - evaluacion/index.qmd
-    - evaluacion/gt.qmd
+    - evaluacion/manual.qmd
+    - evaluacion/interseccion-detalle.qmd
     - evaluacion/espacial.qmd
     - evaluacion/protocolo.qmd
     - evaluacion/metricas.qmd
@@ -61,9 +65,9 @@ project:
 lang: es
 book:
   title: "Rutas de montaña · Bitácora de experimentación"
-  subtitle: "Datos, métodos, experimentos y decisiones"
+  subtitle: "Detección con SAM 3 y validación de rutas de acceso"
   author: "Denis Berroeta (<denis.berroeta@uai.cl>)"
-  date: "2026-12-02"
+  date: "2026-12-16"
   date-format: "D [de] MMMM [de] YYYY"
   search: true
   sidebar:
@@ -73,13 +77,19 @@ book:
     - href: index.qmd
       text: "Inicio"
     - href: intro.qmd
-      text: "Contexto"
-    - href: lectura.qmd
-      text: "Guía de lectura"
+      text: "Objetivos y método"
+    - href: evaluacion/gt.qmd
+      text: "Rutas y referencia"
+    - href: evaluacion/interseccion.qmd
+      text: "Resultados del piloto"
     - href: estado.qmd
       text: "Estado actual"
-    - part: materiales/index.qmd
+    - part: legacy/index.qmd
       chapters:
+        - href: lectura.qmd
+          text: "Guía y vocabulario"
+        - href: materiales/index.qmd
+          text: "Materiales y visor"
         - href: materiales/pleiades.qmd
           text: "Imagen Pléiades"
         - href: materiales/gnss.qmd
@@ -88,8 +98,8 @@ book:
           text: "OpenStreetMap"
         - href: materiales/zona.qmd
           text: "Área de estudio"
-    - part: metodos/index.qmd
-      chapters:
+        - href: metodos/index.qmd
+          text: "Flujo de procesamiento"
         - href: metodos/pretratamiento.qmd
           text: "Preparar imagen"
         - href: metodos/gnss.qmd
@@ -104,10 +114,12 @@ book:
           text: "Máscara a eje"
         - href: metodos/continuidad.qmd
           text: "Continuidad y red"
-    - part: evaluacion/index.qmd
-      chapters:
-        - href: evaluacion/gt.qmd
-          text: "Referencia y límites"
+        - href: evaluacion/index.qmd
+          text: "Evaluación de ejes"
+        - href: evaluacion/manual.qmd
+          text: "Guía de anotación"
+        - href: evaluacion/interseccion-detalle.qmd
+          text: "Jaccard y variantes"
         - href: evaluacion/espacial.qmd
           text: "Separación espacial"
         - href: evaluacion/protocolo.qmd
@@ -116,16 +128,16 @@ book:
           text: "Métricas"
         - href: evaluacion/diagnostico.qmd
           text: "Diagnóstico visual"
-    - part: diseno/index.qmd
-      chapters:
+        - href: diseno/index.qmd
+          text: "Diseño experimental"
         - href: diseno/comparadores.qmd
           text: "Comparadores"
         - href: experimentacion/parametros.qmd
           text: "Parámetros y variantes"
         - href: diseno/decisiones.qmd
           text: "Reglas de decisión"
-    - part: experimentacion/index.qmd
-      chapters:
+        - href: experimentacion/index.qmd
+          text: "Ensayos históricos"
         - href: experimentacion/base.qmd
           text: "Prueba inicial"
         - href: experimentacion/tiles.qmd
@@ -138,8 +150,8 @@ book:
           text: "Continuidad guiada"
         - href: experimentacion/corredores.qmd
           text: "Corredores auxiliares"
-    - part: experimentacion/optimizacion.qmd
-      chapters:
+        - href: experimentacion/optimizacion.qmd
+          text: "Campaña de desarrollo"
         - href: experimentacion/prompts.qmd
           text: "Prompts"
         - href: experimentacion/mascaras.qmd
@@ -158,12 +170,12 @@ book:
           text: "Red vectorial"
         - href: experimentacion/ablaciones.qmd
           text: "Ablaciones"
-    - href: resultados/index.qmd
-      text: "Análisis integrado"
-    - href: trabajo-futuro/index.qmd
-      text: "Trabajo futuro"
-    - part: reproducibilidad/index.qmd
-      chapters:
+        - href: resultados/index.qmd
+          text: "Selección original"
+        - href: trabajo-futuro/index.qmd
+          text: "Requisitos de validación"
+        - href: reproducibilidad/index.qmd
+          text: "Reproducción del libro"
         - href: registro/cronologia.qmd
           text: "Cronología"
         - href: reproducibilidad/plantilla.qmd
@@ -175,6 +187,7 @@ book:
 format:
   html:
     theme: cosmo
+    include-after-body: legacy/_navegacion.html
     css: [style.css, bitacora.css]
     toc: true
     toc-title: "En esta página"

@@ -1,0 +1,38 @@
+# Red vectorial
+
+**Registro:** E14 · **Ejecución:** 1 de diciembre de 2026 · **Estado:** exportada en desarrollo; sin revisión experta de conectividad.
+
+## De eje raster a nodos y aristas
+
+Tras cerrar limpieza, fusión y reconexión, se exportaron redes para **paths y trails**, con cierre 1/mínimo 20 m y sin enlaces nuevos. No se genera otra predicción: se representa el esqueleto seleccionado mediante geometrías vectoriales.
+
+El método contrae cadenas de píxeles de grado 2 y conserva extremos, bifurcaciones, componentes y ciclos. Una diagonal se omite si existe conexión ortogonal alternativa, siguiendo la regla del evaluador. Los píxeles aislados se representarían como nodos de grado 0; en estas redes no hubo ninguno.
+
+![Redes vectoriales reales de paths y trails sobre la misma extensión de desarrollo.](../images/ejemplos/redes-desarrollo.png){fig-alt="Dos mapas comparables de las redes exportadas: paths con 67 componentes y trails con 33. Son propuestas de desarrollo, sin validación experta de conexiones."}
+
+[Ampliar mapa](../images/ejemplos/redes-desarrollo.png) · [Procedencia de la figura](../datos/figuras-cierre.json).
+
+## Control de conservación
+
+| Producto | Nodos | Aristas | Componentes | Longitud vectorial |
+|---|---:|---:|---:|---:|
+| trails | 198 | 169 | 33 | 14,402 km |
+| paths | 532 | 499 | 67 | 21,388 km |
+
+Todos los arcos del grafo fuente quedan representados. La diferencia entre longitud del grafo de píxeles y longitud vectorial es menor a **2 × 10⁻¹¹ m**, atribuible al redondeo numérico. Se verifica conservación de la representación, no exactitud física a esa escala. [Control trails](../datos/e14-trails-control.json) · [Control paths](../datos/e14-paths-control.json).
+
+Menos componentes no significa automáticamente mejor red: también puede reflejar menor longitud detectada y omisiones. Los números de aristas y nodos dependen de la representación y no cuentan caminos únicos.
+
+## Archivos y atributos
+
+Cada GeoPackage contiene capas `nodos` (Point) y `aristas` (LineString), en EPSG:32719. Incluyen identificadores, componente, grado o longitud, procedencia y estado `sin_revision_experta`. Los umbrales de SAM pertenecen a la corrida; no son probabilidades calibradas de veracidad de cada arista.
+
+[Descargar red trails](../datos/redes/trails.gpkg) · [Descargar red paths](../datos/redes/paths.gpkg).
+
+## Alcance y continuación
+
+**Ya existe una red vectorial de desarrollo.** Su control geométrico 2D no certifica conexiones reales, cruces a distinto nivel, acceso público o transitabilidad. No se calcula APLS contra un grafo GT sin revisión.
+
+El siguiente paso es el [cierre de candidatos y ablaciones](ablaciones.qmd). La evaluación local con referencia revisada sigue pendiente.
+
+**Fuente:** [informe de exportación](../fuentes/e14-cierre.md).

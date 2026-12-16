@@ -1,0 +1,38 @@
+# Pretratamiento de imagen
+
+## Objetivo y entrada
+
+Preparar una imagen que SAM pueda procesar sin perder la ubicación de cada píxel. Se parte de `C16_17.tif`, GeoTIFF de tres bandas uint16 con celdas de 0,5 m, y del polígono de recorte. El raster fuente se conserva.
+
+![Preparación de Pléiades: controles de origen, recorte, contraste común, teselado y separación espacial.](../images/diagramas/preparacion-imagen.svg){fig-alt="Preparación de Pléiades: controles de origen, recorte, contraste común, teselado y separación espacial."}
+
+[Ampliar diagrama](../images/diagramas/preparacion-imagen.html).
+
+## Recorte y validez
+
+El polígono se transforma al CRS del raster cuando es necesario. Se obtiene su ventana mínima y se aplica la máscara por centro de píxel. Fuera del polígono se escribe NoData; dentro se conservan bandas, tamaño de celda y georreferenciación. El recorte se guarda como GeoTIFF comprimido sin pérdida.
+
+El recorte histórico tiene 20.032 × 16.000 píxeles. Su extensión rectangular es cercana a 10 × 8 km, pero esa magnitud no equivale a superficie válida. NoData indica ausencia de dato, no terreno sin caminos.
+
+## Contraste y PNG
+
+Se estiman una sola vez los percentiles 2 y 98 por banda mediante una muestra regular del recorte. Esos límites convierten los valores a RGB de 8 bits para todos los tiles. El contraste común evita que una ventana sea realzada con una regla distinta de sus vecinas.
+
+Los límites registrados son 234–728, 313–663 y 407–672 en las tres bandas. Los PNG muestran NoData en negro. Esta preparación no altera el GeoTIFF de 16 bits. El orden 1→R, 2→G, 3→B sigue pendiente de confirmación con el proveedor.
+
+## Teselado y selección
+
+Se generan ventanas de 1008 × 1008 px, equivalentes a 504 m de lado. El solape solicitado es 128 px; las ventanas se distribuyen entre extremos y el efectivo puede ser mayor. Se omiten ventanas completamente inválidas. El manifiesto registra origen en píxeles, límites espaciales y fracción válida.
+
+Los 361 tiles corresponden al recorte histórico. Una selección de 130 aporta cobertura a zona_eval. El paquete de desarrollo admite 84 tiles cuyas huellas no comparten superficie con las de reserva. Estas cantidades no son réplicas estadísticas independientes.
+
+## Productos y controles
+
+| Producto | Para qué sirve | Control |
+|---|---|---|
+| GeoTIFF recortado | Fuente espacial conservada | CRS, píxel, bandas y NoData |
+| PNG por tile | Entrada de SAM | Mismo contraste y ventana válida |
+| manifest.csv | Volver de tile a terreno | Ventana y transformación |
+| metadata.json | Repetir preparación | Límites, bandas y parámetros |
+
+**Fuentes:** `python/clip_pleiades.py`, `python/tile_pleiades.py` y [guía de preparación](../fuentes/preparacion.md). [Separación espacial](../evaluacion/espacial.qmd).

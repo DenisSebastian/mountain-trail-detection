@@ -1,0 +1,40 @@
+<script>
+// Quarto admite un solo nivel de partes. Agrupar sus enlaces sin duplicarlos.
+(() => {
+  const link = document.querySelector('#quarto-sidebar a.sidebar-link[href$="legacy/index.html"]');
+  const list = link?.closest("li")?.querySelector("ul.sidebar-section");
+  if (!list) return;
+  const starts = {
+    "materiales/index.html": "Datos y territorio",
+    "metodos/index.html": "Métodos",
+    "evaluacion/index.html": "Referencia y evaluación",
+    "diseno/index.html": "Diseño",
+    "experimentacion/index.html": "Exploración inicial",
+    "experimentacion/optimizacion.html": "Optimización",
+    "resultados/index.html": "Decisiones y pendientes",
+    "reproducibilidad/index.html": "Registro y fuentes"
+  };
+  let group;
+  for (const item of Array.from(list.children)) {
+    const anchor = item.querySelector("a.sidebar-link");
+    if (!anchor) continue;
+    const path = new URL(anchor.href).pathname.split("/").slice(-2).join("/");
+    if (starts[path]) {
+      const wrapper = document.createElement("li");
+      wrapper.className = "archivo-grupo";
+      const panel = document.createElement("details");
+      const label = document.createElement("summary");
+      label.textContent = starts[path];
+      group = document.createElement("ul");
+      group.className = "list-unstyled";
+      panel.append(label, group);
+      wrapper.append(panel);
+      list.insertBefore(wrapper, item);
+    }
+    if (group) {
+      group.append(item);
+      if (anchor.classList.contains("active")) group.parentElement.open = true;
+    }
+  }
+})();
+</script>

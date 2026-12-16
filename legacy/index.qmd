@@ -1,0 +1,34 @@
+# Documentación técnica
+
+Aquí se explica cómo pasamos de las imágenes a la red de rutas y qué pruebas sustentan cada decisión. Para seguir el trabajo pendiente, consulta el [estado por objetivo](../estado.qmd#por-objetivo).
+
+## Cómo llegamos a la configuración del piloto
+
+| Decisión | Qué observamos | Evidencia |
+|---|---|---|
+| Elegir `trails` y conservar `paths` como control | `paths` recuperó algo más de la referencia lineal. Con `trails`, una mayor proporción del trazado propuesto quedó a 10 m o menos de ella. | [Comparación de cuatro textos](../experimentacion/prompts.qmd) · [Selección del 2 de diciembre](../resultados/index.qmd) |
+| Mantener confianza 0,20 y máscara 0,50 | Ninguna de las otras combinaciones probadas alcanzó la mejora de cobertura exigida sin perder demasiada concordancia. | [Ensayo de nueve combinaciones](../experimentacion/interaccion.qmd) |
+| Unir las detecciones superpuestas | La unión recuperó más longitud de referencia que las otras dos reglas de fusión. | [Comparación de tres reglas](../experimentacion/fusion.qmd) |
+| Conservar la red sin añadir enlaces | Ninguno de los 20 pares de extremos examinados superó los controles de reconexión. Queda pendiente revisar los cortes en la imagen. | [Reconexión](../experimentacion/reconexion.qmd) · [Redes exportadas](../experimentacion/red.qmd) |
+
+El 15 de diciembre, [Jaccard](../evaluacion/interseccion-detalle.qmd) respaldó `trails` entre las máscaras individuales. El día 16, [la coincidencia con `paths`](../evaluacion/interseccion-detalle.qmd#compuesto) mejoró el solape en 0,18 puntos porcentuales a 4 m. La ventaja se invierte con un ancho de 8 m. Falta [contrastar con polígonos observados](../evaluacion/gt.qmd#anotacion).
+
+## Métodos y datos de trabajo
+
+| Tarea | Documentación |
+|---|---|
+| Identificar los insumos y su procedencia | [Visor del área](../materiales/index.qmd) · [Pléiades](../materiales/pleiades.qmd) · [GNSS](../materiales/gnss.qmd) · [OpenStreetMap](../materiales/osm.qmd) |
+| Reproducir el procesamiento | [Métodos](../metodos/index.qmd) · [Configuración completa](../resultados/index.qmd#configuración-recomendada) · [Paquete reproducible](../reproducibilidad/index.qmd#paquete-de-desarrollo) |
+| Preparar la referencia manual | [Cuatro clases de ruta](../evaluacion/gt.qmd#clases) · [Guía de QGIS](../evaluacion/manual.qmd) · [Separación espacial](../evaluacion/espacial.qmd) · [Requisitos de validación](../trabajo-futuro/index.qmd) |
+| Revisar omisiones y errores | [Métricas de ejes](../evaluacion/metricas.qmd) · [Diagnóstico visual](../evaluacion/diagnostico.qmd) |
+| Consultar o documentar un ensayo | [Registro de desarrollo](../experimentacion/optimizacion.qmd) · [Fuentes y datos](../reproducibilidad/fuentes.qmd) · [Plantilla](../reproducibilidad/plantilla.qmd) |
+
+## Antecedentes experimentales
+
+La [exploración inicial](../experimentacion/index.qmd) explica por qué se probaron distintos tamaños de ventana, umbrales y [anchos de corredor](../experimentacion/corredores.qmd). Cada ensayo usó un área y una referencia concretas. Para comparar dos resultados, revisa primero el [diseño](../diseno/index.qmd), los [parámetros](../experimentacion/parametros.qmd) y las [reglas de decisión](../diseno/decisiones.qmd).
+
+[Cronología](../registro/cronologia.qmd) · [Vocabulario](../lectura.qmd) · [Informe del piloto ampliado](../fuentes/piloto-box-test-20261202.md)
+
+## Descargas frecuentes
+
+[Plantilla global de anotación](../plantillas/referencia-global-v1.gpkg) · [26 variantes a tres anchos](../datos/jaccard-compuesto-v1/global.csv) · [Red de desarrollo trails](../datos/redes/trails.gpkg) · [Red de desarrollo paths](../datos/redes/paths.gpkg) · [42 comparaciones de superficie](../datos/interseccion-v1/global.csv) · [Registro de campaña](../datos/campana.csv)

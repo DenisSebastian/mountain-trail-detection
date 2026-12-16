@@ -1,0 +1,28 @@
+# Tamaño de tile
+
+**Registro:** Antecedente de contexto · **Contexto:** box-test; GNSS histórico.
+
+## Pregunta y control
+
+¿Cambiar el contexto espacial de 1008 a 756 px mejora las rutas recuperadas? Se mantuvieron modelo, prompt, umbrales y protocolo GNSS histórico. El tamaño cambia tanto las ventanas como su cantidad; no es un cambio de resolución física del sensor.
+
+| Tamaño | Lado nativo | Tiles válidos | Tiempo CPU | Cobertura prueba a 10 m | Concordancia prueba |
+|---|---:|---:|---:|---:|---:|
+| 1008 px | 504 m | 361 | 20,0 min | 26,12 % | 29,88 % |
+| 756 px | 378 m | 670 | 51,4 min | 27,81 % | 28,85 % |
+
+## Evidencia
+
+![Curvas de cobertura del experimento histórico contra GNSS; este dominio no es zona_eval.](../images/resultados/tiles-cobertura.svg){fig-alt="Cobertura GNSS por tolerancia de los tiles de 1008 y 756 píxeles"}
+
+**Cómo leer este gráfico.** El eje horizontal es la distancia máxima admitida entre referencia y predicción, en metros. Ir a la derecha hace la comparación más permisiva. El eje vertical es el porcentaje de longitud GNSS recuperada: un valor alto significa que se cubre más referencia a esa tolerancia. Los colores distinguen tamaños de tile; líneas segmentadas = ajuste y continuas = prueba. No se muestran intervalos de confianza.
+
+**Interpretación del resultado.** A 10 m, las líneas continuas corresponden a 26,12 % para 1008 px y 27,81 % para 756 px. La diferencia es pequeña y sus IC pareados incluyen cero. Que una curva suba al permitir 20 o 30 m no demuestra una mejora del modelo: se acepta una correspondencia más distante. El mayor tiempo del tile pequeño debe considerarse junto a la cobertura, no se deduce de este gráfico.
+
+Los intervalos pareados de las diferencias de cobertura y concordancia incluyen cero. El tile menor aumentó el tiempo sin demostrar una mejora concluyente bajo ese procedimiento.
+
+## Decisión y límite
+
+Mantener **1008 px** como base. El experimento E11 podrá revisar contexto si el diagnóstico lo justifica, con su propio control de solape y reescalado del procesador. Los porcentajes históricos no se trasladan a la zona_eval ni se comparan directamente con sus resultados.
+
+**Fuentes:** [nota experimental](../fuentes/actividad-tiles.md), [tabla original](../datos/tiles.csv). Protocolo histórico: `101bc12e53fa`.

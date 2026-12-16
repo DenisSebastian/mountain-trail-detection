@@ -1,0 +1,28 @@
+| Conceptos de SAM 3 | Regla | Jaccard | Diferencia frente a `trails` (pp) |
+|---|---|---:|---:|
+| `trails + paths` | AND | 22,57 % | +0,18 |
+| `trails` | individual | 22,40 % | 0,00 |
+| `trails + dirt road` | OR | 19,70 % | −2,70 |
+| `paths` | individual | 17,17 % | −5,22 |
+| `trails + paths` | OR | 17,12 % | −5,28 |
+| `paths + dirt road` | OR | 16,63 % | −5,77 |
+| `trails + paths + dirt road` | OR | 16,62 % | −5,78 |
+| `trails + footpath` | OR | 13,05 % | −9,35 |
+| `trails + footpath + dirt road` | OR | 12,73 % | −9,67 |
+| `trails + paths + footpath` | OR | 11,93 % | −10,46 |
+| `paths + footpath` | OR | 11,91 % | −10,48 |
+| `trails + paths + footpath + dirt road` | OR | 11,79 % | −10,61 |
+| `paths + footpath + dirt road` | OR | 11,77 % | −10,63 |
+| `trails + footpath` | AND | 7,41 % | −14,99 |
+| `trails + paths + footpath` | AND | 7,40 % | −14,99 |
+| `footpath + dirt road` | OR | 6,54 % | −15,85 |
+| `paths + footpath` | AND | 6,53 % | −15,87 |
+| `trails + paths + dirt road` | AND | 5,56 % | −16,83 |
+| `trails + dirt road` | AND | 5,54 % | −16,85 |
+| `dirt road` | individual | 5,33 % | −17,07 |
+| `paths + dirt road` | AND | 5,08 % | −17,31 |
+| `footpath` | individual | 4,34 % | −18,06 |
+| `paths + footpath + dirt road` | AND | 0,85 % | −21,54 |
+| `footpath + dirt road` | AND | 0,85 % | −21,54 |
+| `trails + paths + footpath + dirt road` | AND | 0,80 % | −21,60 |
+| `trails + footpath + dirt road` | AND | 0,80 % | −21,60 |

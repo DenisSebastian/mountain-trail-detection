@@ -1,8 +1,10 @@
 # Trabajo futuro
 
-## Próximo paso: revisión y validación local
+## Próximo paso de la revisión global
 
-El cierre automático de desarrollo ya está documentado: limpieza, fusión y reconexión evaluadas; redes exportadas; paths/trails fijados. La prioridad es completar la revisión científica necesaria para E16, no presentar otra búsqueda de parámetros como validación.
+La prioridad es [anotar todo el dominio de desarrollo](../evaluacion/gt.qmd#anotacion) y guardar las superficies visibles y los ejes. Compararemos `trails`, `paths`, su coincidencia y su unión. Si la coincidencia mantiene su ventaja, revisaremos si conserva la continuidad de los recorridos antes de cambiar la configuración.
+
+Para calcular Jaccard con esa referencia habrá que adaptar y verificar el cruce con exclusiones y fondo revisado. E16 compara ejes sobre toda la reserva. Su controlador actual no calcula Jaccard ni filtra tramos por visibilidad, por lo que una muestra parcial o un inventario con tramos ocultos no se deben ingresar directamente.
 
 ![El desarrollo automático dispone de producto y candidatos; la revisión de referencia sigue pendiente antes de evaluar localmente.](../images/diagramas/condiciones-cierre.svg){fig-alt="Ensayos de cierre, red y candidatos disponibles convergen con la revisión de referencia pendiente en E16, que aún no se ejecuta."}
 
@@ -13,9 +15,9 @@ El cierre automático de desarrollo ya está documentado: limpieza, fusión y re
 | Trabajo | Producto necesario |
 |---|---|
 | Materiales y procedencia | Vincular mosaico, bandas y productos del proveedor; confirmar RGB y fechas efectivas |
-| Referencia E01 | Clases incluidas/excluidas, visibilidad, duplicidades y versiones corregidas |
+| Referencia E01 | Aplicar las [cuatro clases](../evaluacion/gt.qmd#clases), documentar los accesos pavimentados y revisar visibilidad y duplicidades. Conservar ambas versiones del contraste. |
 | Diagnóstico E02 | Casos con observación, causa adjudicada, autor y fecha |
-| Anotación local | Ejes y zonas completamente revisadas; fondo y ambigüedades registrados |
+| Anotación global de desarrollo | Polígonos, ejes, fondo y exclusiones revisados en un único dominio |
 | Diseño de evaluación | Representatividad, separación de huellas, temporalidad y tolerancia de 10 m justificadas |
 | Candidatos | Acta asociada a las configuraciones y hashes cerrados de paths/trails |
 

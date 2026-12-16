@@ -1,5 +1,9 @@
 # Análisis integrado
 
+::: {.book-lead}
+**16 de diciembre de 2026 · Mantener `trails` en el piloto.** El [Jaccard global](../evaluacion/interseccion.qmd#jaccard-global) con el corredor de 4 m alcanza 22,57 % al exigir coincidencia entre `trails` y `paths`, frente al 22,40 % de `trails`. A 8 m se invierte el orden. La combinación queda como candidata para la revisión manual. A continuación se conserva la selección original de la red.
+:::
+
 La decisión **D-26, del 2 de diciembre de 2026**, recomienda usar la configuración siguiente como **candidato operativo para un piloto en la escena general**, manteniendo `paths` como comparador. La selección se apoya en desarrollo sobre GT auxiliar; todavía no está validada en la escena general ni constituye un óptimo global.
 
 ## Configuración recomendada
@@ -51,7 +55,7 @@ El GT se prepara por una rama separada y participa únicamente en la evaluación
 - **Fijar candidato y comparador.** Mantener configuración, checkpoint, procesador y entorno identificados. No reajustar umbrales observando la escena completa y presentar después esa misma aplicación como validación independiente.
 - **Conservar y registrar la entrada.** Documentar escena, fechas, canales, límites de contraste por banda, NoData, CRS métrico, huellas, solape efectivo y tiles fallidos. Si cambian canales o límites de contraste respecto del desarrollo, registrar ese cambio de preparación. Una ventana fallida o sin datos no se interpreta como ausencia de rutas.
 - **Entregar productos trazables.** Guardar máscara, eje, red, configuración efectiva, hashes y costo por etapa. La salida ampliada será una aplicación piloto del candidato mientras no disponga de evaluación propia.
-- **Validar antes de generalizar.** Completar revisión de clases, visibilidad, fondo y ambigüedad; anotar subzonas representativas, justificar la tolerancia de 10 m y formalizar el acta antes de consultar la reserva. Ejecutar E16 sin reajuste posterior. La exploración previa del territorio limita su alcance a validación local.
+- **Validar antes de generalizar.** Anotar todo el dominio de desarrollo y comprobar el solape global. Para E16, justificar la tolerancia de 10 m y formalizar el acta antes de consultar la reserva. Ejecutar E16 sin reajuste posterior. La exploración previa del territorio limita su alcance a validación local.
 
 La búsqueda automática de las ramas activadas está cerrada; **E01/E02 mantienen revisión experta, E08 requiere procedencia y E16 sigue pendiente**. E17 es una entrega de desarrollo reproducible. Si el piloto revela fallas, registrarlas como evidencia de transferencia; cualquier ajuste posterior abre una nueva etapa exploratoria con su propia evaluación. [Pendientes y requisitos](../trabajo-futuro/index.qmd).
 

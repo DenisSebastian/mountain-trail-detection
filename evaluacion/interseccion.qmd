@@ -1,0 +1,39 @@
+# Resultados del piloto
+
+::: {.book-lead}
+**La coincidencia de `trails` y `paths` alcanzó el mayor Jaccard global, 22,57 %.** Superó a `trails` en 0,18 puntos porcentuales. La ventaja cambia con el ancho supuesto del camino, por lo que mantenemos `trails` para el piloto y reservamos la combinación para contrastarla con los anchos observados.
+:::
+
+## ¿Qué ocurre al combinar los dos conceptos? {#jaccard-global}
+
+Comparamos las máscaras en **todo el dominio de desarrollo** (11,8544 km², 84 ventanas). Contamos cada celda válida una sola vez y dejamos fuera la reserva. La referencia auxiliar es un corredor de 4 m de ancho supuesto alrededor de los ejes GNSS y OpenStreetMap.
+
+- **Coincidencia (AND).** Conservamos una celda si ambos conceptos la detectan.
+- **Unión (OR).** Conservamos una celda si al menos uno la detecta.
+
+Primero combinamos las máscaras. Después calculamos **un único Jaccard por configuración** dividiendo las celdas compartidas con la referencia por las celdas marcadas en cualquiera de los dos mapas.
+
+![Comparación global con la misma referencia y los mismos umbrales.](../images/resultados/jaccard-global.svg){fig-alt="Jaccard global a 4 m. Coincidencia de ambos conceptos 22,57 %, trails 22,40 %, paths 17,17 % y unión 17,12 %."}
+
+La coincidencia elimina 18.428 celdas de `trails` fuera del corredor y pierde 2.527 dentro. La unión añade 9.717 dentro y 338.145 fuera. Así se explica por qué el solape mejora ligeramente al exigir coincidencia y cae al aceptar cualquier detección.
+
+## ¿Conviene añadir más conceptos?
+
+Probamos también `footpath` y `dirt road`. Ninguna combinación con ellos superó a `trails` y `paths` juntos bajo la regla AND a 4 m. Con un corredor de 8 m, `trails` solo vuelve al primer lugar.
+
+El resultado describe solape con una referencia incompleta. Una celda fuera del corredor puede corresponder a una ruta real. **Falta comprobar si la ventaja se mantiene con la [referencia manual](gt.qmd#anotacion).**
+
+[Ver las 26 variantes y descargar las máscaras](interseccion-detalle.qmd#compuesto) · [Configuración del piloto](../resultados/index.qmd#configuración-recomendada)
+
+## Qué produjo el piloto
+
+Conservamos `trails` con los [umbrales de confianza y máscara](../experimentacion/interaccion.qmd) de 0,20 y 0,50. Unimos las detecciones superpuestas. Ninguna [conexión propuesta](../experimentacion/reconexion.qmd) superó los controles, así que mantuvimos los ejes sin añadir enlaces.
+
+| Área | Resultado de `trails` | Qué comprobamos |
+|---|---|---|
+| Desarrollo | [14,402 km de ejes](../datos/redes/trails.gpkg) en 33 componentes | La conversión conserva la geometría del trazado obtenido. |
+| Piloto ampliado | [72,799 km de ejes](../fuentes/piloto-box-test-20261202.md) en 361 ventanas | Pudimos aplicar la configuración a una extensión mayor sin reajustarla. |
+
+Las áreas se superponen. Sus longitudes no se suman ni acreditan continuidad en terreno.
+
+Estas redes se generaron con `trails` antes del ensayo compuesto. La combinación AND se ha evaluado como superficie. Su continuidad como red sigue pendiente.

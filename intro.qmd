@@ -1,29 +1,26 @@
-# Contexto, objetivos y preguntas
+# Objetivos y método
 
-## Problema de investigación
+Algunas rutas de montaña faltan en los mapas. Otras aparecen en registros de recorridos, pero quedan ocultas en la imagen. Por eso distinguimos entre una **ruta documentada** y una **traza visible** que el modelo puede detectar.
 
-Parte de las rutas utilizadas en montaña no está cartografiada o carece de una clasificación homogénea. La imagen satelital aporta evidencia de trazas físicas; las actividades GNSS aportan evidencia de uso. Ninguna fuente por sí sola determina todas las rutas existentes ni su condición de acceso.
+## Objetivo general
 
-El proyecto explora métodos transferibles a otros territorios y una posible publicación científica. En esta etapa se busca demostrar y evaluar un flujo que transforme imágenes de alta resolución en una red de ejes `LineString`, con atributos de evidencia y confianza.
+Desarrollar y evaluar en una zona piloto un método que use SAM 3 para detectar senderos y caminos de acceso a la montaña en imágenes satelitales y convertirlos en una red georreferenciada.
 
-## Preguntas que ordenan la experimentación
+## Objetivos específicos {#objetivos-especificos}
 
-| Pregunta | Evidencia actual | Desarrollo siguiente |
-|---|---|---|
-| ¿SAM 3 recupera trazas visibles con texto? | Prueba de tres tiles y corrida completa | Revisar omisiones por condición |
-| ¿Qué parámetros cambian recuperación y acuerdo espacial? | Inferencia, resolución, limpieza y fusión evaluadas | Revisar causas y validar los candidatos fijados |
-| ¿La referencia permite evaluar rutas reales? | GNSS y GT combinado disponibles | Anotación independiente y auditoría de clases |
-| ¿Podemos entregar una red conectada? | Redes vectoriales exportadas; reconexión sin enlaces aceptados | Revisar conexiones reales, clases y cruces |
-| ¿Hay mejora reproducible frente a la base? | Candidatos fijados y entrega de desarrollo reproducida | Evaluación local con referencia revisada; no se acredita mejora científica final |
+1. **Definir qué evaluar.** Delimitar el área y clasificar los tramos según el tipo de ruta y su visibilidad.
+2. **Comparar configuraciones de SAM 3.** Medir con Jaccard global cuánto coinciden las máscaras individuales y combinadas con la referencia.
+3. **Construir la red.** Convertir las detecciones en líneas y revisar las conexiones entre tramos.
+4. **Validar los resultados.** Contrastar las superficies con una referencia manual de todo el dominio de desarrollo. Reservar la evaluación independiente de los ejes para una etapa posterior.
 
-## Qué entendemos por ruta
+## De la imagen a la red
 
-El objetivo es obtener evidencia de trazas físicas y, después, una red de ejes revisada. La referencia actual mezcla recorridos GNSS y clases OSM que incluyen calles y servicio; todavía **no define una clase homogénea de sendero de montaña**. Los nombres de prompts no resuelven esa clasificación.
+Dividimos el [mosaico Pléiades](materiales/pleiades.qmd) en ventanas. SAM 3 recibe cada imagen y una palabra en inglés, como `trails` o `paths`. Devuelve una **máscara** que marca las celdas donde propone una ruta. Después [unimos las máscaras](metodos/mosaico.qmd), [extraemos las líneas centrales](metodos/ejes.qmd) y construimos la red.
 
-La revisión E01 debe fijar qué clases se incluyen, cuáles se excluyen y cómo se trata una ruta usada pero oculta en la imagen. Se separarán detección de trazas visibles y recuperación de rutas existentes, porque responden preguntas distintas. Mientras eso esté pendiente, las métricas describen proximidad al GT auxiliar disponible. Ni una traza visible ni una actividad GNSS acreditan acceso público, permiso o transitabilidad actual.
+![Esquema del proceso. La máscara representa una superficie y el eje representa su trazado central.](images/diagramas/productos-proceso.svg){fig-alt="Ventanas de imagen, máscara, eje y red vectorial de desarrollo."}
 
-## Producto y alcance
+Combinamos recorridos GNSS y cartografía de OpenStreetMap para construir la [referencia auxiliar](metodos/referencia.qmd) con la que comparamos las predicciones. SAM 3 generó las máscaras sin consultar esas fuentes.
 
-Los productos existentes incluyen máscaras, mosaicos, ejes raster, redes vectoriales con nodos/aristas y procedencia, tablas y diagnósticos. La entrega científica final requiere referencia y conexiones revisadas, además de evaluación local. YOLO-seg y U-Net son alternativas futuras; no se presentan como modelos ya comparados.
+**Alcance.** Una línea detectada no acredita acceso público, autorización ni transitabilidad.
 
-**Fuente:** [contexto documentado](fuentes/contexto.md) y [plan de optimización](fuentes/plan.md).
+[Área de estudio](materiales/zona.qmd) · [Visor de materiales](materiales/index.qmd) · [Planteamiento inicial](fuentes/contexto.md) · [Plan de desarrollo](fuentes/plan-transferencia-20261202.md)

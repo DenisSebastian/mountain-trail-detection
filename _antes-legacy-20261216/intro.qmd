@@ -1,0 +1,28 @@
+# Contexto, objetivos y preguntas
+
+Algunas rutas de montaña faltan en los mapas y otras se clasifican de forma desigual. Una ruta en uso puede quedar oculta en la imagen satelital. Este estudio se centra en las **trazas visibles**.
+
+## Objetivo general
+
+::: {.book-lead}
+Desarrollar y evaluar en una zona piloto un método que use SAM 3 para detectar senderos y caminos de montaña en imágenes satelitales y convertirlos en una red georreferenciada.
+:::
+
+## Objetivos específicos {#objetivos-especificos}
+
+| Objetivo | Pregunta que guía los ensayos |
+|---|---|
+| **1. Delimitar el [área de estudio](materiales/zona.qmd) y definir qué tramos evaluar.** | ¿Qué senderos y caminos de la [referencia](evaluacion/gt.qmd) son visibles, ocultos o dudosos? |
+| **2. Comparar configuraciones de SAM 3.** | ¿Qué configuración logra mayor [solape con la referencia](evaluacion/interseccion.qmd) al variar el [texto](experimentacion/prompts.qmd) o los [umbrales](experimentacion/interaccion.qmd)? |
+| **3. Convertir las detecciones en una [red de ejes](experimentacion/red.qmd).** | ¿Qué tramos se pueden [conectar](experimentacion/reconexion.qmd) sin crear enlaces falsos? |
+| **4. Evaluar las máscaras y la red en [subzonas representativas](evaluacion/gt.qmd#anotacion).** | ¿Cuánto coinciden las superficies visibles y qué tramos recuperan los ejes de `trails` y `paths`? |
+
+## Alcance y próximo paso
+
+SAM 3 recibe la imagen y el texto. Los recorridos GNSS y los datos de OpenStreetMap forman una **referencia auxiliar** que también incluye calles y vías de servicio. Para elegir entre máscaras comparamos el [solape de superficies con Jaccard](evaluacion/interseccion.qmd). Para revisar los ejes conservamos las [medidas de proximidad](evaluacion/metricas.qmd).
+
+Las redes de desarrollo ya tienen ejes `LineString`. Falta revisar sus conexiones. Una traza detectada no acredita acceso público, autorización ni transitabilidad.
+
+**La validación local (objetivo 4) sigue pendiente.** El [protocolo E01](evaluacion/gt.qmd#clases) distingue senderos, huellas vehiculares, caminos no pavimentados y caminos pavimentados de acceso a la montaña. Se digitalizarán polígonos y ejes desde cero antes de contrastarlos con GNSS y cartografía. Los tramos ocultos se analizarán por separado.
+
+Los objetivos de esta campaña se basan en el [planteamiento inicial](fuentes/contexto.md) y el [plan actualizado al 2 de diciembre de 2026](fuentes/plan-transferencia-20261202.md).

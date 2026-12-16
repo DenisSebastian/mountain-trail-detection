@@ -1,0 +1,68 @@
+{
+  "version": "jaccard_compuesto_v1",
+  "fecha": "2026-12-16",
+  "dominio": "Desarrollo completo, 84 ventanas, sin desglose espacial",
+  "reserva_evaluada": false,
+  "celdas_validas": 47417600,
+  "area_m2": 11854400.0,
+  "crs": "EPSG:32719",
+  "transformacion": [
+    0.5,
+    0.0,
+    360645.0,
+    0.0,
+    -0.5,
+    6315879.5
+  ],
+  "forma": [
+    8769,
+    7332
+  ],
+  "referencia": "Corredor provisional GNSS y OpenStreetMap de desarrollo",
+  "principal_m": 4,
+  "sensibilidad_m": [
+    2,
+    8
+  ],
+  "confianza": 0.2,
+  "mascara": 0.5,
+  "fusion_ventanas": "OR",
+  "operacion": {
+    "OR": "Al menos un concepto",
+    "AND": "Todos los conceptos seleccionados"
+  },
+  "regla": "Calcular Jaccard después de combinar las máscaras. Ampliar si OR o AND supera al mejor individual del par inicial a 4 m.",
+  "ampliacion_exploratoria": true,
+  "conceptos": [
+    "trails",
+    "paths",
+    "footpath",
+    "dirt road"
+  ],
+  "etiqueta_tif": {
+    "0": "fondo",
+    "1": "predicción",
+    "255": "fuera de dominio"
+  },
+  "nueva_inferencia": false,
+  "numpy": "2.5.4",
+  "rasterio": "1.5.2",
+  "sha256_entradas": {
+    "outputs/interseccion_desarrollo_v1/protocolo.json": "cdf9ff6f35151101b5785e60282ec9eb449531f86e994775033504e118539547",
+    "outputs/optimizacion/zona_eval_20261126_v1/desarrollo_v1/dominio.tif": "cfc41fd15ddf9550c89fd5debc771014c55e7f3aaab88a1158b3b557af92d5e1",
+    "outputs/interseccion_desarrollo_v1/global.csv": "dc5cb9f008ab5fe2378de82da3cbdeb75aaab1b36624e797df59868f49363d10",
+    "outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_validacion_v2/trails/mascara_desarrollo.tif": "9e721d9554933ef7af1dfc9ba5f973759588290c4de75c44fe6f7b5c8951538c",
+    "outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_validacion_v2/paths/mascara_desarrollo.tif": "9a96750f01af5d0d441fa43e30de30c27316a13cf04c24a905d03575d91c8f19",
+    "outputs/interseccion_desarrollo_v1/corredor_4m.tif": "094243716af095f74a70dcddc4abe5b69374cc2424adbc9dca6ce38992ff2ca8",
+    "outputs/interseccion_desarrollo_v1/corredor_2m.tif": "9a949c6c4ea1c4525b6bae952615c354de8af5b16074f2c89be9461c40cad1c5",
+    "outputs/interseccion_desarrollo_v1/corredor_8m.tif": "ab2651849e7fbb7c9c35dcb3034180cc98f33dc8c1294eae02a269310e62ba40",
+    "outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_validacion_v2/footpath/mascara_desarrollo.tif": "a1e115c8d7f856e444b820ece09ad3ff1188ff6afba5d06a5b955275abc78070",
+    "outputs/optimizacion/zona_eval_20261126_v1/E03_prompts_validacion_v2/dirt_road/mascara_desarrollo.tif": "c3538c37a4bd98d566464dc8fb093fadda38482d1da12704aea5aed21afba70f"
+  },
+  "sha256_salidas": {
+    "global.csv": "15877fd22bd92a86fe23ea87dee6da4774d1b6d548b053cdd805a84637a97996",
+    "jaccard_compuesto.py": "3c205a817ce10616130881e7c7f13bd605fde6e56bb7440789e1c3b3d0651144",
+    "trails_paths_AND.tif": "369073bd038778fe400aa8c74fe67406450210b9f877a07a4e10cc5d98e61402",
+    "trails_paths_OR.tif": "4ac747ff87d4c2a1eae2cb20e6f207b0faaef89e5a2a03516b53195bf8e54853"
+  }
+}

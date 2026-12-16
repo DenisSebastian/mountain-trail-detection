@@ -1,10 +1,10 @@
 {
-  "paginas_html": 51,
+  "paginas_html": 55,
   "diagramas_html": 21,
   "enlaces_locales_rotos": [],
   "recursos_con_hash_incorrecto": [],
   "recursos_renderizados_incorrectos": [],
-  "paginas_esperadas": 51,
+  "paginas_esperadas": 55,
   "paginas_ausentes": [],
   "errores_svg": [],
   "auditoria_resolucion": {

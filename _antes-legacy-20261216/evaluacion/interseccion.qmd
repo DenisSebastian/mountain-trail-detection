@@ -1,0 +1,78 @@
+# Intersección ráster con Jaccard {.unnumbered}
+
+::: {.book-lead}
+**Para el piloto elegimos `trails` con confianza 0,20, máscara 0,50 y fusión OR.** En desarrollo, su solape global con el corredor de referencia de **4 m de ancho supuesto** es **22,40 %**, frente a **17,17 %** de `paths`. La ventaja es de **5,22 puntos porcentuales** con los valores sin redondear.
+:::
+
+## Por qué elegir una sola métrica
+
+Jaccard, también llamado IoU, responde una pregunta sencilla. **De toda la superficie que marca al menos uno de los dos rásteres, ¿qué proporción marcan ambos?** El fondo común queda fuera del cálculo. Así, dos mapas de senderos no reciben una puntuación alta solo por coincidir en grandes extensiones vacías.
+
+**Jaccard (%) = 100 × celdas de la intersección ÷ celdas de la unión.**
+
+El valor va de 0 % (sin coincidencia) a 100 % (coincidencia completa). Elegimos Jaccard porque la unión se ve directamente en el mapa. [Dice](../datos/interseccion-v1/global.csv) da el mismo orden de preferencia. Si J se expresa entre 0 y 1, Dice equivale a 2J ÷ (1 + J).
+
+## Resultado global en desarrollo
+
+| Configuración | Intersección (celdas) | Unión (celdas) | Jaccard |
+|---|---:|---:|---:|
+| **`trails`** | 204.495 | 913.099 | **22,40 %** |
+| `paths` | 211.685 | 1.232.816 | 17,17 % |
+
+![Cada barra representa la unión. La parte verde dividida por la barra completa da el Jaccard de cada configuración.](../images/resultados/jaccard-union.png){fig-alt="Con un corredor de 4 m, trails marca 256.951 celdas fuera del corredor y paths marca 576.668. Las intersecciones son similares."}
+
+`paths` coincide con 7.190 celdas más del corredor, pero añade 319.717 celdas más fuera de él. Por eso **`trails` logra mayor solape proporcional**. Esas diferencias pueden reflejar rutas sin cartografiar, errores de posición o detecciones incorrectas.
+
+## Cómo se cruzaron los rásteres
+
+1. **Referencia.** A los ejes GNSS y OpenStreetMap de desarrollo se les dio un margen de 2 m por lado. El [ancho provisional de 4 m](../experimentacion/corredores.qmd) se fijó antes del cálculo y sigue sin medirse en terreno. Se marcaron las celdas cuyo centro cae en el corredor.
+2. **Predicción.** Se usaron las máscaras binarias de SAM 3 antes de convertirlas en ejes. Para los [dos candidatos fijados en E15](../experimentacion/ablaciones.qmd) solo cambia el texto. Se comprobó que las máscaras coinciden con las del cierre.
+3. **Cruce.** Ambos rásteres comparten grilla de procesamiento de 0,5 × 0,5 m en EPSG:32719. Se contaron una sola vez las **47.417.600 celdas válidas** (11,8544 km²) de los 84 tiles de [desarrollo](espacial.qmd). Se excluyeron NoData, separación y reserva. Se dividieron los totales globales, sin promediar porcentajes por tile.
+
+![Misma ventana de desarrollo de 300 × 220 m. A la derecha de la bifurcación central, paths amplía el área naranja. El azul corresponde al corredor sin coincidencia.](../images/resultados/jaccard-detalle.png){fig-alt="Cruces de trails y paths con el mismo corredor. Coincidencias en verde, solo referencia en azul y solo predicción en naranja."}
+
+La ventana se eligió para mostrar los tres colores y la diferencia entre predicciones. El resultado global incluye todo el sector de desarrollo.
+
+## ¿Cambia la elección al variar el ancho?
+
+| Ancho total supuesto | Jaccard de `trails` | Jaccard de `paths` |
+|---|---:|---:|
+| 2 m | 17,48 % | 12,30 % |
+| **4 m · principal** | **22,40 %** | **17,17 %** |
+| 8 m | 22,43 % | 19,03 % |
+
+`trails` supera a `paths` con los tres anchos. Con 4 m también obtuvo el mayor Jaccard observado entre las 14 variantes disponibles. La siguiente, `trails` con fusión por centro, obtuvo 22,23 %. Esa diferencia pequeña no demuestra superioridad de OR.
+
+El **umbral** más favorable sí depende del ancho. Con 2 m, la variante de `trails` con confianza 0,20 y máscara 0,70 alcanzó 18,04 %. Mantenemos 0,50 para el piloto mientras falten anchos medidos.
+
+<details>
+<summary>Ver las 14 variantes con el corredor de 4 m</summary>
+
+{{< include _jaccard-variantes.qmd >}}
+
+Son máscaras distintas de E03, E04, E05 y E12. Los ensayos que solo cambian el procesamiento de los ejes reutilizan máscaras. La comparación principal se limita a los dos candidatos fijados.
+
+</details>
+
+<details>
+<summary>Incertidumbre, archivos y reproducción</summary>
+
+Para el contraste principal se remuestrearon con reemplazo 62 bloques de 500 m de lado desde la esquina noroeste de la grilla. En cada una de las 5.000 repeticiones se usaron los mismos bloques para ambos candidatos y se recalculó el cociente global. Los percentiles 2,5 y 97,5 de la diferencia `trails` menos `paths` fueron **+2,02 y +8,83 puntos porcentuales**. El intervalo describe variación espacial local condicionada al corredor y al tamaño de bloque. No incorpora errores de referencia ni corrige la selección de variantes.
+
+- [42 comparaciones, incluidas las de Dice](../datos/interseccion-v1/global.csv) · [Protocolo y huellas de los insumos](../datos/interseccion-v1/protocolo.json).
+- GeoTIFF para SIG · [Corredor de 4 m](../datos/interseccion-v1/corredor_4m.tif) · [Cruce trails](../datos/interseccion-v1/cruce_trails.tif) · [Cruce paths](../datos/interseccion-v1/cruce_paths.tif). En los cruces, 0 indica fondo común, 1 solo corredor, 2 solo predicción, 3 intersección y 255 exclusión.
+- [Código del cálculo](../fuentes/interseccion_desarrollo.py.txt) · [Código de las figuras](../fuentes/figuras_interseccion.py.txt). La ventana ilustrativa maximiza el menor recuento entre coincidencia común, corredor omitido por ambos y superficie adicional de `paths` fuera del corredor, en ventanas completas sin solape.
+
+Desde la raíz del proyecto, con las entradas originales de `zona_eval_20261126_v1` y un destino nuevo, se puede reproducir el cálculo del 15 de diciembre de 2026.
+
+```bash
+python/.venv/bin/python python/interseccion_desarrollo.py --salida outputs/reproduccion_interseccion_v1
+```
+
+</details>
+
+## Qué decisión queda pendiente
+
+El **22,40 %** mide solape con un corredor supuesto. No indica qué porcentaje de senderos reales se detectó. El [protocolo de validación por subzonas](gt.qmd#superficies) requiere polígonos observados y fondo revisado. Para la red se mantienen las [métricas lineales](metricas.qmd), la revisión de conexiones y la [validación local E16](../trabajo-futuro/index.qmd).
+
+[Volver al estado por objetivo](../estado.qmd#por-objetivo) · [Consultar la configuración completa](../resultados/index.qmd#configuración-recomendada)

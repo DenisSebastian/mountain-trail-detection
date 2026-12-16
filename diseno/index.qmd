@@ -2,7 +2,7 @@
 
 ## Pregunta antes de resultado
 
-Cada ensayo debe indicar qué factor cambia, qué se mantiene fijo y contra qué configuración se compara. Aquí se presenta ese mapa antes de los resultados. Los antecedentes históricos y la campaña de desarrollo mantienen referencias y dominios diferentes.
+Antes de iniciar un ensayo, identifica el [objetivo específico](../intro.qmd#objetivos-especificos) y la decisión que depende del resultado. Indica qué factor cambia, qué se mantiene fijo y contra qué configuración se compara. Los antecedentes históricos y la campaña de desarrollo tienen referencias y dominios diferentes.
 
 ![Mapa de factores: entrada, inferencia, representación, continuidad y evaluación auxiliar.](../images/diagramas/mapa-experimentos.svg){fig-alt="Mapa de factores: entrada, inferencia, representación, continuidad y evaluación auxiliar."}
 

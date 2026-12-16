@@ -1,0 +1,21 @@
+# Continuidad y red
+
+## Dos operaciones distintas
+
+La continuidad guiada conserva partes de una máscara que tienen soporte y conexión con una semilla. La reconexión geométrica futura intentaría enlazar extremos separados bajo reglas de orientación y evidencia. La primera no implementa la segunda.
+
+![Método histórico de continuidad guiada: propagación dentro del soporte de confianza 0,20.](../images/diagramas/continuidad-metodo.svg){fig-alt="Método histórico de continuidad guiada: propagación dentro del soporte de confianza 0,20."}
+
+[Ampliar diagrama](../images/diagramas/continuidad-metodo.html).
+
+## Método ejecutado
+
+Se toma confianza 0,20 como soporte y 0,35 o 0,50 como semillas. Se calcula distancia geodésica por ocho vecinos, recorriendo sólo soporte detectado. Se conserva hasta 20, 50 o 100 m, o sin límite. Sin límite equivale a conservar componentes del soporte que contienen una semilla.
+
+No se atraviesa un hueco donde falten píxeles del soporte. Una mancha conectada a una semilla puede conservarse aunque no sea una ruta. El GT interviene al evaluar y seleccionar en ajuste, no al dibujar la máscara.
+
+## Reconexión y red disponibles
+
+[E13](../experimentacion/reconexion.qmd) ya implementó la reconexión por distancia, orientación y soporte de imagen; ningún enlace fue aceptado. [E14](../experimentacion/red.qmd) exportó nodos y aristas del eje seleccionado. Estas operaciones están separadas de la continuidad guiada histórica. La revisión de conexiones reales sigue pendiente. Los conteos de huecos o componentes raster no demuestran conectividad correcta ni transitabilidad.
+
+[Resultados del ensayo de continuidad](../experimentacion/continuidad.qmd). **Fuente:** [método conservado](../fuentes/continuidad.md) y [plan](../fuentes/plan.md).

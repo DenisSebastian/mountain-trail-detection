@@ -1,0 +1,37 @@
+# Limpieza de ejes
+
+**Registro:** E07 · **Ejecución:** 1 de diciembre de 2026 · **Estado:** evaluado en desarrollo.
+
+## Pregunta y controles
+
+¿El cierre y la eliminación de componentes cortas recuperan más referencia sin deteriorar la concordancia? Tras mantener la grilla de ejes de 2 m en [E06](resolucion.qmd), se reutilizaron máscaras fijas de paths y trails, confianza 0,20 y máscara 0,50. No se repitió SAM.
+
+Se cruzaron **dos prompts × dos cierres (0/1 iteración) × tres mínimos aislados (0/20/50 m)**: doce variantes. Cada prompt conserva su propio control, cierre 1/mínimo 20 m. El caso sin cierre ni filtro permite enlazar con E06. La referencia es la misma: 46,592 km OSM+GNSS de desarrollo, tolerancia principal 10 m; sin reserva.
+
+![Diseño de limpieza: máscaras fijas, seis combinaciones por prompt y contraste con el control propio.](../images/diagramas/e07-limpieza.svg){fig-alt="Dos prompts por seis combinaciones de cierre y filtro producen doce variantes, comparadas con cierre 1 y mínimo 20 metros dentro de cada prompt."}
+
+[Ampliar diagrama](../images/diagramas/e07-limpieza.html).
+
+## Qué hace cada operación
+
+El cierre usa una iteración de cruz de conectividad en la grilla de 2 m. **No significa reparar cualquier hueco de hasta 2 m.** El filtro elimina componentes aisladas cuya longitud aproximada, píxeles × 2 m, queda bajo el mínimo. No poda ramas cortas dentro de un componente grande. [Método de conversión](../metodos/ejes.qmd).
+
+## Resultados a 10 m
+
+{{< include _tablas/e07.qmd >}}
+
+Las filas destacadas son los controles conservados. Cobertura mide referencia recuperada; concordancia mide predicción próxima al GT. Longitud sin verificar no equivale a falsos positivos confirmados. [Tabla completa](../datos/e07-comparacion.csv).
+
+## Interpretación e incertidumbre
+
+En trails, retirar sólo el filtro (cierre 1/mínimo 0) aumenta cobertura **0,42 pp** y reduce concordancia **1,22 pp**. Su F1 cambia **+0,06 pp**, IC 95 % **[−0,30; +0,58]**: la diferencia de F1 es inconclusa y la recuperación no alcanza el margen operativo de +3 pp. Aumentar el mínimo a 50 m elimina más longitud, incluida referencia recuperada; no demuestra una limpieza superior.
+
+Las diez comparaciones contra sus controles usan bootstrap pareado por bloques de 500 m, 1000 remuestreos y semilla 42. El número de bloques se registra por contraste. Los intervalos son locales, condicionados al GT auxiliar y sin corrección por comparaciones múltiples. [Cambios e IC](../datos/e07-pareadas.json).
+
+## Decisión y continuación
+
+**Conservar cierre 1 y mínimo aislado 20 m en ambos prompts.** Los controles reproducen exactamente cobertura, concordancia y F1 de E03. E07 aporta una decisión reproducible de mantener la conversión; no añade una mejora al candidato.
+
+La [fusión de tiles](fusion.qmd) cambia después otra operación, manteniendo esta conversión. Este ensayo pertenece a desarrollo y no sustituye la [limpieza histórica](limpieza.qmd), evaluada sobre otro contexto.
+
+**Fuentes:** [informe](../fuentes/e07-cierre.md), [decisión](../datos/e07-decision.json) y [resultados](../datos/e07-comparacion.json).

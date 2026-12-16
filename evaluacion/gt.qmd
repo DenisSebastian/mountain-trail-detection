@@ -1,31 +1,35 @@
-# Ground truth: construcción, versiones y revisión
+# Rutas y referencia
 
-El GT (ground truth) es aquí una **referencia auxiliar**, no una verdad de terreno exhaustiva. Sus coincidencias permiten medir proximidad; sus ausencias no prueban que una predicción sea falsa.
+## Qué cuenta como ruta {#clases}
 
-## Evolución de la referencia
+El inventario admite evidencia de la imagen, de recorridos GNSS o de cartografía. Registramos cada fuente por separado. Para evaluar lo que detecta SAM 3, distinguimos **cuatro clases** y anotamos qué parte es visible.
 
-| Versión / estrategia | Estado | Uso legítimo |
-|---|---|---|
-| Eje GNSS inicial | Construido automáticamente | Diagnóstico histórico del box-test |
-| GT combinado OSM+GNSS | Construido en zona_eval | Seguimiento y ajuste exploratorios |
-| Anotación experta por subzonas | Pendiente | Evaluación local independiente de candidatos |
-| GT de polígonos y fondo | Pendiente | Segmentación de superficie |
-| Grafo GT revisado y nodificado | Pendiente | Topología y rutas conectadas |
+| Clase | Criterio para la revisión |
+|---|---|
+| **Sendero** | Senda de apariencia peatonal sin rodadas distinguibles. |
+| **Huella vehicular** | Rodadas reconocibles, a menudo con una franja central. |
+| **Camino no pavimentado** | Plataforma continua de tierra o grava con bordes identificables. |
+| **Camino pavimentado de acceso** | Vía que conduce a un acceso de montaña, por ejemplo, al inicio de un sendero. |
 
-## Construcción combinada disponible
+En los tramos pavimentados registramos el destino y la evidencia de conexión. La cercanía de una calle a la montaña, por sí sola, es insuficiente. Si hay dudas sobre la clase o el acceso, se dejan registradas para revisión.
 
-El archivo `outputs/gt_lineas/gt_lineas.gpkg`, capa `gt_lineas`, contiene **512 tramos y 68,184 km** en EPSG:32719. GNSS aporta 149 tramos y 45,554 km; OSM, 363 tramos y 22,630 km. Se recortó al polígono, se priorizó GNSS y se eliminaron solapes exactos. No hubo snapping, buffers ni filtro de clases OSM.
+## Cómo construiremos la referencia {#anotacion}
 
-La auditoría de campaña comprobó equivalencia geométrica y de atributos entre GPKG y Shapefile. Que dos formatos sean equivalentes verifica integridad de exportación; no demuestra corrección de terreno.
+1. **Usar todo el dominio de desarrollo** como una sola unidad. La plantilla ya delimita 11,8544 km² y deja fuera la [reserva y la franja de separación](espacial.qmd).
+2. **Dibujar desde cero** sobre la imagen, con SAM, GNSS y OpenStreetMap ocultos. Trazar el eje central y el polígono hasta los bordes visibles. Revisar también el fondo y guardar la primera versión.
+3. **Contrastar con GNSS y cartografía** en una segunda versión. Documentar las diferencias, la fuente y la fecha. Conservar ambas versiones.
+4. **Cerrar la referencia** antes de calcular el Jaccard global de `trails`, `paths`, su coincidencia y su unión con las mismas exclusiones y parámetros.
 
-## Qué verdad se desea evaluar
+## Qué entra en la comparación {#superficies}
 
-**GT visible:** trazas distinguibles en la imagen 2016–2017, apropiadas para estudiar detección visual. **GT existente:** rutas utilizadas aunque estén ocultas, apropiadas para estudiar el producto integrado. La anotación debe registrar visibilidad, clase, incertidumbre y compatibilidad temporal.
+| Lo que vemos | Cómo lo tratamos |
+|---|---|
+| Ruta con ambos bordes visibles | Incluir el polígono en Jaccard y conservar el eje para evaluar la red. |
+| Eje visible, ancho incierto | Conservar el eje y excluir del cruce la superficie dudosa. |
+| Tramo oculto, ambiguo o de fecha incompatible | Registrar la evidencia aparte y excluir la zona incierta de ambos mapas. |
+| Fondo revisado sin rutas objetivo | Incluirlo. Una detección sobre ese fondo aumenta la unión y reduce el solape si hay intersección. |
+| Área sin datos o sin revisar | Excluirla y registrar su extensión. |
 
-## Revisión propuesta
+**Sigue pendiente** comprobar si `trails` reconoce los accesos pavimentados. El modelo no interviene en la selección de esos tramos.
 
-La separación geométrica de desarrollo/reserva está implementada para E03. Sigue pendiente anotar áreas completas con caminos y fondo comprobado, revisar representatividad y congelar la referencia para la evaluación final. La anotación inicial se plantea sin superponer SAM. Los candidatos auxiliares podrán auditarse después, manteniendo procedencia y evitando desplazar la referencia hacia la predicción.
-
-La estrategia híbrida inicial es un antecedente de diseño; las reglas más recientes de E01 gobiernan la campaña. Las cantidades antiguas de tiles sugeridos no significan que exista una muestra revisada.
-
-**Fuentes:** [resumen efectivo](../datos/gt-combinado.json), [estrategia inicial](../fuentes/gt-estrategia.md), [plan vigente](../fuentes/plan.md).
+[Descargar plantilla global para QGIS](../plantillas/referencia-global-v1.gpkg) · [Guía de anotación y protocolo E01 v1.2](manual.qmd)

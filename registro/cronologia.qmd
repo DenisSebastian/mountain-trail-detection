@@ -38,6 +38,49 @@ Se evaluaron doce variantes de limpieza E07 y tres reglas de fusión E12; se man
 
 E16 quedó preparado con plantillas vacías y requisitos de revisión; la reserva no se evaluó. E17 dejó un paquete de desarrollo reproducible. El formato v2 corrige la guía MultiPolygon sin cambiar la evidencia científica. [Progresión y resultados](../experimentacion/optimizacion.qmd).
 
+## 2 de diciembre · Selección para el piloto
+
+La [decisión D-26](../resultados/index.qmd) recomendó `trails` como candidato y `paths` como control a partir de la comparación de ejes. El [informe del piloto ampliado](../fuentes/piloto-box-test-20261202.md) documenta la aplicación de ambas configuraciones y sus límites.
+
+## 15 de diciembre · Intersección ráster en desarrollo
+
+El análisis complementario `interseccion_desarrollo_v1` comparó 14 variantes con tres anchos supuestos. Se mantuvo `trails` para el piloto según el [Jaccard global con 4 m](../evaluacion/interseccion.qmd). Se reutilizaron las máscaras disponibles. E16 permanece pendiente y se conserva el análisis lineal de D-26.
+
+## 16 de diciembre · Protocolo de referencia E01
+
+Se acordaron tres clases de ruta, evidencia separada por fuente y tratamiento diferenciado de tramos ocultos. La propuesta inicial contemplaba varias subzonas. Se conserva la [plantilla original](../plantillas/referencia-e01-v1.gpkg) como antecedente. No se evaluó la reserva.
+
+### Ampliación de 1C · E01 v1.1
+
+Se incorporaron los [caminos pavimentados de acceso a la montaña](../evaluacion/gt.qmd#clases) como cuarta clase. Su detección con `trails` queda por comprobar. La plantilla v1 admite la nueva clase en el campo de texto existente. Los resultados previos se conservan.
+
+### Dominio global · E01 v1.2 {#global-e01}
+
+El acuerdo posterior sustituyó la selección de subzonas de 6B por el desarrollo completo (11,8544 km²). La [plantilla global](../plantillas/referencia-global-v1.gpkg) contiene su límite y queda pendiente la [anotación manual](../evaluacion/manual.qmd).
+
+### Jaccard compuesto v1 · 16 de diciembre
+
+La [coincidencia de `trails` y `paths`](../evaluacion/interseccion-detalle.qmd#compuesto) superó a `trails` por 0,18 puntos porcentuales a 4 m. Se amplió el análisis a `footpath` y `dirt road` con las máscaras existentes. Ninguna de esas combinaciones mejoró el resultado. Mantenemos el piloto y la reserva sin cambios.
+
+## Registro técnico del cierre de desarrollo
+
+Este cuadro conserva el estado de cada tarea en el cierre original. Los acuerdos posteriores sobre clases y visibilidad figuran en el [protocolo vigente](../evaluacion/gt.qmd).
+
+| Trabajo | Estado comprobado | Resultado o condición pendiente |
+|---|---|---|
+| Entradas E00 | Congeladas | Mantener versiones; origen del mosaico, RGB y temporalidad sin confirmar |
+| Referencia y diagnóstico E01/E02 | Parciales | Faltan clases, anotación y adjudicación experta de causas |
+| Prompts y umbrales E03–E05 | Evaluados | trails candidato; paths control; confianza 0,20 y máscara 0,50 |
+| Resolución E06 | Evaluada | Grilla de ejes de 2 m conservada |
+| [Limpieza E07](../experimentacion/limpieza-desarrollo.qmd) | Evaluada | Mantener cierre 1 y mínimo aislado 20 m |
+| Ramas E08–E11 | E08 pendiente de evidencia; E09–E11 no activadas | No se presentan como ensayos ejecutados |
+| [Fusión E12](../experimentacion/fusion.qmd) | Evaluada | Mantener OR |
+| [Reconexión E13](../experimentacion/reconexion.qmd) | Diagnóstico evaluado | Cero enlaces aceptados; conservar sin reconexión |
+| [Red E14](../experimentacion/red.qmd) | Exportada en desarrollo | Nodos y aristas disponibles; conectividad real sin revisión experta |
+| [Candidatos E15](../experimentacion/ablaciones.qmd) | Configuraciones fijadas | Comparador paths y candidato trails; dos salidas distintas |
+| Validación local E16 | Preparada, pendiente de revisión | Anotación y acta sin completar; reserva sin métricas |
+| Entrega E17 | Paquete de desarrollo disponible y reproducido | La entrega científica final depende de E16 |
+
 ## Cómo continuar esta cronología
 
 Agregar hitos por fecha efectiva de actividad y enlazar experimento, corrida y decisión. No fechar un resultado por la fecha de modificación de su archivo ni convertir una tarea planificada en un hito ejecutado.

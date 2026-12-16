@@ -1,0 +1,44 @@
+# Estado actual
+
+::: {.book-lead}
+**16 de diciembre de 2026 · Preparar la referencia manual.** El [protocolo de validación](evaluacion/gt.qmd#clases) incluye ahora los caminos pavimentados de acceso a la montaña. Falta elegir y delimitar la muestra antes de consultar las predicciones.
+:::
+
+## Avance por objetivo específico {#por-objetivo}
+
+| [Objetivo](intro.qmd#objetivos-especificos) | Qué hicimos | Qué falta | Próximo paso |
+|---|---|---|---|
+| **1. Definir qué evaluar** | Delimitamos el área y acordamos cuatro clases de ruta. | Documentar a qué acceso conduce cada tramo pavimentado y revisar su visibilidad. | Probar la [plantilla E01](plantillas/referencia-e01-v1.gpkg) sobre una subzona de desarrollo sin capas auxiliares. |
+| **2. Comparar configuraciones** | Probamos textos y umbrales. Comparamos 14 variantes con [Jaccard](evaluacion/interseccion.qmd). | Explicar por qué hay zonas que solo marca una de las dos fuentes. | Revisar ejemplos de desacuerdo en [E02](evaluacion/diagnostico.qmd) y registrar sus causas. Mantener fijos los parámetros. |
+| **3. Construir la red** | Exportamos ambas redes y ejecutamos el [piloto ampliado](fuentes/piloto-box-test-20261202.md). | Comprobar cortes, cruces y conexiones reales. | Revisar los extremos de la [red de desarrollo](experimentacion/red.qmd) sobre la imagen antes de unir tramos. |
+| **4. Evaluar la calidad local** | Acordamos comparar varias subzonas con polígonos y ejes. | Seleccionar la muestra, revisar el fondo y delimitar exclusiones. | Documentar vegetación, pendiente, sombra y tipos de ruta antes de [digitalizar](evaluacion/gt.qmd#anotacion). |
+
+**Prioridad inmediata.** Dibujar primero sobre la imagen. Contrastar después con GNSS y OpenStreetMap. La [comparación anterior](evaluacion/interseccion.qmd) usó un ancho supuesto. La validación con anchos observados sigue pendiente.
+
+## Configuración fijada en desarrollo
+
+**trails · confianza 0,20 · máscara 0,50 · fusión OR · eje 2 m · cierre 1 · mínimo aislado 20 m · sin reconexión.** paths conserva la misma conversión como comparador. Cerrar estas configuraciones no significa que hayan superado una validación final.
+
+La red `trails` del sector de desarrollo tiene **198 nodos, 169 aristas, 33 componentes y 14,402 km vectoriales**. Se verificó conservación geométrica y reproducción del producto; faltan revisión de rutas y conexiones reales.
+
+<details>
+<summary>Ver el registro técnico del cierre de desarrollo (E00–E17)</summary>
+
+| Trabajo | Estado comprobado | Resultado o condición pendiente |
+|---|---|---|
+| Entradas E00 | Congeladas | Mantener versiones; origen del mosaico, RGB y temporalidad sin confirmar |
+| Referencia y diagnóstico E01/E02 | Parciales | Faltan clases, anotación y adjudicación experta de causas |
+| Prompts y umbrales E03–E05 | Evaluados | trails candidato; paths control; confianza 0,20 y máscara 0,50 |
+| Resolución E06 | Evaluada | Grilla de ejes de 2 m conservada |
+| [Limpieza E07](experimentacion/limpieza-desarrollo.qmd) | Evaluada | Mantener cierre 1 y mínimo aislado 20 m |
+| Ramas E08–E11 | E08 pendiente de evidencia; E09–E11 no activadas | No se presentan como ensayos ejecutados |
+| [Fusión E12](experimentacion/fusion.qmd) | Evaluada | Mantener OR |
+| [Reconexión E13](experimentacion/reconexion.qmd) | Diagnóstico evaluado | Cero enlaces aceptados; conservar sin reconexión |
+| [Red E14](experimentacion/red.qmd) | Exportada en desarrollo | Nodos y aristas disponibles; conectividad real sin revisión experta |
+| [Candidatos E15](experimentacion/ablaciones.qmd) | Configuraciones fijadas | Comparador paths y candidato trails; dos salidas distintas |
+| Validación local E16 | Preparada, pendiente de revisión | Anotación y acta sin completar; reserva sin métricas |
+| Entrega E17 | Paquete de desarrollo disponible y reproducido | La entrega científica final depende de E16 |
+
+</details>
+
+[Análisis integrado](resultados/index.qmd) · [Trabajo futuro](trabajo-futuro/index.qmd)

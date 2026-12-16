@@ -10,11 +10,13 @@ Cada cifra pertenece a un dominio, una referencia y una conversión de prediccio
 | Histórico de zona_eval · `0edfe6e3fc36` | zona_eval; OSM+GNSS | Ranking en ajuste; prueba ya consultada en confianza, limpieza y continuidad |
 | Desarrollo · E03–E05 y cierre E07–E15 | 84 tiles; OSM+GNSS recortados a desarrollo | Comparaciones exploratorias de inferencia y posproceso; sin métricas de reserva |
 | Desarrollo · E06 | Mismo dominio y referencia; máscaras fijas de paths y trails | Aislar resolución, desactivando cierre y filtro |
-| Evaluación final futura · E16 | Referencia revisada y diseño espacial por cerrar | Sin resultados disponibles; la reserva geométrica actual no basta para declararla independiente |
+| [Jaccard compuesto v1](interseccion-detalle.qmd#compuesto) | Desarrollo completo, corredor auxiliar de 4 m | 26 variantes globales y sensibilidad a 2 y 8 m |
+| [Revisión manual de superficies](gt.qmd#superficies) | Desarrollo completo, polígonos observados, fondo revisado y exclusiones | Un Jaccard por configuración tras completar la anotación |
+| Evaluación lineal futura · E16 | Ejes revisados y cobertura completa de la reserva | Pendiente de revisión y acta |
 
 Los identificadores pertenecen a ejecuciones documentadas. Verificar entradas, geometrías, versión del evaluador y parámetros antes de asumir equivalencia entre dos IDs.
 
-## Parámetros comunes de lectura
+## Parámetros de la evaluación lineal
 
 | Elemento | Valor y alcance |
 |---|---|

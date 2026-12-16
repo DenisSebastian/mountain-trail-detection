@@ -1,0 +1,34 @@
+# Ablaciones y candidatos
+
+**Registro:** E15 · **Fecha del cierre:** 1 de diciembre de 2026 · **Estado:** comparaciones evaluadas; candidatos fijados para una futura validación local.
+
+## Qué se quiere separar
+
+Una ablación compara configuraciones para atribuir cambios a operaciones concretas. Se parte de paths con conversión histórica y se distingue inferencia, conversión y fusión. Todas las filas usan el mismo dominio de desarrollo, GT auxiliar y tolerancia de 10 m.
+
+E07 mantuvo la conversión y E12 mantuvo OR. Por ello, añadir las operaciones «seleccionadas» no crea necesariamente una variante distinta. El diseño v2 comprueba igualdad de los bytes de los ejes en la misma grilla y evita contar copias como nueva evidencia.
+
+## Resultados
+
+{{< include _tablas/e15.qmd >}}
+
+[Diseño y resultados completos](../datos/e15-ablaciones.csv).
+
+Las cinco filas representan **dos salidas distintas**. El cambio observado de paths a trails corresponde a inferencia: F1 +7,26 pp y cobertura −1,11 pp. Limpieza y fusión conservadas no aportan un efecto adicional. No existe una contribución de reconexión porque no se aceptó ningún enlace.
+
+No se calculó un IC pareado nuevo para el contraste entre prompts. Estas equivalencias no demuestran que cualquier posproceso sea inútil; describen los cambios concretos que se conservaron en esta campaña.
+
+## Candidatos fijados
+
+| Papel | Configuración |
+|---|---|
+| Comparador | paths · confianza 0,20 · máscara 0,50 · OR · eje 2 m · cierre 1 · mínimo 20 m · sin reconexión |
+| Candidato | trails · mismos umbrales, fusión y conversión · sin reconexión |
+
+**Cerrar la configuración no equivale a validar su calidad.** trails sigue siendo candidato exploratorio: no cumplió la meta de aumentar cobertura en 3 pp frente a paths. El contraste preparado para E16 tiene estas dos configuraciones; no se presenta una tercera alternativa eficiente diferenciada.
+
+## Qué sigue
+
+Los candidatos quedan identificados antes de evaluar la reserva. E16 requiere anotación revisada, clases, fondo y un acta que justifique tolerancia y alcance. Si se reajustan parámetros después de consultar esa evaluación, debe abrirse otra etapa exploratoria. [Requisitos pendientes](../trabajo-futuro/index.qmd).
+
+**Fuentes:** [informe E15](../fuentes/e15-cierre.md), [equivalencias](../datos/e15-ablaciones.json) y [resumen del cierre](../datos/cierre-resumen.json).

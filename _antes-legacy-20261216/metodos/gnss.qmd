@@ -1,0 +1,29 @@
+# Pretratamiento GNSS
+
+## Objetivo y entrada
+
+Las trazas repetidas aportan evidencia de uso, pero incluyen saltos de señal y haces desplazados. Se busca construir una densidad de atletas y candidatos de recorrido. Esto prepara una referencia auxiliar; no genera predicciones de SAM.
+
+![Filtrado GNSS histórico: selección de actividades, corte de saltos y conteo de atletas distintos por celda.](../images/diagramas/preparacion-gnss.svg){fig-alt="Filtrado GNSS histórico: selección de actividades, corte de saltos y conteo de atletas distintos por celda."}
+
+[Ampliar diagrama](../images/diagramas/preparacion-gnss.html).
+
+## Filtrado de recorridos
+
+Se seleccionan actividades que tocan el área y se separan pie (`Hike`, `Walk`, `Run`) y bicicleta (`Ride`, `EBikeRide`). Se unen las partes de cada actividad antes de aplicar longitud mínima. De lo contrario se descartan recorridos útiles que estaban divididos en partes cortas.
+
+Se corta donde dos vértices consecutivos distan más de 100 m. Se eliminan fragmentos de menos de 100 m y se recorta al área. El umbral inicial de 30 m cortaba demasiado recorrido: el espaciado entre vértices refleja remuestreo por distancia, no tiempo. Sin tiempo por vértice no se puede filtrar velocidad instantánea.
+
+## Densidad de atletas
+
+Las trazas se rasterizan a 2 m con una tolerancia espacial de 4 m. Cada celda cuenta atletas distintos, por clase y en total, en lugar de sumar todas las pasadas de una misma persona. Se conserva como candidata una celda con al menos tres atletas.
+
+![Producto real conservado del filtrado GNSS. La comparación es una inspección del proceso, no una validación de terreno.](../images/materiales/gnss-comparacion.png){fig-alt="Densidad y candidatos derivados del filtrado GNSS"}
+
+## Salida y límites
+
+Las salidas son trazas filtradas, rasters de atletas por clase y candidatos. Los umbrales se apoyan en la distribución de datos y revisión visual general, no en una anotación exhaustiva. El sesgo de usuarios y el mínimo de atletas pueden omitir rutas poco utilizadas.
+
+El siguiente paso extrae el [eje del haz](referencia.qmd). No se deben confundir cantidad de pasadas, cantidad de atletas y cantidad de caminos.
+
+**Fuente:** [actividad de filtrado GNSS](../fuentes/gnss-filtrado.md), `python/gt_gnss_filter.py`.

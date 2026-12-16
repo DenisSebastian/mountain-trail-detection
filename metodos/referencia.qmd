@@ -1,5 +1,7 @@
 # Construcción de referencia
 
+Para la validación se [digitalizarán desde cero ejes y superficies](../evaluacion/gt.qmd#anotacion). El procedimiento siguiente describe la referencia automática anterior, útil para contrastar la anotación una vez guardada.
+
 ## Del haz a líneas auxiliares
 
 La densidad GNSS ocupa un ancho: hace falta extraer una línea representativa. El proceso sigue la cresta de uso y después incorpora OSM. El producto es una referencia plata, con errores y omisiones posibles.

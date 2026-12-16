@@ -1,5 +1,7 @@
 # Métricas y límites de interpretación
 
+El indicador principal para elegir la máscara del piloto es [Jaccard global](interseccion.qmd). Los indicadores siguientes se conservan para diagnosticar la red y preparar su validación.
+
 ## Comparación lineal por tolerancia
 
 Sean $G$ el eje de referencia, $P$ la predicción y $L$ la longitud ponderada. Para una tolerancia $t$, se compara proximidad en ambos sentidos:
